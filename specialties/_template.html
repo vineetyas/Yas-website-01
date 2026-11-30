@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  YAS CLINIC SPECIALTY PAGE TEMPLATE
+  ----------------------------------
+  Every specialty page (Cardiology, Urology, Plastic Surgery, Family Medicine, ...) uses this same structure,
+  the same shared styles (/specialties/assets/specialty.css) and the same behaviour (/specialties/assets/specialty.js).
+  Only the content changes.
+
+  To create a new specialty page:
+    1. Copy this file to /specialties/<slug>.html          e.g. /specialties/urology.html  ->  yourdomain.ae/specialties/urology
+    2. Replace every [bracketed placeholder] (search for "[").
+         [Specialty]   display name           e.g. Urology
+         [specialty]   lower-case in sentences e.g. urology
+         [specialist]  the doctor's title      e.g. urologist
+         [slug]        URL part                e.g. urology
+    3. <body data-specialty="[Specialty]" data-shape="seal">: the hero animation. "seal" suits any specialty;
+       "heart" is used by Cardiology. New figures can be added in specialty.js (see SHAPE).
+    4. Hero icon: paste the specialty's icon <svg> from the homepage ICONS list into <span class="spec-ico">.
+    5. Keep the JSON-LD in step with the visible page: same doctors, same FAQ wording, same reviewer and dates.
+       "medicalSpecialty" takes a schema.org value, e.g. Cardiovascular, Urologic, PlasticSurgery, PrimaryCare, Dermatology.
+    6. Delete optional blocks you do not need (marked OPTIONAL). The page still works without them.
+    7. Link it from the homepage: add the slug to PAGES in index.html, e.g. PAGES={cardiology:'/specialties/cardiology',urology:'/specialties/urology'}.
+    8. Remove the robots "noindex" line below (it keeps this template itself out of search results).
+-->
+<meta name="robots" content="noindex,nofollow">
+<title>[Specialty] in Abu Dhabi | Yas Clinic Khalifa City</title>
+<meta name="description" content="See a consultant [specialist] at Yas Clinic Khalifa City, Abu Dhabi, for [two or three common conditions]. JCI-accredited hospital. Book online or call 800 140.">
+<link rel="canonical" href="https://www.yourdomain.ae/specialties/[slug]">
+<meta name="author" content="[Writer name]">
+<meta name="theme-color" content="#006098">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yas Clinic Khalifa City">
+<meta property="og:title" content="[Specialty] in Abu Dhabi | Yas Clinic Khalifa City">
+<meta property="og:description" content="[One-sentence summary of the department and how to book.]">
+<meta property="og:url" content="https://www.yourdomain.ae/specialties/[slug]">
+<meta property="og:locale" content="en_AE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Structured data: hospital, department, page (writer + medical reviewer), physicians, breadcrumb, FAQ, articles.
+     The visible writer/reviewer credit appears once, at the foot of the page; these entries carry the same people. -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":["Hospital","MedicalOrganization"],"@id":"https://www.yourdomain.ae/#hospital","name":"Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/","telephone":"800 140","email":"info@adscc.ae",
+   "address":{"@type":"PostalAddress","addressLocality":"Khalifa City","addressRegion":"Abu Dhabi","addressCountry":"AE"},
+   "department":{"@id":"https://www.yourdomain.ae/specialties/[slug]#department"}},
+  {"@type":"MedicalClinic","@id":"https://www.yourdomain.ae/specialties/[slug]#department","name":"[Specialty], Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/specialties/[slug]",
+   "medicalSpecialty":"[SchemaOrgSpecialty]","telephone":"800 140","parentOrganization":{"@id":"https://www.yourdomain.ae/#hospital"},
+   "address":{"@type":"PostalAddress","addressLocality":"Khalifa City","addressRegion":"Abu Dhabi","addressCountry":"AE"},
+   "availableService":[{"@type":"MedicalTest","name":"[Test 1]"},{"@type":"MedicalProcedure","name":"[Treatment 1]"}],
+   "employee":[{"@id":"https://www.yourdomain.ae/doctors/[doctor-slug]#person"}]},
+  {"@type":"MedicalWebPage","@id":"https://www.yourdomain.ae/specialties/[slug]#webpage","url":"https://www.yourdomain.ae/specialties/[slug]",
+   "name":"[Specialty] in Abu Dhabi | Yas Clinic Khalifa City","inLanguage":"en-AE","description":"[Page description]",
+   "isPartOf":{"@type":"WebSite","@id":"https://www.yourdomain.ae/#website","name":"Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/"},
+   "specialty":"https://schema.org/[SchemaOrgSpecialty]","medicalAudience":"https://schema.org/Patient",
+   "about":[{"@id":"https://www.yourdomain.ae/specialties/[slug]#department"},{"@type":"MedicalCondition","name":"[Condition 1]"}],
+   "author":{"@id":"https://www.yourdomain.ae/authors/[writer-slug]#person"},
+   "reviewedBy":{"@id":"https://www.yourdomain.ae/doctors/[doctor-slug]#person"},
+   "lastReviewed":"[YYYY-MM-DD]","dateModified":"[YYYY-MM-DD]",
+   "breadcrumb":{"@id":"https://www.yourdomain.ae/specialties/[slug]#breadcrumb"},
+   "speakable":{"@type":"SpeakableSpecification","cssSelector":["#answer","#keyfacts"]}},
+  {"@type":"Person","@id":"https://www.yourdomain.ae/authors/[writer-slug]#person","name":"[Writer name]","jobTitle":"Medical Content Writer","url":"https://www.yourdomain.ae/authors/[writer-slug]","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"}},
+  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/[doctor-slug]#person","name":"Dr. [Name]","jobTitle":"Consultant [Specialist]","url":"https://www.yourdomain.ae/doctors/[doctor-slug]","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsAbout":["[Interest 1]","[Interest 2]"],"knowsLanguage":["en","ar"]},
+  {"@type":"BreadcrumbList","@id":"https://www.yourdomain.ae/specialties/[slug]#breadcrumb","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://www.yourdomain.ae/"},
+   {"@type":"ListItem","position":2,"name":"Specialties","item":"https://www.yourdomain.ae/#specialties"},
+   {"@type":"ListItem","position":3,"name":"[Specialty]","item":"https://www.yourdomain.ae/specialties/[slug]"}]},
+  {"@type":"FAQPage","@id":"https://www.yourdomain.ae/specialties/[slug]#faq","mainEntity":[
+   {"@type":"Question","name":"Do I need a referral to see a [specialist]?","acceptedAnswer":{"@type":"Answer","text":"[Same answer text as on the page.]"}},
+   {"@type":"Question","name":"What happens at my first appointment?","acceptedAnswer":{"@type":"Answer","text":"[Same answer text as on the page.]"}},
+   {"@type":"Question","name":"Is [specialty] covered by my insurance?","acceptedAnswer":{"@type":"Answer","text":"[Same answer text as on the page.]"}}]}
+ ]
+}
+</script>
+<link rel="stylesheet" href="/specialties/assets/specialty.css">
+</head>
+
+<body data-specialty="[Specialty]" data-shape="seal">
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a href="/" class="logo" aria-label="Yas Clinic Khalifa City home"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="50.4 55.04 123.55 50.22"><g fill="currentColor"><path fill-rule="nonzero" d="M 92.84 66.46C92.82 68.66 91.87 69.79 89.93 69.83C88.69 69.85 87.78 69.32 87.23 68.21C86.78 69.26 85.9 69.81 84.62 69.83C83.6 69.85 82.81 69.48 82.24 68.76C82.14 70.14 81.61 71.31 80.67 72.32C79.63 73.45 78.35 74.03 76.86 74.03C75.38 74.03 74.12 73.45 73.06 72.32C72 71.19 71.47 69.83 71.47 68.21L71.39 64.01L73.57 64.01C73.57 65.6 73.57 67.02 73.59 68.25C73.59 69.21 73.91 70.06 74.54 70.74C75.18 71.44 75.95 71.79 76.86 71.79C77.76 71.79 78.54 71.44 79.16 70.74C79.82 70.04 80.14 69.2 80.14 68.21C80.1 65 80.08 63.15 80.08 62.63L82.22 62.63L82.24 65.76L82.24 65.8C82.3 66.38 82.5 66.83 82.81 67.16C83.16 67.53 83.58 67.71 84.13 67.71C84.96 67.71 85.38 67.24 85.38 66.32C85.38 66.03 85.38 64.79 85.36 62.63L87.49 62.63C87.51 63.21 87.51 64.14 87.53 65.43C87.55 66.19 87.73 66.77 88.12 67.16C88.47 67.53 88.89 67.71 89.45 67.71C90.28 67.71 90.69 67.26 90.69 66.34C90.69 66.4 90.69 64.98 90.66 62.04L92.82 62.04ZM 92.84 66.46 "/>
+<path fill-rule="nonzero" d="M 100.27 69.54L97.77 69.54C97.2 69.54 96.71 69.34 96.32 68.95C95.88 68.52 95.63 67.9 95.63 67.12L95.57 56.24L97.73 56.24L97.81 66.25C97.81 67 98.18 67.55 98.75 67.55L100.27 67.55ZM 100.27 69.54 "/>
+<path fill-rule="nonzero" d="M 101.8 72.67L99.82 72.67L99.82 70.59L101.8 70.59ZM 105.81 66.87C105.81 68.52 104.86 69.54 103.08 69.54L99.89 69.54L99.89 67.55L102.29 67.55C103.08 67.55 103.67 67.06 103.67 66.13C103.67 65.33 103.67 64.65 103.65 64.09C103.63 63.25 103.63 62.55 103.61 62.04L105.77 62.04C105.79 65.29 105.81 66.89 105.81 66.87M104.73 72.67L102.78 72.67L102.78 70.59L104.73 70.59ZM 104.73 72.67 "/>
+<path fill-rule="nonzero" d="M 68.74 88.44L67.04 88.44C66.2 88.44 65.57 87.98 65.1 87.08C64.86 87.98 64.25 88.44 63.27 88.44L56.96 88.44C54.95 88.44 53.46 87.59 52.5 85.91C51.75 84.57 51.4 82.93 51.44 80.93L53.58 80.93C53.58 82.39 53.8 83.59 54.27 84.55C54.86 85.8 55.8 86.45 57.06 86.45L62.23 86.45C62.76 86.45 63.02 86.05 63.02 85.29C63.02 85.09 62.98 81.69 62.88 75.09L65.04 75.09C65.06 77.11 65.08 80.17 65.14 84.27C65.16 84.94 65.39 85.48 65.79 85.91C66.14 86.26 66.5 86.45 66.89 86.45L68.74 86.45ZM 60.75 81.75L56 81.75L56.61 80.42L57.75 80.42C57.59 80.21 57.51 79.95 57.51 79.62C57.51 78.55 58.26 77.7 59.3 77.7C59.83 77.7 60.3 77.95 60.7 78.45L60.05 79.43C59.83 79.23 59.59 79.1 59.36 79.08C59.04 79.06 58.85 79.25 58.83 79.68C58.83 79.86 58.89 80.01 59.04 80.15C59.22 80.34 59.5 80.42 59.85 80.42L60.75 80.42ZM 60.75 81.75 "/>
+<path fill-rule="nonzero" d="M 78.19 88.44L76.18 88.44C75.56 88.44 75.04 88.17 74.61 87.66C74.38 87.37 74.2 87.08 74.1 86.77C73.75 87.78 72.69 88.42 71.57 88.44L68.36 88.44L68.36 86.45L70.76 86.45C71.14 86.45 71.49 86.34 71.82 86.11C72.25 85.85 72.45 85.48 72.45 85L72.41 80.93L74.55 80.93C74.55 81.69 74.57 82.76 74.61 84.14C74.61 84.86 74.81 85.43 75.24 85.87C75.58 86.26 75.95 86.45 76.36 86.45L78.19 86.45ZM 74.42 79.29L72.45 79.29L72.45 77.21L74.42 77.21ZM 74.42 79.29 "/>
+<path fill-rule="nonzero" d="M 87.45 88.44L85.64 88.44C85.03 88.44 84.5 88.17 84.07 87.66C83.85 87.37 83.66 87.08 83.56 86.77C83.21 87.78 82.16 88.42 81.04 88.44L77.82 88.44L77.82 86.45L80.22 86.45C80.61 86.45 80.96 86.34 81.29 86.11C81.71 85.85 81.91 85.48 81.91 85L81.88 80.93L84.01 80.93C84.01 81.69 84.03 82.76 84.07 84.14C84.07 84.86 84.27 85.43 84.7 85.87C85.05 86.26 85.41 86.45 85.82 86.45L87.45 86.45ZM 82.02 91.56L80.04 91.56L80.04 89.49L82.02 89.49ZM 84.95 91.56L82.99 91.56L82.99 89.49L84.95 89.49ZM 84.95 91.56 "/>
+<path fill-rule="nonzero" d="M 95.68 88.44L93.96 88.44C93.07 88.44 92.21 87.72 91.91 86.77C91.52 87.76 90.48 88.44 89.36 88.44L87.06 88.44L87.06 86.45L88.55 86.45C89.38 86.45 90.24 85.87 90.24 85L90.16 75.09L92.3 75.09C92.3 76.61 92.38 83.52 92.4 84.14C92.44 85.48 93.29 86.45 94.15 86.45L95.68 86.45ZM 95.68 88.44 "/>
+<path fill-rule="nonzero" d="M 105.81 88.44L95.29 88.44L95.29 86.42L103.57 86.42C103.41 85.29 102.96 84.43 102.25 83.81C101.58 83.23 100.74 82.95 99.77 82.95C98.73 82.95 97.73 83.28 96.73 83.91L95.94 82.23L101.41 76.66L102.92 78.16L100.13 80.93C102.15 80.93 103.63 81.69 104.59 83.23C105.4 84.53 105.81 86.26 105.81 88.44 "/>
+<path fill-rule="nonzero" d="M 111.61 88.45L113.82 88.45L113.82 56.24L111.61 56.24ZM 111.61 88.45 "/>
+<path fill-rule="nonzero" d="M 123.39 69.64L123.39 64.07L119.2 56.25L121.97 56.25L123.55 59.69C124 60.67 124.34 61.43 124.7 62.34L124.74 62.34C125.07 61.49 125.45 60.66 125.89 59.68L127.49 56.25L130.22 56.25L125.82 64L125.82 69.64ZM 123.39 69.64 "/>
+<path fill-rule="nonzero" d="M 133.8 65.86L132.67 69.64L130.16 69.64L134.42 56.25L137.5 56.25L141.81 69.64L139.21 69.64L138.01 65.86ZM 137.61 64.01L136.57 60.71C136.31 59.88 136.09 58.97 135.89 58.19L135.85 58.19C135.66 58.98 135.45 59.91 135.22 60.7L134.2 64.01ZM 137.61 64.01 "/>
+<path fill-rule="nonzero" d="M 143.06 66.98C143.84 67.43 145.03 67.83 146.27 67.83C147.81 67.83 148.68 67.1 148.68 66C148.68 64.99 148 64.39 146.32 63.78C144.13 62.99 142.73 61.81 142.73 59.89C142.73 57.7 144.55 56.04 147.43 56.04C148.87 56.04 149.92 56.35 150.61 56.71L150.03 58.68C149.55 58.43 148.62 58.04 147.38 58.04C145.84 58.04 145.19 58.87 145.19 59.66C145.19 60.68 145.96 61.17 147.73 61.85C150.03 62.74 151.14 63.91 151.14 65.83C151.14 67.98 149.53 69.85 146.11 69.85C144.7 69.85 143.25 69.45 142.52 69ZM 143.06 66.98 "/>
+<path fill-rule="nonzero" d="M 129.9 88.03C129.32 88.32 128.06 88.63 126.45 88.63C122.25 88.63 119.69 85.96 119.69 81.89C119.69 77.48 122.73 74.82 126.79 74.82C128.38 74.82 129.51 75.15 130 75.41L129.47 77.37C128.85 77.08 127.97 76.84 126.89 76.84C124.18 76.84 122.23 78.55 122.23 81.77C122.23 84.71 123.94 86.59 126.86 86.59C127.83 86.59 128.86 86.39 129.5 86.1ZM 129.9 88.03 "/>
+<path fill-rule="nonzero" d="M 131.39 75.03L133.82 75.03L133.82 86.37L139.27 86.37L139.27 88.42L131.39 88.42ZM 131.39 75.03 "/>
+<path fill-rule="nonzero" d="M 142.97 88.42L140.55 88.42L140.55 75.03L142.97 75.03ZM 142.97 88.42 "/>
+<path fill-rule="nonzero" d="M 145.19 88.42L145.19 75.03L147.96 75.03L151.39 80.78C152.26 82.26 153.03 83.81 153.64 85.27L153.69 85.25C153.52 83.48 153.47 81.75 153.47 79.7L153.47 75.03L155.71 75.03L155.71 88.42L153.2 88.42L149.74 82.53C148.89 81.06 148.02 79.43 147.36 77.91L147.3 77.93C147.4 79.66 147.43 81.43 147.43 83.63L147.43 88.42ZM 145.19 88.42 "/>
+<path fill-rule="nonzero" d="M 160.37 88.42L157.94 88.42L157.94 75.03L160.37 75.03ZM 160.37 88.42 "/>
+<path fill-rule="nonzero" d="M 172.11 88.03C171.54 88.32 170.27 88.63 168.67 88.63C164.46 88.63 161.9 85.96 161.9 81.89C161.9 77.48 164.94 74.82 169 74.82C170.59 74.82 171.72 75.15 172.21 75.41L171.68 77.37C171.06 77.08 170.18 76.84 169.1 76.84C166.39 76.84 164.45 78.55 164.45 81.77C164.45 84.71 166.15 86.59 169.07 86.59C170.04 86.59 171.07 86.39 171.71 86.1ZM 172.11 88.03 "/>
+<path fill-rule="nonzero" d="M 121.38 97.01L122.45 97.01L122.45 99.73L122.48 99.73C122.62 99.5 122.77 99.29 122.91 99.09L124.46 97.01L125.79 97.01L123.75 99.53L125.92 102.93L124.66 102.93L122.98 100.22L122.45 100.85L122.45 102.93L121.38 102.93ZM 121.38 97.01 "/>
+<path fill-rule="nonzero" d="M 127.57 97.01L127.57 99.38L130.07 99.38L130.07 97.01L131.15 97.01L131.15 102.93L130.07 102.93L130.07 100.32L127.57 100.32L127.57 102.93L126.49 102.93L126.49 97.01ZM 127.57 97.01 "/>
+<path fill-rule="nonzero" d="M 133.57 101.25L133.07 102.93L131.95 102.93L133.85 97.01L135.23 97.01L137.15 102.93L135.99 102.93L135.45 101.25ZM 135.27 100.44L134.81 98.98C134.69 98.61 134.59 98.21 134.51 97.87L134.49 97.87C134.4 98.21 134.31 98.62 134.21 98.98L133.75 100.44ZM 135.27 100.44 "/>
+<path fill-rule="nonzero" d="M 137.97 97.01L139.05 97.01L139.05 102.02L141.48 102.02L141.48 102.93L137.97 102.93ZM 137.97 97.01 "/>
+<path fill-rule="nonzero" d="M 143.38 102.93L142.3 102.93L142.3 97.01L143.38 97.01ZM 143.38 102.93 "/>
+<path fill-rule="nonzero" d="M 144.61 97.01L148.04 97.01L148.04 97.9L145.7 97.9L145.7 99.53L147.87 99.53L147.87 100.41L145.7 100.41L145.7 102.93L144.61 102.93ZM 144.61 97.01 "/>
+<path fill-rule="nonzero" d="M 150.27 101.25L149.76 102.93L148.64 102.93L150.54 97.01L151.92 97.01L153.84 102.93L152.68 102.93L152.15 101.25ZM 151.97 100.44L151.5 98.98C151.39 98.61 151.29 98.21 151.2 97.87L151.18 97.87C151.09 98.21 151 98.62 150.9 98.98L150.45 100.44ZM 151.97 100.44 "/>
+<path fill-rule="nonzero" d="M 160.73 102.75C160.47 102.88 159.91 103.02 159.19 103.02C157.32 103.02 156.17 101.84 156.17 100.04C156.17 98.09 157.53 96.92 159.34 96.92C160.05 96.92 160.55 97.06 160.77 97.18L160.54 98.04C160.26 97.91 159.87 97.81 159.38 97.81C158.18 97.81 157.31 98.56 157.31 99.98C157.31 101.29 158.07 102.11 159.37 102.11C159.81 102.11 160.27 102.03 160.55 101.9ZM 160.73 102.75 "/>
+<path fill-rule="nonzero" d="M 162.72 102.93L161.64 102.93L161.64 97.01L162.72 97.01ZM 162.72 102.93 "/>
+<path fill-rule="nonzero" d="M 165.09 97.92L163.41 97.92L163.41 97.01L167.88 97.01L167.88 97.92L166.18 97.92L166.18 102.93L165.09 102.93ZM 165.09 97.92 "/>
+<path fill-rule="nonzero" d="M 169.91 102.93L169.91 100.46L168.04 97.01L169.28 97.01L169.98 98.53C170.18 98.96 170.34 99.3 170.5 99.7L170.52 99.7C170.66 99.32 170.83 98.96 171.03 98.53L171.74 97.01L172.96 97.01L170.99 100.43L170.99 102.93ZM 169.91 102.93 "/>
+<path fill-rule="nonzero" d="M 55.72 102.93L54.48 102.93C53.87 102.93 53.57 102.61 53.57 101.98L52.48 101.98C51.79 101.98 51.45 101.55 51.45 100.71C51.45 100.15 51.59 99.73 51.89 99.44C52.12 99.2 52.39 99.08 52.7 99.08C53.06 99.08 53.34 99.21 53.54 99.47L53.56 99.47L53.56 99.15L54.47 99.15L54.48 101.63C54.48 101.93 54.6 102.07 54.83 102.07L55.72 102.07ZM 52.91 98.36L52.08 98.36L52.08 97.47L52.91 97.47ZM 53.57 101.12L53.56 100.41C53.39 100.13 53.18 100 52.93 100C52.53 100 52.35 100.24 52.38 100.71C52.39 100.98 52.53 101.12 52.8 101.12ZM 54.17 98.36L53.34 98.36L53.34 97.47L54.17 97.47ZM 54.17 98.36 "/>
+<path fill-rule="nonzero" d="M 55.55 102.93L57.56 102.93L57.56 102.07L55.55 102.07ZM 55.55 102.93 "/>
+<path fill-rule="nonzero" d="M 61.91 102.93L60.95 102.93C60.47 102.93 60 102.83 59.52 102.63C59.04 102.83 58.56 102.93 58.1 102.93L57.4 102.93L57.4 102.07L57.63 102.07C58 102.07 58.31 102.05 58.53 102C58.12 101.6 57.91 101.14 57.91 100.62C57.91 100.13 58.07 99.76 58.39 99.48C58.69 99.22 59.07 99.09 59.51 99.09C59.95 99.09 60.32 99.22 60.62 99.48C60.95 99.76 61.12 100.13 61.12 100.62C61.12 101.14 60.92 101.59 60.51 102C60.74 102.05 61.05 102.07 61.42 102.07L61.91 102.07ZM 60.2 100.58C60.2 100.36 60.13 100.19 60.02 100.04C59.89 99.87 59.73 99.79 59.52 99.79C59.09 99.79 58.83 100.15 58.83 100.58C58.83 100.86 58.93 101.12 59.12 101.36C59.28 101.55 59.41 101.65 59.52 101.65C59.62 101.65 59.75 101.55 59.91 101.36C60.1 101.12 60.2 100.86 60.2 100.58M59.91 98.41L59.07 98.41L59.07 97.53L59.91 97.53ZM 59.91 98.41 "/>
+<path fill-rule="nonzero" d="M 65.85 102.93L65.08 102.93C64.82 102.93 64.59 102.81 64.41 102.59C64.32 102.47 64.24 102.35 64.19 102.21C64.04 102.64 63.59 102.92 63.12 102.93L61.74 102.93L61.74 102.07L62.77 102.07C62.93 102.07 63.08 102.03 63.22 101.93C63.4 101.82 63.49 101.66 63.49 101.46L63.47 99.72L64.38 99.72C64.38 100.05 64.39 100.5 64.41 101.09C64.41 101.4 64.5 101.64 64.68 101.83C64.83 102 64.98 102.07 65.16 102.07L65.85 102.07ZM 63.53 104.26L62.69 104.26L62.69 103.38L63.53 103.38ZM 64.79 104.26L63.95 104.26L63.95 103.38L64.79 103.38ZM 64.79 104.26 "/>
+<path fill-rule="nonzero" d="M 65.69 102.93L67.7 102.93L67.7 102.07L65.69 102.07ZM 65.69 102.93 "/>
+<path fill-rule="nonzero" d="M 71.21 102.93L70.48 102.93C70.09 102.93 69.73 102.62 69.6 102.21C69.43 102.64 68.99 102.93 68.51 102.93L67.53 102.93L67.53 102.07L68.16 102.07C68.52 102.07 68.89 101.83 68.89 101.46L68.85 97.23L69.76 97.23C69.76 97.88 69.8 100.83 69.81 101.09C69.82 101.66 70.19 102.07 70.55 102.07L71.21 102.07ZM 71.21 102.93 "/>
+<path fill-rule="nonzero" d="M 71.04 102.93L73.05 102.93L73.05 102.07L71.04 102.07ZM 71.04 102.93 "/>
+<path fill-rule="nonzero" d="M 77.63 102.93L72.86 102.93L72.86 102.07L76.69 102.07C76.52 101.03 76.01 100.51 75.18 100.51C74.66 100.51 74.27 100.61 74.03 100.81L73.67 100.09C74.02 99.79 74.54 99.63 75.21 99.63C76.05 99.63 76.7 100 77.12 100.71C77.46 101.29 77.63 102.02 77.63 102.93M75.74 99.01L74.9 99.01L74.9 98.12L75.74 98.12ZM 75.74 99.01 "/>
+<path fill-rule="nonzero" d="M 84.37 102.93L83.14 102.93C82.52 102.93 82.21 102.61 82.21 101.98L81.13 101.98C80.44 101.98 80.09 101.55 80.09 100.71C80.09 100.15 80.24 99.73 80.54 99.44C80.77 99.2 81.04 99.08 81.35 99.08C81.71 99.08 81.99 99.21 82.19 99.47L82.21 99.47L82.21 99.15L83.12 99.15L83.13 101.63C83.13 101.93 83.25 102.07 83.48 102.07L84.37 102.07ZM 81.56 98.36L80.73 98.36L80.73 97.47L81.56 97.47ZM 82.21 101.12L82.21 100.41C82.04 100.13 81.83 100 81.58 100C81.18 100 81 100.24 81.02 100.71C81.04 100.98 81.18 101.12 81.45 101.12ZM 82.82 98.36L81.99 98.36L81.99 97.47L82.82 97.47ZM 82.82 98.36 "/>
+<path fill-rule="nonzero" d="M 84.2 102.93L86.21 102.93L86.21 102.07L84.2 102.07ZM 84.2 102.93 "/>
+<path fill-rule="nonzero" d="M 90.25 102.93L89.39 102.93C89.12 102.93 88.9 102.81 88.71 102.59C88.62 102.47 88.54 102.35 88.5 102.21C88.35 102.64 87.9 102.92 87.42 102.93L86.05 102.93L86.05 102.07L87.07 102.07C87.24 102.07 87.39 102.03 87.52 101.93C87.71 101.82 87.79 101.66 87.79 101.46L87.78 99.72L88.69 99.72C88.69 100.05 88.7 100.5 88.71 101.09C88.71 101.4 88.8 101.64 88.98 101.83C89.13 102 89.29 102.07 89.46 102.07L90.25 102.07ZM 88.64 99.02L87.8 99.02L87.8 98.13L88.64 98.13ZM 88.64 99.02 "/>
+<path fill-rule="nonzero" d="M 90.91 104.26L90.06 104.26L90.06 103.38L90.91 103.38ZM 92.62 101.79C92.62 102.49 92.21 102.93 91.45 102.93L90.09 102.93L90.09 102.07L91.11 102.07C91.45 102.07 91.7 101.86 91.7 101.47C91.7 101.12 91.7 100.84 91.7 100.6C91.69 100.24 91.69 99.94 91.68 99.72L92.6 99.72C92.61 101.11 92.62 101.79 92.62 101.79M92.16 104.26L91.32 104.26L91.32 103.38L92.16 103.38ZM 92.16 104.26 "/>
+<path fill-rule="nonzero" d="M 98.63 102.93L93.66 102.93L94.09 102.07L96.51 102.07C96.46 101.59 96.29 101.21 96.01 100.91C95.77 100.68 95.54 100.55 95.3 100.55L95.3 99.72C95.89 99.72 96.36 99.91 96.73 100.3C97.11 100.7 97.36 101.29 97.45 102.07L98.63 102.07ZM 98.63 102.93 "/>
+<path fill-rule="nonzero" d="M 98.46 102.93L100.47 102.93L100.47 102.07L98.46 102.07ZM 98.46 102.93 "/>
+<path fill-rule="nonzero" d="M 104.41 101.28C104.41 102.29 103.84 102.93 102.86 102.93L100.31 102.93L100.31 102.07L101.36 102.07C101.24 101.82 101.18 101.56 101.18 101.28C101.18 100.26 101.76 99.62 102.76 99.62C103.26 99.62 103.67 99.8 103.99 100.15C104.27 100.47 104.41 100.85 104.41 101.28M103.5 101.29C103.5 101.01 103.43 100.79 103.28 100.62C103.15 100.47 102.98 100.4 102.8 100.4C102.6 100.4 102.45 100.47 102.32 100.62C102.19 100.79 102.13 101 102.13 101.29C102.13 101.56 102.21 101.79 102.36 101.95C102.49 102.1 102.66 102.17 102.84 102.17C103.22 102.17 103.5 101.85 103.5 101.29 "/></g></svg></a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="/#about">About</a><a href="/#excellence">Excellence</a><a href="/#programs">Programs</a><a href="/#specialties" aria-current="true">Specialties</a><a href="/#stories">Stories</a><a href="/#app">App</a><a href="#book">Contact</a>
+  </nav>
+  <a class="tel" href="tel:800140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>800 140</a>
+  <button class="btn p" data-book>Book appointment</button>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main id="main">
+<!-- 1. HERO: breadcrumb, department, H1, one-paragraph direct answer (#answer is read out by voice assistants), book / call -->
+<section class="hero band" id="hero" data-stage="hero">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#specialties">Specialties</a></li><li aria-current="page">[Specialty]</li></ol></nav>
+    <p class="eyebrow"><span class="spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span>Department of [Specialty] · Khalifa City, Abu Dhabi</p>
+    <h1><span class="spec-title">[Specialty]</span><span class="s">[Short promise, e.g. Expert kidney and bladder care in Abu Dhabi]</span></h1>
+    <p class="lead answer" id="answer">Our consultant [specialist]s <b>[diagnose, treat and help prevent …]</b>, from [common condition] and [common condition] to [complex condition]. [Consultations, key tests and treatments] are under one roof at Yas Clinic Khalifa City, a JCI-accredited hospital.</p>
+    <div class="row" id="herocta">
+      <button class="btn p" data-book>Book <span class="mh">a [specialty] </span>appointment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="btn s" href="tel:800140">Call 800 140</a>
+    </div>
+  </div>
+  <div class="hside">
+    <div class="viz" data-h="2.6" aria-hidden="true"></div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page">
+  <div class="wrap">
+    <ul id="toc">
+      <li><a href="#overview">About</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#tests">Tests &amp; treatment</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#visit">Your visit</a></li><li><a href="#faq">FAQs</a></li><li><a href="#articles">Articles</a></li>
+    </ul>
+    <button class="btn p" data-book>Book</button>
+  </div>
+</nav>
+
+<!-- 2. ABOUT THE DEPARTMENT: intro + clinic information panel, highlights, when to see a specialist -->
+<section class="band" id="overview">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <h2>About the department</h2>
+        <p class="sub">[One-line positioning, e.g. Consultant-led care, joined up with 35+ specialties]</p>
+        <p class="lead">The Department of [Specialty] at Yas Clinic Khalifa City cares for [who: adults, children, families] with [what the specialty covers]. [Who you see and why patients come to you.]</p>
+        <p class="lead">[What makes care here different: links to other specialties, in-house lab and imaging, technology, programmes.]</p>
+      </div>
+      <aside class="info" id="keyfacts" aria-labelledby="kf-h">
+        <h3 id="kf-h">Clinic information</h3>
+        <dl>
+          <dt>Location</dt><dd>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</dd>
+          <dt>Appointments</dt><dd><a href="tel:800140">800 140</a>, online or in the Yas Clinic app</dd>
+          <dt>Referral</dt><dd>[Not needed / Needed for …]</dd>
+          <dt>Insurance</dt><dd>[Most major UAE plans accepted]</dd>
+          <dt>Languages</dt><dd>[Arabic, English and more]</dd>
+          <dt>Urgent care</dt><dd>Open 24/7</dd>
+        </dl>
+        <button class="btn p" data-book>Book an appointment</button>
+      </aside>
+    </div>
+
+    <!-- Four highlights. Icons are 24x24 line icons; swap freely. -->
+    <ul class="feats">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>[Consultant-led clinics]</b><span>[One sentence.]</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><b>[Same-day tests]</b><span>[One sentence.]</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><b>[In-house lab &amp; imaging]</b><span>[One sentence.]</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="16" r="4"/><path d="M11 11l2 2"/></svg><b>[Joined-up care]</b><span>[One sentence.]</span></li>
+    </ul>
+
+    <div class="when" id="when">
+      <div>
+        <h3>When to see a [specialist]</h3>
+        <p class="lead">Book an appointment if you notice any of these, or if your family doctor has suggested a specialist review.</p>
+        <button class="btn p" data-book>Book an appointment</button>
+      </div>
+      <!-- Four to eight reasons, short and in plain language -->
+      <ol class="signs">
+        <li>[Reason or symptom 1]</li>
+        <li>[Reason or symptom 2]</li>
+        <li>[Reason or symptom 3]</li>
+        <li>[Reason or symptom 4]</li>
+        <li>[Reason or symptom 5]</li>
+        <li>[Reason or symptom 6]</li>
+      </ol>
+    </div>
+    <!-- OPTIONAL urgent-care strip: describe the warning signs for this specialty, or delete the block -->
+    <aside class="alert" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <p><b>Is it an emergency?</b> [Warning signs that need an ambulance or urgent care.] Do not wait for a clinic appointment.</p>
+      <a class="btn" href="tel:998">Call 998</a>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. CONDITIONS + TESTS & TREATMENT. Up to eight condition cards; add class="hl" to one card to highlight a programme. -->
+<section class="band wash" id="conditions">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Conditions we treat</h2><p class="sub">[One-line summary]</p></div><p class="lead">[One or two sentences on the range of conditions the department manages.]</p></div>
+    <ul class="cgrid">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><h3>[Condition 1]</h3><p>[One-line, plain-language description.]</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><h3>[Condition 2]</h3><p>[One-line, plain-language description.]</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><h3>[Condition 3]</h3><p>[One-line, plain-language description.]</p></li>
+      <li class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><h3>[Highlighted programme]</h3><p>[Why it is special, with a link to <a href="/#programs">a related programme</a>.]</p></li>
+    </ul>
+
+    <div class="tests" id="tests">
+      <h3>Tests &amp; treatment</h3>
+      <div><b>[Test name]</b><span>[What it is, in one line.]</span><i>Test</i></div>
+      <div><b>[Test name]</b><span>[What it is, in one line.]</span><i>Test</i></div>
+      <div><b>[Treatment name]</b><span>[What it is, in one line.]</span><i class="t">Treatment</i></div>
+      <div><b>[Treatment name]</b><span>[What it is, in one line.]</span><i class="t">Treatment</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DOCTORS: one <article class="doc"> per physician; match each to a Person in the JSON-LD.
+     Add a photo with <img src="…" alt="Dr. …"> inside .portrait (it covers the initials). -->
+<section class="band" id="doctors" data-stage="net">
+  <div class="wrap">
+    <div class="dhead">
+      <div><h2>Meet our [specialist]s</h2><p class="sub">Specialists who know your whole story</p><p class="lead">Licensed by the Department of Health, Abu Dhabi, and working as one team with the hospital's other specialties.</p></div>
+      <div class="viz" aria-hidden="true"></div>
+    </div>
+    <div class="docs">
+      <article class="doc" id="dr-[doctor-slug]">
+        <div class="portrait"><span class="mono" aria-hidden="true">[AB]</span></div>
+        <div class="docb">
+          <h3>Dr. [Name]</h3><p class="t">Consultant [Specialist]</p>
+          <ul class="tags"><li>[Interest 1]</li><li>[Interest 2]</li><li>[Interest 3]</li></ul>
+          <dl><dt>Languages</dt><dd>[Arabic, English]</dd><dt>Experience</dt><dd>[XX] years</dd><dt>Training</dt><dd>[Board / fellowship]</dd></dl>
+          <div class="row"><button class="btn p" data-book data-doc="Dr. [Name]">Book with Dr. [First name]</button><a class="more" href="/doctors/[doctor-slug]">Profile →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. YOUR VISIT: works for most specialties as written; adjust step 3 to the department's tests -->
+<section class="band tight" id="visit">
+  <div class="wrap">
+    <h2>Your visit, step by step</h2>
+    <ol class="steps">
+      <li><b>Book</b><span>Online, in the Yas Clinic app or on 800 140. We confirm your insurance cover.</span></li>
+      <li><b>Consultation</b><span>A full assessment with a consultant [specialist].</span></li>
+      <li><b>Tests</b><span>[Department tests] in-house, with results back to the same team.</span></li>
+      <li><b>Your plan</b><span>Clear next steps, treatment and follow-up, all visible in the app.</span></li>
+    </ol>
+    <p class="bring"><b>What to bring:</b> Emirates ID or passport, insurance card, a list of your medicines and any previous test results.</p>
+  </div>
+</section>
+
+<!-- 6. FAQ: keep the text identical to the FAQPage JSON-LD; answer in the first sentence -->
+<section class="band tint" id="faq">
+  <div class="wrap faqgrid">
+    <div><h2>Common questions</h2><p class="sub">Quick answers about [specialty]</p><p class="lead">Can't find your question? Call <a href="tel:800140">800 140</a> or <a href="#book">send us a request</a>.</p></div>
+    <div class="faq">
+      <details open><summary>Do I need a referral to see a [specialist]?</summary><p>[Same answer text as on the page.]</p></details>
+      <details><summary>What happens at my first appointment?</summary><p>[Same answer text as on the page.]</p></details>
+      <details><summary>Is [specialty] covered by my insurance?</summary><p>[Same answer text as on the page.]</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ARTICLES (OPTIONAL): up to three blog posts for this specialty -->
+<section class="band" id="articles">
+  <div class="wrap">
+    <div class="bhead"><div><h2>[Topic] articles</h2><p class="sub" style="margin-bottom:0">Practical guidance from our [specialty] team</p></div><a class="more" href="/blog?topic=[slug]">All [topic] articles →</a></div>
+    <div class="blog">
+      <a class="post" href="/blog/[post-slug]">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3F8F"/><stop offset=".6" stop-color="#006098"/><stop offset="1" stop-color="#06A7E0"/></linearGradient></defs><rect width="320" height="180" fill="url(#g1)"/><circle cx="160" cy="90" r="40" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><circle cx="160" cy="90" r="7" fill="#F47B20"/></svg></div>
+        <div class="pb"><span class="kind">[Category] · [X] min read</span><h3>[Article title]</h3><p>[One-line summary.]</p><div class="meta"><time datetime="[YYYY-MM-DD]">[D Mon YYYY]</time></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. BOOKING: the lead form (name, email, phone, message). Specialty, doctor and campaign source are filled in automatically. -->
+<section class="band near" id="book" data-stage="hero">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Book your [specialty] consultation</h2>
+        <p class="lead">Tell us a little about what you need. A coordinator will call you to find a time, check your insurance and answer any questions.</p>
+        <ul class="contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call <a href="tel:800140">800 140</a> · Urgent care open 24/7</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@adscc.ae">info@adscc.ae</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><a href="/#app">Book in the Yas Clinic app</a></li>
+        </ul>
+        <div class="viz" data-h="2.7" aria-hidden="true"></div>
+      </div>
+      <form class="formcard lead-form" id="lf" novalidate data-form="specialty-booking" aria-labelledby="lf-t">
+        <h3 id="lf-t">Request an appointment</h3>
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <div class="f2"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label></div>
+        <label>Message <span class="note">(optional)</span><textarea name="message" rows="3"></textarea></label>
+        <input type="hidden" name="specialty"><input type="hidden" name="doctor"><input type="hidden" name="source">
+        <p class="note">We use your details only to contact you about this request. <a href="/privacy">Privacy policy</a></p>
+        <div class="ok" role="status" hidden></div>
+        <button class="btn p" type="submit" style="justify-self:start">Request appointment</button>
+      </form>
+    </div>
+
+    <nav class="related" aria-labelledby="rel-h">
+      <h3 id="rel-h">Related specialties</h3>
+      <ul><li><a href="/#specialties">[Related specialty]</a></li><li><a href="/#specialties">[Related specialty]</a></li><li><a href="/#specialties">[Related specialty]</a></li></ul>
+    </nav>
+    <!-- The ONLY visible writer / reviewer credit on the page. Match the JSON-LD author and reviewedBy. -->
+    <div class="pageinfo">
+      <p class="rev"><span class="av" aria-hidden="true">[AB]</span><span>Written by <a href="/authors/[writer-slug]" rel="author">[Writer name]</a>, Medical Content Writer · Medically reviewed by <a href="#dr-[doctor-slug]">Dr. [Name]</a>, Consultant [Specialist] · Last reviewed <time datetime="[YYYY-MM-DD]">[D Month YYYY]</time></span></p>
+      <p><b>References:</b> [Organisation], <a href="[url]" rel="noopener" target="_blank">[Title]</a>.</p>
+      <p>This page is for general information and does not replace advice from your doctor.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="/" class="logo" aria-label="Yas Clinic Khalifa City home"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="50.4 55.04 123.55 50.22"><g fill="currentColor"><path fill-rule="nonzero" d="M 92.84 66.46C92.82 68.66 91.87 69.79 89.93 69.83C88.69 69.85 87.78 69.32 87.23 68.21C86.78 69.26 85.9 69.81 84.62 69.83C83.6 69.85 82.81 69.48 82.24 68.76C82.14 70.14 81.61 71.31 80.67 72.32C79.63 73.45 78.35 74.03 76.86 74.03C75.38 74.03 74.12 73.45 73.06 72.32C72 71.19 71.47 69.83 71.47 68.21L71.39 64.01L73.57 64.01C73.57 65.6 73.57 67.02 73.59 68.25C73.59 69.21 73.91 70.06 74.54 70.74C75.18 71.44 75.95 71.79 76.86 71.79C77.76 71.79 78.54 71.44 79.16 70.74C79.82 70.04 80.14 69.2 80.14 68.21C80.1 65 80.08 63.15 80.08 62.63L82.22 62.63L82.24 65.76L82.24 65.8C82.3 66.38 82.5 66.83 82.81 67.16C83.16 67.53 83.58 67.71 84.13 67.71C84.96 67.71 85.38 67.24 85.38 66.32C85.38 66.03 85.38 64.79 85.36 62.63L87.49 62.63C87.51 63.21 87.51 64.14 87.53 65.43C87.55 66.19 87.73 66.77 88.12 67.16C88.47 67.53 88.89 67.71 89.45 67.71C90.28 67.71 90.69 67.26 90.69 66.34C90.69 66.4 90.69 64.98 90.66 62.04L92.82 62.04ZM 92.84 66.46 "/>
+<path fill-rule="nonzero" d="M 100.27 69.54L97.77 69.54C97.2 69.54 96.71 69.34 96.32 68.95C95.88 68.52 95.63 67.9 95.63 67.12L95.57 56.24L97.73 56.24L97.81 66.25C97.81 67 98.18 67.55 98.75 67.55L100.27 67.55ZM 100.27 69.54 "/>
+<path fill-rule="nonzero" d="M 101.8 72.67L99.82 72.67L99.82 70.59L101.8 70.59ZM 105.81 66.87C105.81 68.52 104.86 69.54 103.08 69.54L99.89 69.54L99.89 67.55L102.29 67.55C103.08 67.55 103.67 67.06 103.67 66.13C103.67 65.33 103.67 64.65 103.65 64.09C103.63 63.25 103.63 62.55 103.61 62.04L105.77 62.04C105.79 65.29 105.81 66.89 105.81 66.87M104.73 72.67L102.78 72.67L102.78 70.59L104.73 70.59ZM 104.73 72.67 "/>
+<path fill-rule="nonzero" d="M 68.74 88.44L67.04 88.44C66.2 88.44 65.57 87.98 65.1 87.08C64.86 87.98 64.25 88.44 63.27 88.44L56.96 88.44C54.95 88.44 53.46 87.59 52.5 85.91C51.75 84.57 51.4 82.93 51.44 80.93L53.58 80.93C53.58 82.39 53.8 83.59 54.27 84.55C54.86 85.8 55.8 86.45 57.06 86.45L62.23 86.45C62.76 86.45 63.02 86.05 63.02 85.29C63.02 85.09 62.98 81.69 62.88 75.09L65.04 75.09C65.06 77.11 65.08 80.17 65.14 84.27C65.16 84.94 65.39 85.48 65.79 85.91C66.14 86.26 66.5 86.45 66.89 86.45L68.74 86.45ZM 60.75 81.75L56 81.75L56.61 80.42L57.75 80.42C57.59 80.21 57.51 79.95 57.51 79.62C57.51 78.55 58.26 77.7 59.3 77.7C59.83 77.7 60.3 77.95 60.7 78.45L60.05 79.43C59.83 79.23 59.59 79.1 59.36 79.08C59.04 79.06 58.85 79.25 58.83 79.68C58.83 79.86 58.89 80.01 59.04 80.15C59.22 80.34 59.5 80.42 59.85 80.42L60.75 80.42ZM 60.75 81.75 "/>
+<path fill-rule="nonzero" d="M 78.19 88.44L76.18 88.44C75.56 88.44 75.04 88.17 74.61 87.66C74.38 87.37 74.2 87.08 74.1 86.77C73.75 87.78 72.69 88.42 71.57 88.44L68.36 88.44L68.36 86.45L70.76 86.45C71.14 86.45 71.49 86.34 71.82 86.11C72.25 85.85 72.45 85.48 72.45 85L72.41 80.93L74.55 80.93C74.55 81.69 74.57 82.76 74.61 84.14C74.61 84.86 74.81 85.43 75.24 85.87C75.58 86.26 75.95 86.45 76.36 86.45L78.19 86.45ZM 74.42 79.29L72.45 79.29L72.45 77.21L74.42 77.21ZM 74.42 79.29 "/>
+<path fill-rule="nonzero" d="M 87.45 88.44L85.64 88.44C85.03 88.44 84.5 88.17 84.07 87.66C83.85 87.37 83.66 87.08 83.56 86.77C83.21 87.78 82.16 88.42 81.04 88.44L77.82 88.44L77.82 86.45L80.22 86.45C80.61 86.45 80.96 86.34 81.29 86.11C81.71 85.85 81.91 85.48 81.91 85L81.88 80.93L84.01 80.93C84.01 81.69 84.03 82.76 84.07 84.14C84.07 84.86 84.27 85.43 84.7 85.87C85.05 86.26 85.41 86.45 85.82 86.45L87.45 86.45ZM 82.02 91.56L80.04 91.56L80.04 89.49L82.02 89.49ZM 84.95 91.56L82.99 91.56L82.99 89.49L84.95 89.49ZM 84.95 91.56 "/>
+<path fill-rule="nonzero" d="M 95.68 88.44L93.96 88.44C93.07 88.44 92.21 87.72 91.91 86.77C91.52 87.76 90.48 88.44 89.36 88.44L87.06 88.44L87.06 86.45L88.55 86.45C89.38 86.45 90.24 85.87 90.24 85L90.16 75.09L92.3 75.09C92.3 76.61 92.38 83.52 92.4 84.14C92.44 85.48 93.29 86.45 94.15 86.45L95.68 86.45ZM 95.68 88.44 "/>
+<path fill-rule="nonzero" d="M 105.81 88.44L95.29 88.44L95.29 86.42L103.57 86.42C103.41 85.29 102.96 84.43 102.25 83.81C101.58 83.23 100.74 82.95 99.77 82.95C98.73 82.95 97.73 83.28 96.73 83.91L95.94 82.23L101.41 76.66L102.92 78.16L100.13 80.93C102.15 80.93 103.63 81.69 104.59 83.23C105.4 84.53 105.81 86.26 105.81 88.44 "/>
+<path fill-rule="nonzero" d="M 111.61 88.45L113.82 88.45L113.82 56.24L111.61 56.24ZM 111.61 88.45 "/>
+<path fill-rule="nonzero" d="M 123.39 69.64L123.39 64.07L119.2 56.25L121.97 56.25L123.55 59.69C124 60.67 124.34 61.43 124.7 62.34L124.74 62.34C125.07 61.49 125.45 60.66 125.89 59.68L127.49 56.25L130.22 56.25L125.82 64L125.82 69.64ZM 123.39 69.64 "/>
+<path fill-rule="nonzero" d="M 133.8 65.86L132.67 69.64L130.16 69.64L134.42 56.25L137.5 56.25L141.81 69.64L139.21 69.64L138.01 65.86ZM 137.61 64.01L136.57 60.71C136.31 59.88 136.09 58.97 135.89 58.19L135.85 58.19C135.66 58.98 135.45 59.91 135.22 60.7L134.2 64.01ZM 137.61 64.01 "/>
+<path fill-rule="nonzero" d="M 143.06 66.98C143.84 67.43 145.03 67.83 146.27 67.83C147.81 67.83 148.68 67.1 148.68 66C148.68 64.99 148 64.39 146.32 63.78C144.13 62.99 142.73 61.81 142.73 59.89C142.73 57.7 144.55 56.04 147.43 56.04C148.87 56.04 149.92 56.35 150.61 56.71L150.03 58.68C149.55 58.43 148.62 58.04 147.38 58.04C145.84 58.04 145.19 58.87 145.19 59.66C145.19 60.68 145.96 61.17 147.73 61.85C150.03 62.74 151.14 63.91 151.14 65.83C151.14 67.98 149.53 69.85 146.11 69.85C144.7 69.85 143.25 69.45 142.52 69ZM 143.06 66.98 "/>
+<path fill-rule="nonzero" d="M 129.9 88.03C129.32 88.32 128.06 88.63 126.45 88.63C122.25 88.63 119.69 85.96 119.69 81.89C119.69 77.48 122.73 74.82 126.79 74.82C128.38 74.82 129.51 75.15 130 75.41L129.47 77.37C128.85 77.08 127.97 76.84 126.89 76.84C124.18 76.84 122.23 78.55 122.23 81.77C122.23 84.71 123.94 86.59 126.86 86.59C127.83 86.59 128.86 86.39 129.5 86.1ZM 129.9 88.03 "/>
+<path fill-rule="nonzero" d="M 131.39 75.03L133.82 75.03L133.82 86.37L139.27 86.37L139.27 88.42L131.39 88.42ZM 131.39 75.03 "/>
+<path fill-rule="nonzero" d="M 142.97 88.42L140.55 88.42L140.55 75.03L142.97 75.03ZM 142.97 88.42 "/>
+<path fill-rule="nonzero" d="M 145.19 88.42L145.19 75.03L147.96 75.03L151.39 80.78C152.26 82.26 153.03 83.81 153.64 85.27L153.69 85.25C153.52 83.48 153.47 81.75 153.47 79.7L153.47 75.03L155.71 75.03L155.71 88.42L153.2 88.42L149.74 82.53C148.89 81.06 148.02 79.43 147.36 77.91L147.3 77.93C147.4 79.66 147.43 81.43 147.43 83.63L147.43 88.42ZM 145.19 88.42 "/>
+<path fill-rule="nonzero" d="M 160.37 88.42L157.94 88.42L157.94 75.03L160.37 75.03ZM 160.37 88.42 "/>
+<path fill-rule="nonzero" d="M 172.11 88.03C171.54 88.32 170.27 88.63 168.67 88.63C164.46 88.63 161.9 85.96 161.9 81.89C161.9 77.48 164.94 74.82 169 74.82C170.59 74.82 171.72 75.15 172.21 75.41L171.68 77.37C171.06 77.08 170.18 76.84 169.1 76.84C166.39 76.84 164.45 78.55 164.45 81.77C164.45 84.71 166.15 86.59 169.07 86.59C170.04 86.59 171.07 86.39 171.71 86.1ZM 172.11 88.03 "/>
+<path fill-rule="nonzero" d="M 121.38 97.01L122.45 97.01L122.45 99.73L122.48 99.73C122.62 99.5 122.77 99.29 122.91 99.09L124.46 97.01L125.79 97.01L123.75 99.53L125.92 102.93L124.66 102.93L122.98 100.22L122.45 100.85L122.45 102.93L121.38 102.93ZM 121.38 97.01 "/>
+<path fill-rule="nonzero" d="M 127.57 97.01L127.57 99.38L130.07 99.38L130.07 97.01L131.15 97.01L131.15 102.93L130.07 102.93L130.07 100.32L127.57 100.32L127.57 102.93L126.49 102.93L126.49 97.01ZM 127.57 97.01 "/>
+<path fill-rule="nonzero" d="M 133.57 101.25L133.07 102.93L131.95 102.93L133.85 97.01L135.23 97.01L137.15 102.93L135.99 102.93L135.45 101.25ZM 135.27 100.44L134.81 98.98C134.69 98.61 134.59 98.21 134.51 97.87L134.49 97.87C134.4 98.21 134.31 98.62 134.21 98.98L133.75 100.44ZM 135.27 100.44 "/>
+<path fill-rule="nonzero" d="M 137.97 97.01L139.05 97.01L139.05 102.02L141.48 102.02L141.48 102.93L137.97 102.93ZM 137.97 97.01 "/>
+<path fill-rule="nonzero" d="M 143.38 102.93L142.3 102.93L142.3 97.01L143.38 97.01ZM 143.38 102.93 "/>
+<path fill-rule="nonzero" d="M 144.61 97.01L148.04 97.01L148.04 97.9L145.7 97.9L145.7 99.53L147.87 99.53L147.87 100.41L145.7 100.41L145.7 102.93L144.61 102.93ZM 144.61 97.01 "/>
+<path fill-rule="nonzero" d="M 150.27 101.25L149.76 102.93L148.64 102.93L150.54 97.01L151.92 97.01L153.84 102.93L152.68 102.93L152.15 101.25ZM 151.97 100.44L151.5 98.98C151.39 98.61 151.29 98.21 151.2 97.87L151.18 97.87C151.09 98.21 151 98.62 150.9 98.98L150.45 100.44ZM 151.97 100.44 "/>
+<path fill-rule="nonzero" d="M 160.73 102.75C160.47 102.88 159.91 103.02 159.19 103.02C157.32 103.02 156.17 101.84 156.17 100.04C156.17 98.09 157.53 96.92 159.34 96.92C160.05 96.92 160.55 97.06 160.77 97.18L160.54 98.04C160.26 97.91 159.87 97.81 159.38 97.81C158.18 97.81 157.31 98.56 157.31 99.98C157.31 101.29 158.07 102.11 159.37 102.11C159.81 102.11 160.27 102.03 160.55 101.9ZM 160.73 102.75 "/>
+<path fill-rule="nonzero" d="M 162.72 102.93L161.64 102.93L161.64 97.01L162.72 97.01ZM 162.72 102.93 "/>
+<path fill-rule="nonzero" d="M 165.09 97.92L163.41 97.92L163.41 97.01L167.88 97.01L167.88 97.92L166.18 97.92L166.18 102.93L165.09 102.93ZM 165.09 97.92 "/>
+<path fill-rule="nonzero" d="M 169.91 102.93L169.91 100.46L168.04 97.01L169.28 97.01L169.98 98.53C170.18 98.96 170.34 99.3 170.5 99.7L170.52 99.7C170.66 99.32 170.83 98.96 171.03 98.53L171.74 97.01L172.96 97.01L170.99 100.43L170.99 102.93ZM 169.91 102.93 "/>
+<path fill-rule="nonzero" d="M 55.72 102.93L54.48 102.93C53.87 102.93 53.57 102.61 53.57 101.98L52.48 101.98C51.79 101.98 51.45 101.55 51.45 100.71C51.45 100.15 51.59 99.73 51.89 99.44C52.12 99.2 52.39 99.08 52.7 99.08C53.06 99.08 53.34 99.21 53.54 99.47L53.56 99.47L53.56 99.15L54.47 99.15L54.48 101.63C54.48 101.93 54.6 102.07 54.83 102.07L55.72 102.07ZM 52.91 98.36L52.08 98.36L52.08 97.47L52.91 97.47ZM 53.57 101.12L53.56 100.41C53.39 100.13 53.18 100 52.93 100C52.53 100 52.35 100.24 52.38 100.71C52.39 100.98 52.53 101.12 52.8 101.12ZM 54.17 98.36L53.34 98.36L53.34 97.47L54.17 97.47ZM 54.17 98.36 "/>
+<path fill-rule="nonzero" d="M 55.55 102.93L57.56 102.93L57.56 102.07L55.55 102.07ZM 55.55 102.93 "/>
+<path fill-rule="nonzero" d="M 61.91 102.93L60.95 102.93C60.47 102.93 60 102.83 59.52 102.63C59.04 102.83 58.56 102.93 58.1 102.93L57.4 102.93L57.4 102.07L57.63 102.07C58 102.07 58.31 102.05 58.53 102C58.12 101.6 57.91 101.14 57.91 100.62C57.91 100.13 58.07 99.76 58.39 99.48C58.69 99.22 59.07 99.09 59.51 99.09C59.95 99.09 60.32 99.22 60.62 99.48C60.95 99.76 61.12 100.13 61.12 100.62C61.12 101.14 60.92 101.59 60.51 102C60.74 102.05 61.05 102.07 61.42 102.07L61.91 102.07ZM 60.2 100.58C60.2 100.36 60.13 100.19 60.02 100.04C59.89 99.87 59.73 99.79 59.52 99.79C59.09 99.79 58.83 100.15 58.83 100.58C58.83 100.86 58.93 101.12 59.12 101.36C59.28 101.55 59.41 101.65 59.52 101.65C59.62 101.65 59.75 101.55 59.91 101.36C60.1 101.12 60.2 100.86 60.2 100.58M59.91 98.41L59.07 98.41L59.07 97.53L59.91 97.53ZM 59.91 98.41 "/>
+<path fill-rule="nonzero" d="M 65.85 102.93L65.08 102.93C64.82 102.93 64.59 102.81 64.41 102.59C64.32 102.47 64.24 102.35 64.19 102.21C64.04 102.64 63.59 102.92 63.12 102.93L61.74 102.93L61.74 102.07L62.77 102.07C62.93 102.07 63.08 102.03 63.22 101.93C63.4 101.82 63.49 101.66 63.49 101.46L63.47 99.72L64.38 99.72C64.38 100.05 64.39 100.5 64.41 101.09C64.41 101.4 64.5 101.64 64.68 101.83C64.83 102 64.98 102.07 65.16 102.07L65.85 102.07ZM 63.53 104.26L62.69 104.26L62.69 103.38L63.53 103.38ZM 64.79 104.26L63.95 104.26L63.95 103.38L64.79 103.38ZM 64.79 104.26 "/>
+<path fill-rule="nonzero" d="M 65.69 102.93L67.7 102.93L67.7 102.07L65.69 102.07ZM 65.69 102.93 "/>
+<path fill-rule="nonzero" d="M 71.21 102.93L70.48 102.93C70.09 102.93 69.73 102.62 69.6 102.21C69.43 102.64 68.99 102.93 68.51 102.93L67.53 102.93L67.53 102.07L68.16 102.07C68.52 102.07 68.89 101.83 68.89 101.46L68.85 97.23L69.76 97.23C69.76 97.88 69.8 100.83 69.81 101.09C69.82 101.66 70.19 102.07 70.55 102.07L71.21 102.07ZM 71.21 102.93 "/>
+<path fill-rule="nonzero" d="M 71.04 102.93L73.05 102.93L73.05 102.07L71.04 102.07ZM 71.04 102.93 "/>
+<path fill-rule="nonzero" d="M 77.63 102.93L72.86 102.93L72.86 102.07L76.69 102.07C76.52 101.03 76.01 100.51 75.18 100.51C74.66 100.51 74.27 100.61 74.03 100.81L73.67 100.09C74.02 99.79 74.54 99.63 75.21 99.63C76.05 99.63 76.7 100 77.12 100.71C77.46 101.29 77.63 102.02 77.63 102.93M75.74 99.01L74.9 99.01L74.9 98.12L75.74 98.12ZM 75.74 99.01 "/>
+<path fill-rule="nonzero" d="M 84.37 102.93L83.14 102.93C82.52 102.93 82.21 102.61 82.21 101.98L81.13 101.98C80.44 101.98 80.09 101.55 80.09 100.71C80.09 100.15 80.24 99.73 80.54 99.44C80.77 99.2 81.04 99.08 81.35 99.08C81.71 99.08 81.99 99.21 82.19 99.47L82.21 99.47L82.21 99.15L83.12 99.15L83.13 101.63C83.13 101.93 83.25 102.07 83.48 102.07L84.37 102.07ZM 81.56 98.36L80.73 98.36L80.73 97.47L81.56 97.47ZM 82.21 101.12L82.21 100.41C82.04 100.13 81.83 100 81.58 100C81.18 100 81 100.24 81.02 100.71C81.04 100.98 81.18 101.12 81.45 101.12ZM 82.82 98.36L81.99 98.36L81.99 97.47L82.82 97.47ZM 82.82 98.36 "/>
+<path fill-rule="nonzero" d="M 84.2 102.93L86.21 102.93L86.21 102.07L84.2 102.07ZM 84.2 102.93 "/>
+<path fill-rule="nonzero" d="M 90.25 102.93L89.39 102.93C89.12 102.93 88.9 102.81 88.71 102.59C88.62 102.47 88.54 102.35 88.5 102.21C88.35 102.64 87.9 102.92 87.42 102.93L86.05 102.93L86.05 102.07L87.07 102.07C87.24 102.07 87.39 102.03 87.52 101.93C87.71 101.82 87.79 101.66 87.79 101.46L87.78 99.72L88.69 99.72C88.69 100.05 88.7 100.5 88.71 101.09C88.71 101.4 88.8 101.64 88.98 101.83C89.13 102 89.29 102.07 89.46 102.07L90.25 102.07ZM 88.64 99.02L87.8 99.02L87.8 98.13L88.64 98.13ZM 88.64 99.02 "/>
+<path fill-rule="nonzero" d="M 90.91 104.26L90.06 104.26L90.06 103.38L90.91 103.38ZM 92.62 101.79C92.62 102.49 92.21 102.93 91.45 102.93L90.09 102.93L90.09 102.07L91.11 102.07C91.45 102.07 91.7 101.86 91.7 101.47C91.7 101.12 91.7 100.84 91.7 100.6C91.69 100.24 91.69 99.94 91.68 99.72L92.6 99.72C92.61 101.11 92.62 101.79 92.62 101.79M92.16 104.26L91.32 104.26L91.32 103.38L92.16 103.38ZM 92.16 104.26 "/>
+<path fill-rule="nonzero" d="M 98.63 102.93L93.66 102.93L94.09 102.07L96.51 102.07C96.46 101.59 96.29 101.21 96.01 100.91C95.77 100.68 95.54 100.55 95.3 100.55L95.3 99.72C95.89 99.72 96.36 99.91 96.73 100.3C97.11 100.7 97.36 101.29 97.45 102.07L98.63 102.07ZM 98.63 102.93 "/>
+<path fill-rule="nonzero" d="M 98.46 102.93L100.47 102.93L100.47 102.07L98.46 102.07ZM 98.46 102.93 "/>
+<path fill-rule="nonzero" d="M 104.41 101.28C104.41 102.29 103.84 102.93 102.86 102.93L100.31 102.93L100.31 102.07L101.36 102.07C101.24 101.82 101.18 101.56 101.18 101.28C101.18 100.26 101.76 99.62 102.76 99.62C103.26 99.62 103.67 99.8 103.99 100.15C104.27 100.47 104.41 100.85 104.41 101.28M103.5 101.29C103.5 101.01 103.43 100.79 103.28 100.62C103.15 100.47 102.98 100.4 102.8 100.4C102.6 100.4 102.45 100.47 102.32 100.62C102.19 100.79 102.13 101 102.13 101.29C102.13 101.56 102.21 101.79 102.36 101.95C102.49 102.1 102.66 102.17 102.84 102.17C103.22 102.17 103.5 101.85 103.5 101.29 "/></g></svg></a><p class="vis">Healthcare for the future, in partnership with Abu Dhabi Stem Cells Center.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="/#excellence">Accreditations</a></li><li><a href="/#milestones">Key milestones</a></li><li><a href="/#specialties">Specialties</a></li><li><a href="/#stories">Patient stories</a></li><li><a href="/#glance">At a glance</a></li></ul></div>
+      <div><h4>[Specialty]</h4><ul><li><a href="#conditions">Conditions we treat</a></li><li><a href="#tests">Tests &amp; treatment</a></li><li><a href="#doctors">Our [specialist]s</a></li><li><a href="#faq">FAQs</a></li><li><a href="#book">Book an appointment</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Khalifa City, Abu Dhabi, UAE</li><li><a href="tel:800140">800 140</a></li><li><a href="mailto:info@adscc.ae">info@adscc.ae</a></li><li><a href="https://www.adscc.ae">www.adscc.ae</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Yas Clinic Khalifa City. In partnership with Abu Dhabi Stem Cells Center.</span><span>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><button class="btn p" data-book>Book appointment</button></div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form class="lead-form" id="bf" method="dialog" novalidate data-form="specialty-dialog">
+    <button type="button" class="x" id="dx" aria-label="Close">×</button>
+    <h3 id="dlg-t">Book a [specialty] appointment</h3>
+    <p class="note" id="dlg-n">Tell us how to reach you and our care team will call you back.</p>
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <div class="f2"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label></div>
+    <label>Message <span class="note">(optional)</span><textarea name="message" rows="3"></textarea></label>
+    <input type="hidden" name="specialty"><input type="hidden" name="doctor"><input type="hidden" name="source">
+    <p class="note">We use your details only to contact you about this request. <a href="/privacy">Privacy policy</a></p>
+    <div class="ok" role="status" hidden></div>
+    <button class="btn p" type="submit" style="justify-self:start">Request appointment</button>
+  </form>
+
+</dialog>
+
+<script src="/specialties/assets/specialty.js"></script>
+</body>
+</html>

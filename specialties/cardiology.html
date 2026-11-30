@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
-  SPECIALTY PAGE TEMPLATE: Cardiology
+  CARDIOLOGY: built from the shared specialty template (/specialties/_template.html,
+  /specialties/assets/specialty.css, /specialties/assets/specialty.js). Edit content here; edit layout in the shared files.
   Before publishing, replace:
     1. https://www.yourdomain.ae  -> the live domain (canonical, Open Graph, JSON-LD)
     2. Sample people (Dr. Sara Al Hammadi, Dr. Karim Nassar, Dr. Priya Menon, Hana Yousef) -> real clinicians and writer,
        in BOTH the visible HTML and the JSON-LD block below; then remove the "Sample profile" pills
     3. Service list, referral and insurance answers -> confirm with the cardiology department
-  To make another specialty: copy this file to /specialties/<slug>.html and edit the blocks marked CONTENT.
+  To make another specialty: start from /specialties/_template.html (its header lists the steps).
 -->
 <title>Cardiology in Abu Dhabi | Heart Specialists | Yas Clinic Khalifa City</title>
 <meta name="description" content="See a consultant cardiologist at Yas Clinic Khalifa City, Abu Dhabi, for chest pain, palpitations, high blood pressure and heart failure. ECG and echo on site in a JCI-accredited hospital. Book online or call 800 140.">
@@ -105,311 +106,9 @@
  ]
 }
 </script>
-<style>
-/* Shares tokens, type and components with the homepage (index.html). Specialty-specific blocks are marked SPEC. */
-:root{color-scheme:light;--bg:#fff;--ink:#0E2238;--muted:#4A5C70;--blue:#006098;--navy:#1F3F8F;--sky:#29ABE2;--cyan:#06A7E0;--teal:#00A6B5;--mist:#EEF7FC;--line:#D5E7F2;--orange:#F47B20;--r:18px;--navh:68px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:136px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--blue)}
-h1,h2,h3{font-family:"Source Sans 3","Nunito Sans",system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(32px,4.2vw,52px);font-weight:800;color:var(--blue);text-transform:uppercase}
-h3{font-size:24px;font-weight:700;color:var(--blue);letter-spacing:-.01em}
-p{margin:0}
-.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:60ch}
-.sub{font-size:22px;color:var(--ink);font-family:"Source Sans 3",sans-serif;margin:14px 0 18px}
-#gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
-main,footer,.nav{position:relative;z-index:1}
-.band{padding:clamp(64px,9vw,120px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--blue);transition:background .25s,color .25s,transform .25s,box-shadow .25s}
-.btn.p{background:var(--blue);color:#fff;box-shadow:0 8px 24px -10px rgba(0,96,152,.7)}
-.btn.p:hover{background:var(--navy);border-color:var(--navy);transform:translateY(-2px)}
-.btn.s{background:rgba(255,255,255,.85);color:var(--blue)}
-.btn.s:hover{background:var(--mist)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.btn svg{width:18px;height:18px;flex:none}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px}
-.skip:focus{top:12px}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* page transition: same-origin navigations between home and specialty pages morph instead of reloading */
-@view-transition{navigation:auto}
-.nav{view-transition-name:site-nav}
-#gl{view-transition-name:swarm}
-::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-::view-transition-old(root){animation:.3s ease both vt-out}
-::view-transition-new(root){animation:.55s .08s cubic-bezier(.2,.7,.2,1) both vt-in}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
-.spec-ico{view-transition-name:spec-ico}
-.spec-title{view-transition-name:spec-title}
-
-/* nav (homepage) */
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s;background:rgba(255,255,255,.94)}
-.nav.on{background:rgba(255,255,255,.94);box-shadow:0 1px 0 var(--line)}
-.logo{color:var(--blue);display:block;width:132px;flex:none}
-.logo svg{width:100%;height:auto;display:block}
-.links{display:flex;gap:22px;margin-left:auto}
-.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}
-.links a:hover,.links a[aria-current]{border-color:var(--sky);color:var(--blue)}
-.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
-.tel{font-weight:700;font-size:15px;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px}
-.tel svg{width:18px;height:18px}
-.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--blue)}
-
-/* SPEC hero: breadcrumb, department, H1, direct answer, book / call */
-.hero{position:relative;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(24px,4vw,56px);padding-top:calc(var(--navh) + 28px);padding-bottom:40px;background:radial-gradient(55% 60% at 76% 42%,#E4F3FC 0%,rgba(228,243,252,0) 70%)}
-.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}
-.crumbs li+li::before{content:"›";margin-right:6px;color:#9DB6C9}
-.crumbs a{color:var(--muted);text-decoration:none;font-weight:600}
-.crumbs a:hover{color:var(--blue);text-decoration:underline}
-.crumbs [aria-current]{color:var(--blue);font-weight:700}
-.eyebrow{display:flex;align-items:center;gap:12px;margin:22px 0 10px;font-weight:700;font-size:15px;color:var(--teal)}
-.eyebrow .spec-ico{width:44px;height:44px;flex:none;padding:8px;border-radius:14px;background:var(--mist);color:var(--blue)}
-.eyebrow svg{width:100%;height:100%;display:block}
-.hero h1{font-size:clamp(46px,6.4vw,92px);font-weight:800;color:var(--blue);line-height:.96;letter-spacing:-.035em;text-transform:uppercase}
-.hero h1 .s{display:block;margin-top:10px;font-size:.36em;letter-spacing:-.01em;color:var(--navy);text-transform:none;font-weight:700;line-height:1.1}
-.hero .spec-title{display:inline-block}
-.answer{margin:20px 0 18px}
-.answer b{color:var(--ink)}
-.av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 14px "Source Sans 3",sans-serif;color:#fff;background:linear-gradient(135deg,var(--navy),var(--cyan))}
-.hside{display:flex;flex-direction:column;align-self:stretch;justify-content:center;gap:0}
-.viz{position:relative;min-height:340px;height:100%}
-.hero .viz{min-height:50svh;flex:1}
-
-/* SPEC on-page navigation */
-.toc{position:sticky;top:var(--navh);z-index:15;background:rgba(255,255,255,.97);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.toc .wrap{display:flex;align-items:center;gap:6px}
-.toc ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.toc ul::-webkit-scrollbar{display:none}
-.toc li{flex:none}
-.toc a{display:block;padding:14px 12px;font-weight:700;font-size:14.5px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
-.toc a:hover{color:var(--blue)}
-.toc a.on{color:var(--blue);border-color:var(--orange)}
-.toc .btn{min-height:40px;padding:0 18px;font-size:14.5px;flex:none}
-
-/* SPEC about the department: intro + clinic information panel, service highlights, when-to-see */
-.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:start}
-.about .lead+.lead{margin-top:16px}
-.info{padding:28px;border-radius:24px;background:linear-gradient(150deg,var(--navy),var(--blue) 60%,var(--cyan));color:#fff;box-shadow:0 30px 70px -40px rgba(0,50,100,.6)}
-.info h3{color:#fff;font-size:22px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:16px}
-.info dl{margin:0 0 22px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:0;font-size:15px;line-height:1.45}
-.info dt,.info dd{padding:10px 0;border-top:1px solid rgba(255,255,255,.2)}
-.info dt{font-weight:700;color:#BFE9FA}
-.info dd{margin:0}
-.info a{color:#fff;font-weight:700}
-.info .btn{width:100%;background:#fff;color:var(--blue);border-color:#fff}
-.info .btn:hover{background:var(--mist)}
-.feats{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.feats li{padding:24px 22px;border-radius:20px;background:var(--mist);display:flex;flex-direction:column;gap:6px}
-.feats svg{width:34px;height:34px;color:var(--teal);margin-bottom:8px}
-.feats b{font:700 19px/1.2 "Source Sans 3",sans-serif;color:var(--blue)}
-.feats span{font-size:15px;color:var(--muted);line-height:1.5}
-.when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:48px;align-items:center}
-.whencard{padding:28px;border-radius:24px;border:1px solid var(--line);background:#fff}
-.whencard h3{margin-bottom:16px}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ticks li{padding-left:30px;position:relative;font-weight:600;line-height:1.45}
-.ticks li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.whenside .viz{min-height:170px;height:170px}
-.whenside .urgent{margin:8px 0 0}
-
-.urgent{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;margin:30px 0;padding:20px 22px;border-radius:20px;background:#FFF4EC;border:1px solid #F8D2B4;font-size:16px;line-height:1.5;color:#5A3416}
-.urgent svg{width:44px;height:44px;color:var(--orange)}
-.urgent b{color:#8A3E08}
-.urgent a{color:#8A3E08;font-weight:800}
-.kind{display:block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:8px;letter-spacing:.02em}
-
-/* SPEC conditions & tests */
-.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:34px}
-.cgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cgrid li{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s,box-shadow .3s}
-.cgrid li:hover{transform:translateY(-4px);border-color:var(--sky);box-shadow:0 24px 50px -36px rgba(0,80,140,.5)}
-.cgrid svg{width:34px;height:34px;color:var(--teal)}
-.cgrid h3{font-size:19px;line-height:1.15}
-.cgrid p{font-size:14.5px;color:var(--muted);line-height:1.5}
-.cgrid li.hl{background:linear-gradient(140deg,var(--navy),var(--blue) 60%,var(--cyan));border:0;color:#fff}
-.cgrid li.hl h3{color:#fff}.cgrid li.hl p{color:#DDEFFA}.cgrid li.hl svg{color:#fff}
-.cgrid li.hl a{color:#fff;font-weight:700}
-.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:56px}
-.tests h3{grid-column:1/-1;margin-bottom:14px}
-.tests div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
-.tests b{color:var(--ink);font-size:16.5px}
-.tests span{color:var(--muted);font-size:14.5px;grid-column:1}
-.tests i{grid-row:1/span 2;grid-column:2;align-self:center;font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--blue);white-space:nowrap}
-.tests i.t{background:#E3F6F7;color:#007C87}
-
-/* SPEC doctor profiles */
-.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;margin-bottom:30px}
-.dhead .viz{min-height:30svh}
-.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.doc{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
-.doc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(0,80,140,.45)}
-.portrait{position:relative;aspect-ratio:5/4;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/22px 22px,linear-gradient(150deg,var(--navy),var(--blue) 55%,var(--cyan));display:grid;place-items:center;color:#fff}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.portrait .mono{font:800 64px/1 "Source Sans 3",sans-serif;letter-spacing:-.03em;opacity:.95}
-.pill{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#8A3E08;font-size:12px;font-weight:700}
-.docb{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.docb h3{font-size:24px}
-.docb .t{font-weight:700;color:var(--teal);font-size:14.5px;margin-top:-4px}
-.docb dl{margin:4px 0 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;font-size:14.5px}
-.docb dt{color:var(--muted)}
-.docb dd{margin:0;font-weight:600}
-.tags{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tags li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--blue)}
-.docb .row{margin-top:auto;padding-top:10px}
-.docb .btn{min-height:44px;padding:0 18px;font-size:15px}
-.more{font-weight:700;text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px;color:var(--blue);font-size:15.5px;transition:gap .25s}
-.more:hover{color:var(--navy);gap:12px}
-
-/* SPEC visit pathway */
-.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
-.steps li{position:relative;padding:26px 22px 22px;border-radius:22px;background:var(--mist);counter-increment:s}
-.steps li::before{content:"0" counter(s);display:block;font:800 44px/1 "Source Sans 3",sans-serif;letter-spacing:-.04em;background:linear-gradient(120deg,var(--navy),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
-.steps b{display:block;font:700 20px/1.2 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:6px}
-.steps span{font-size:15px;color:var(--muted)}
-.bring{margin-top:18px;font-size:15px;color:var(--muted)}
-.bring b{color:var(--ink)}
-
-/* SPEC FAQ */
-.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:700 19px/1.3 "Source Sans 3",sans-serif;color:var(--ink)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--blue);font:700 22px/1 "Nunito Sans",sans-serif;transition:transform .3s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 52px 22px 0;color:var(--muted)}
-
-/* SPEC articles */
-.blog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.post{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit;transition:transform .35s,box-shadow .35s}
-.post:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(0,80,140,.45)}
-.post .art{aspect-ratio:16/9;position:relative;overflow:hidden}
-.post .art svg{position:absolute;inset:0;width:100%;height:100%}
-.post .pb{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.post h3{font-size:21px;line-height:1.2}
-.post p{font-size:15px;color:var(--muted)}
-.post .meta{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
-.bhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-
-/* SPEC conversion band */
-.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.cta .viz{min-height:40svh;margin-top:10px}
-.cta h2{margin-bottom:18px}
-.contact{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
-.contact li{display:flex;gap:12px;align-items:center;font-size:16px}
-.contact svg{width:22px;height:22px;color:var(--teal);flex:none}
-.contact a{color:var(--ink);font-weight:700;text-decoration:none}
-.contact a:hover{color:var(--blue);text-decoration:underline}
-.formcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 40px 80px -50px rgba(0,40,90,.55);display:grid;gap:14px}
-.formcard h3{font-size:28px}
-label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
-input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border:1.5px solid #B9D6E8;border-radius:12px;background:#fff;color:var(--ink);width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(41,171,226,.25)}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ok{padding:14px 16px;border-radius:12px;background:var(--mist);color:var(--blue);font-weight:600;font-size:15px}
-.note{font-size:13px;color:var(--muted)}
-.note a{color:var(--muted)}
-.related{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
-.related h3{font-size:18px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
-.related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.related a{display:inline-flex;min-height:40px;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
-.related a:hover{border-color:var(--sky);color:var(--blue)}
-.pageinfo{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:13.5px;color:var(--muted);line-height:1.55;max-width:100ch}
-.pageinfo a{color:var(--muted)}
-.pageinfo .rev{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--ink)}
-.pageinfo .rev a{color:var(--ink);font-weight:700}
-.pageinfo .av{width:34px;height:34px;font-size:12px}
-
-
-/* footer (homepage) */
-footer{background:linear-gradient(120deg,#1E3B8A 0%,#0A5FA3 55%,#1A9AD6 100%);color:#E6F3FB;padding:72px max(5vw,16px) 28px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
-footer .logo{color:#fff;width:170px}
-footer h4{margin:0 0 14px;font:700 16px "Source Sans 3",sans-serif;color:#fff}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer a{color:#E6F3FB;text-decoration:none}
-footer a:hover{color:#fff;text-decoration:underline}
-footer .vis{margin-top:20px;font-size:17px;max-width:32ch}
-.legal{border-top:1px solid rgba(255,255,255,.2);margin-top:48px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px;opacity:.85}
-
-/* dialog (homepage) */
-dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 32px));box-shadow:0 40px 100px -30px rgba(0,40,90,.5);color:var(--ink)}
-dialog::backdrop{background:rgba(14,34,56,.45)}
-dialog form{padding:30px;display:grid;gap:14px}
-dialog h3{font-size:30px}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--mist);font-size:22px;cursor:pointer;color:var(--blue)}
-
-/* SPEC mobile action bar */
-.mbar{display:none}
-
-/* responsive */
-@media(max-width:1120px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1020px){.links{display:none}.menu{display:grid;place-items:center}.nav .tel{margin-left:auto}.links.open{display:flex;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:0;background:#fff;border-radius:16px;padding:8px 18px;box-shadow:0 20px 50px -20px rgba(0,40,90,.35)}.links.open a{padding:14px 0;border-bottom:1px solid var(--line)}.fgrid{grid-template-columns:1fr 1fr}.docs,.blog{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){
- html{scroll-padding-top:124px}
- .hero,.about,.when,.sechead,.dhead,.faqgrid,.cta,.tests{grid-template-columns:minmax(0,1fr)}
- .hero{align-content:start;gap:0;padding-top:calc(var(--navh) + 8px);min-height:0}
- .hside{display:contents}
- .hero .viz{order:-1;min-height:clamp(130px,20svh,190px);flex:none;margin:0 0 -18px}
- .hero>div:first-child{background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
- .crumbs{order:0}
- .eyebrow{margin-top:14px}
- .answer{margin:14px 0 14px;font-size:16px}
- .whenside .viz{display:none}
- .info{padding:22px}
- .dhead .viz,.cta .viz{position:absolute;inset:0;min-height:0;z-index:-1;margin:0}
- #doctors,#book{position:relative}
- .faq details p{padding-right:0}
- .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -1px 0 var(--line),0 -10px 30px -20px rgba(0,40,90,.4);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
- .mbar.show{transform:none}
- .mbar .btn{flex:1;min-height:48px;padding:0 12px}
- footer{padding-bottom:96px}
-}
-@media(max-width:600px){
- body{font-size:16px}.menu{margin-left:0}.nav{gap:12px}.nav .btn{display:none}.logo{width:112px}
- .hero h1{font-size:clamp(44px,13vw,58px)}
- .hero .row{flex-wrap:nowrap}.hero .row .btn{flex:1 1 auto;padding:0 14px;white-space:nowrap;gap:8px}.mh{display:none}
- .f2{grid-template-columns:minmax(0,1fr)}
- .info dl{grid-template-columns:118px minmax(0,1fr);font-size:14.5px}.info dt{padding-right:8px}
- .feats{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:32px}
- .feats li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 14px;padding:16px 18px;border-radius:16px}
- .feats svg{grid-row:span 2;width:30px;height:30px;margin:0}.feats b{font-size:18px}
- .when{margin-top:32px}.whencard{padding:22px}
- .band:not(.hero){padding-top:52px;padding-bottom:52px}
- .sechead,.dhead{margin-bottom:22px;gap:10px}.sub{font-size:19px;margin:10px 0 12px}
- /* conditions + steps: compact icon-left rows instead of tall stacked cards */
- .cgrid,.steps{grid-template-columns:minmax(0,1fr);gap:10px}
- .cgrid li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 14px;padding:16px 18px;border-radius:16px}
- .cgrid svg{grid-row:span 2;width:30px;height:30px}.cgrid h3{font-size:18px}
- .steps{margin-top:22px}.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:16px 18px;border-radius:16px}
- .steps li::before{grid-row:span 2;margin:0;font-size:34px}.steps b{font-size:18px;margin:0}
- .tests{margin-top:40px}
- .portrait{aspect-ratio:16/10}.portrait .mono{font-size:52px}
- .docb{padding:18px 18px 20px}.docb h3{font-size:22px}.docb dl{grid-template-columns:86px minmax(0,1fr)}
- .docb .row{flex-wrap:nowrap}.docb .btn{padding:0 14px;white-space:nowrap}
- .urgent{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px}.urgent svg{width:28px;height:28px}
- .faq summary{font-size:17px;padding:16px 0}
- .formcard h3{font-size:24px}
- .mbar .btn{white-space:nowrap;font-size:15px;padding:0 10px}
- .toc .btn{display:none}
- .fgrid{grid-template-columns:1fr;gap:28px}
-}
-@media(max-width:860px){
- /* doctors + articles: swipeable carousels with the next card peeking */
- .docs,.blog{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 18px;scroll-padding:0 max(5vw,16px)}
- .docs::-webkit-scrollbar,.blog::-webkit-scrollbar{display:none}
- .docs>*,.blog>*{flex:0 0 min(86%,340px);scroll-snap-align:start}
- footer ul{gap:0}footer ul a{display:inline-flex;align-items:center;min-height:44px}}
-@media(hover:none){.doc:hover,.post:hover,.cgrid li:hover{transform:none;box-shadow:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/specialties/assets/specialty.css">
 </head>
-<body>
+<body data-specialty="Cardiology" data-shape="heart">
 <canvas id="gl" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -473,7 +172,7 @@ dialog h3{font-size:30px}
      What do you do?        one-paragraph direct answer (#answer, speakable)
      Why trust you?         JCI, DOH, named medical reviewer + date
      What next?             book / call / call-back form -->
-<section class="hero band" id="hero" data-stage="heart">
+<section class="hero band" id="hero" data-stage="hero">
   <div>
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#specialties">Specialties</a></li><li aria-current="page">Cardiology</li></ol></nav>
     <p class="eyebrow"><span class="spec-ico" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="44.26 102.98 28.71 28.71"><path d="M 66.49 109.96C63.2 108.68 60.11 109.76 57.89 112.43C59.41 113.39 60.4 115.02 60.97 116.7C61.07 116.95 60.95 117.21 60.72 117.31C60.48 117.41 60.21 117.27 60.12 117.01C59.62 115.48 58.61 113.79 57.16 113.04C56.03 112.46 54.73 112.44 53.55 112.88C52.46 113.29 51.57 114.04 51.04 115.08C50.13 116.83 49.93 118.88 50.38 120.8C50.44 121.05 50.29 121.26 50.06 121.34C49.9 121.4 49.59 121.32 49.53 121.07C48.97 118.94 49.24 116.67 50.22 114.69C50.13 112.32 51.28 110.62 53.47 109.76C53.07 108.66 53.02 107.6 52.98 106.46C52.96 106.08 53.04 105.74 53.34 105.49C54.12 104.83 55.6 104.78 56.61 105.04C57.18 105.18 57.86 105.57 57.88 106.12C57.9 106.66 57.91 107.19 58.04 107.73C58.36 107.5 58.67 107.33 58.99 107.18L59 105.43C59.06 104.54 59.86 103.9 60.72 103.99C61.61 104.09 62.21 104.88 62.12 105.79L62.46 104.95C62.79 104.16 63.68 103.78 64.46 104.08C65.24 104.39 65.66 105.24 65.37 106.1C66.12 105.55 67.1 105.7 67.62 106.43C68.14 107.14 67.93 108.13 67.19 108.65L66.62 109.04C67.12 109.24 67.56 109.39 67.99 109.65C68.89 110.19 68.68 111.87 67.82 112.8C67.54 113.11 67.2 113.31 66.78 113.32C66.62 113.32 66.45 113.26 66.29 113.21C65.46 112.96 64.62 112.83 63.73 112.87C65.04 113.69 65.84 115.16 66.35 116.61C66.8 118.03 67.02 119.49 66.96 120.98C66.95 121.23 66.66 121.38 66.47 121.36C66.22 121.32 66.06 121.13 66.06 120.87C66.11 118.83 65.65 116.55 64.49 114.85C64.27 114.52 64.02 114.25 63.73 113.98C63.31 113.57 62.75 113.32 62.16 113.34C62 113.39 61.87 113.57 61.74 113.67C61.54 113.84 61.29 113.81 61.13 113.64C60.7 113.19 61.49 112.64 62.06 112.36C63.21 111.82 64.48 111.89 65.71 112.13C65.65 111.3 65.93 110.56 66.49 109.96M61.23 106.55L61.21 105.44C61.2 105.11 60.87 104.88 60.57 104.88C60.27 104.88 59.92 105.09 59.92 105.43L59.9 106.83C60.34 106.7 60.75 106.6 61.23 106.55M64.16 106.73L64.53 105.75C64.65 105.42 64.45 105.05 64.14 104.94C63.79 104.81 63.41 104.96 63.29 105.31L62.84 106.49C63.29 106.54 63.71 106.6 64.16 106.73M56.51 106.49C56.71 106.43 56.86 106.36 56.99 106.21C56.88 106.09 56.74 106.01 56.57 105.95C55.85 105.71 55.07 105.71 54.35 105.94C54.16 106 54 106.08 53.88 106.21C54.02 106.36 54.18 106.44 54.37 106.5C55.06 106.71 55.8 106.71 56.51 106.49M66.25 108.2L66.75 107.86C67.05 107.65 67.1 107.21 66.88 106.92C66.66 106.64 66.27 106.58 65.97 106.79L65.29 107.24C65.68 107.5 65.98 107.8 66.25 108.2M51.27 113.27C51.93 112.66 52.62 112.22 53.44 111.98C54.07 111.77 54.71 111.68 55.39 111.69C55.77 110.46 56.32 109.28 57.25 108.4C57.14 108.01 57.1 107.65 57.04 107.25C56.04 107.64 54.96 107.66 53.93 107.29C53.92 108.04 54.08 108.79 54.35 109.5C54.55 109.43 54.72 109.38 54.91 109.39C55.13 109.44 55.28 109.64 55.27 109.85C55.27 110.06 55.11 110.23 54.88 110.28C54.12 110.44 53.4 110.7 52.75 111.14C52.02 111.65 51.46 112.39 51.27 113.27M57.08 112.01C57.9 110.99 58.85 110.14 59.97 109.52C61.67 108.56 63.61 108.29 65.5 108.72C65.35 108.41 65.12 108.23 64.89 108.04C64.49 107.79 64.07 107.61 63.59 107.52C62.26 107.25 60.86 107.38 59.6 107.89C57.84 108.61 56.86 110.03 56.29 111.79C56.58 111.84 56.8 111.93 57.08 112.01M67.56 110.45C67.52 110.36 67.33 110.41 67.27 110.47C66.45 111.18 66.52 112.34 66.77 112.41C67.13 112.5 67.98 111.27 67.56 110.45 " fill="currentColor" fill-rule="nonzero"/><path d="M 61.32 120.8L59.01 126.91C58.95 127.07 58.75 127.14 58.63 127.14C58.51 127.15 58.29 127.08 58.22 126.91L55.48 119.51L54.14 122.85C54.07 123.02 53.93 123.11 53.74 123.14L46.57 123.14C46.32 123.14 46.16 122.91 46.15 122.71C46.13 122.5 46.3 122.25 46.55 122.25L53.42 122.24L55.11 118.02C55.18 117.84 55.39 117.78 55.56 117.8C55.73 117.81 55.88 117.93 55.94 118.14L58.62 125.4L60.86 119.45C60.93 119.25 61.07 119.14 61.26 119.12C61.43 119.11 61.62 119.21 61.7 119.39L62.92 122.24L70.64 122.25C70.91 122.25 71.09 122.45 71.09 122.69C71.09 122.89 70.93 123.14 70.67 123.14L62.62 123.14C62.4 123.12 62.25 123 62.19 122.8ZM 61.32 120.8 " fill="currentColor" fill-rule="nonzero"/><path d="M 66.46 124.5C66.33 125.22 66.15 125.9 65.93 126.59C65.5 127.88 64.81 129.23 63.66 129.98C62.99 130.42 62.23 130.66 61.42 130.69C59.54 130.76 57.43 129.92 55.75 129.06C53.8 128.07 52.18 126.58 51.01 124.73C50.86 124.5 50.92 124.23 51.14 124.09C51.35 123.96 51.61 124.01 51.76 124.25C52.91 126.07 54.54 127.5 56.49 128.43C58.89 129.57 62.3 130.88 64.11 128.3C64.92 127.15 65.28 125.76 65.58 124.39C65.63 124.14 65.85 124 66.07 124.03C66.27 124.05 66.5 124.25 66.46 124.5 " fill="currentColor" fill-rule="nonzero"/></svg></span>Department of Cardiology · Khalifa City, Abu Dhabi</p>
@@ -498,8 +197,8 @@ dialog h3{font-size:30px}
   </div>
 </nav>
 
-<!-- ABOUT THE DEPARTMENT: intro + clinic information panel, service highlights, when to see a cardiologist -->
-<section class="band" id="overview" data-stage="ecg">
+<!-- ABOUT THE DEPARTMENT: intro + clinic information panel, service highlights, when to see a specialist -->
+<section class="band" id="overview">
   <div class="wrap">
     <div class="about">
       <div>
@@ -529,31 +228,33 @@ dialog h3{font-size:30px}
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="10" r="5"/><circle cx="16.5" cy="15.5" r="3.5"/></svg><b>Cardio-oncology</b><span>Heart care alongside the hospital's transplant and CAR-T teams.</span></li>
     </ul>
 
-    <div class="when">
-      <div class="whencard">
+    <div class="when" id="when">
+      <div>
         <h3>When to see a cardiologist</h3>
-        <ul class="ticks">
-          <li>Chest discomfort, pressure or tightness, especially on exertion</li>
-          <li>A racing, pounding or irregular heartbeat</li>
-          <li>Breathlessness, swollen ankles or unusual tiredness</li>
-          <li>Dizziness or fainting</li>
-          <li>High blood pressure or cholesterol that is hard to control</li>
-          <li>A family history of heart disease at a young age</li>
-        </ul>
+        <p class="lead">Book an appointment if you notice any of these, or if your family doctor has suggested a heart check.</p>
+        <button class="btn p" data-book>Book an appointment</button>
       </div>
-      <div class="whenside">
-        <div class="viz" data-w="4.8" aria-hidden="true"></div>
-        <div class="urgent" role="note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-          <p><b>Is it an emergency?</b> Call <a href="tel:998">998</a> for an ambulance if you have chest pain or pressure lasting more than a few minutes, pain spreading to the arm, jaw or back, sudden breathlessness, cold sweats, nausea or fainting. Do not wait for a clinic appointment.</p>
-        </div>
-      </div>
+      <ol class="signs">
+        <li>Chest discomfort, pressure or tightness, especially on exertion</li>
+        <li>A racing, pounding or irregular heartbeat</li>
+        <li>Breathlessness, swollen ankles or unusual tiredness</li>
+        <li>Dizziness or fainting</li>
+        <li>High blood pressure or cholesterol that is hard to control</li>
+        <li>A family history of heart disease at a young age</li>
+      </ol>
     </div>
+    <!-- Optional urgent-care strip: keep the wording specific to the specialty, or delete the block -->
+    <aside class="alert" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <p><b>Is it an emergency?</b> Chest pain lasting more than a few minutes, pain spreading to the arm, jaw or back, sudden breathlessness or fainting needs an ambulance. Do not wait for a clinic appointment.</p>
+      <a class="btn" href="tel:998">Call 998</a>
+    </aside>
+
   </div>
 </section>
 
 <!-- CONDITIONS -->
-<section class="band" id="conditions" style="background:linear-gradient(180deg,#fff,var(--mist) 40%,#fff)">
+<section class="band wash" id="conditions">
   <div class="wrap">
     <div class="sechead"><div><h2>Conditions we treat</h2><p class="sub">From first symptoms to long-term care</p></div><p class="lead">Our cardiologists diagnose and manage the full range of common and complex heart and circulation conditions in adults.</p></div>
     <ul class="cgrid">
@@ -623,7 +324,7 @@ dialog h3{font-size:30px}
 </section>
 
 <!-- VISIT -->
-<section class="band" id="visit" style="padding-top:clamp(32px,4vw,60px)">
+<section class="band tight" id="visit">
   <div class="wrap">
     <h2>Your visit, step by step</h2>
     <ol class="steps">
@@ -637,7 +338,7 @@ dialog h3{font-size:30px}
 </section>
 
 <!-- FAQ: keep text identical to the FAQPage JSON-LD -->
-<section class="band" id="faq" style="background:var(--mist)">
+<section class="band tint" id="faq">
   <div class="wrap faqgrid">
     <div><h2>Common questions</h2><p class="sub">Quick answers about cardiology</p><p class="lead">Can't find your question? Call <a href="tel:800140">800 140</a> or <a href="#book">request a call back</a>.</p></div>
     <div class="faq">
@@ -676,7 +377,7 @@ dialog h3{font-size:30px}
 </section>
 
 <!-- CONVERSION -->
-<section class="band" id="book" data-stage="heart" style="padding-top:clamp(40px,5vw,72px)">
+<section class="band near" id="book" data-stage="hero">
   <div class="wrap">
     <div class="cta">
       <div>
@@ -790,206 +491,6 @@ dialog h3{font-size:30px}
 
 </dialog>
 
-<script>
-{
-const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- nav ---------- */
-const nav=$('#nav'),links=$('#links'),menu=$('#menu');
-menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
-
-/* ---------- on-page nav highlight ---------- */
-const tocU=$('#toc'),tocA=$$('#toc a'),secs=tocA.map(a=>$(a.getAttribute('href')));
-// keep the active link visible by scrolling the bar sideways only. Never use scrollIntoView here:
-// it also scrolls the page and fights the user's wheel/touch scroll (the page "sticks" and jumps back)
-function tocOn(){const y=innerHeight*.35;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});
- tocA.forEach((a,i)=>{const on=i===k;if(a.classList.contains('on')!==on){a.classList.toggle('on',on);
-  if(on&&tocU.scrollWidth>tocU.clientWidth){const l=a.offsetLeft-tocU.offsetLeft,r=l+a.offsetWidth;if(l<tocU.scrollLeft||r>tocU.scrollLeft+tocU.clientWidth)tocU.scrollLeft=Math.max(0,l-24)}}})}
-
-/* ---------- leads: every .lead-form records page + campaign context and pushes a dataLayer event ---------- */
-const q=new URLSearchParams(location.search),ctx={page:location.pathname,ref:document.referrer||'direct'};
-['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'].forEach(k=>{if(q.get(k))ctx[k]=q.get(k)});
-$$('.lead-form [name=source]').forEach(i=>i.value=JSON.stringify(ctx));
-window.dataLayer=window.dataLayer||[];
-$$('.lead-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=$('.ok',f),d=Object.fromEntries(new FormData(f));ok.hidden=false;
- if(!String(d.name||'').trim()||!String(d.phone||'').trim()||!String(d.email||'').trim()){ok.textContent='Please add your full name, email and phone number.';return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email).trim())){ok.textContent='Please check your email address.';return}
- window.dataLayer.push({event:'generate_lead',form:f.dataset.form,specialty:'Cardiology',doctor:d.doctor||''});
- ok.textContent=`Thank you, ${String(d.name).trim()}. This preview form is not yet connected to the booking system, so no request was sent. Please call 800 140.`}));
-
-/* ---------- booking dialog ---------- */
-const dlg=$('#dlg');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;const doc=b.getAttribute('data-doc');$('#bf [name=doctor]').value=doc||'';$('#dlg-t').textContent=doc?`Book with ${doc}`:'Book a cardiology appointment';$('#bf .ok').hidden=true;
- window.dataLayer.push({event:'book_click',location:b.closest('section,header,nav,.mbar')?.id||'page',doctor:doc||''});
- try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
-$('#dx').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-
-/* ---------- mobile action bar: shown whenever the hero buttons are off-screen (incl. below the first fold), hides over the booking form ---------- */
-const mbar=$('#mbar'),hc=$('#herocta'),bk=$('#lf');
-function bar(){const h=hc.getBoundingClientRect(),a=!(h.top<innerHeight-70&&h.bottom>0),b=bk.getBoundingClientRect();mbar.classList.toggle('show',a&&!(b.top<innerHeight&&b.bottom>0))}
-
-/* ---------- stages (same model as the homepage: a fixed WebGL swarm travels into each section's .viz) ---------- */
-const SHAPE={net:0,heart:1,ecg:2};
-const stages=$$('[data-stage]'),vizs=stages.map(s=>$('.viz',s)),shapeOf=stages.map(s=>SHAPE[s.dataset.stage]);
-let anchors=[];
-function layout(){anchors=stages.map(s=>{const r=s.getBoundingClientRect(),top=r.top+scrollY,h=r.height,vh=innerHeight;return h<=vh?[top+h/2-vh/2,top+h/2-vh/2]:[top,top+h-vh]})}
-function target(){const y=scrollY,A=anchors;if(!A.length||y<=A[0][1])return 0;
- for(let i=0;i<A.length;i++){if(y>=A[i][0]&&y<=A[i][1])return i;if(i<A.length-1&&y>A[i][1]&&y<A[i+1][0]){const g=A[i+1][0]-A[i][1],L=innerWidth<=860?Math.min(g,innerHeight*.7):Math.min(g,innerHeight*1.2);return i+Math.min(1,(y-A[i][1])/L)}}return A.length-1}
-
-/* ---------- WebGL particles ---------- */
-const cv=$('#gl'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
-const small=innerWidth<700,N=small?5500:11000;
-let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,gs=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return (u-2)*.87};
-const TAU=Math.PI*2,S=[new Float32Array(N*4),new Float32Array(N*4),new Float32Array(N*4)],R=new Float32Array(N*4);
-const sph=()=>{const y=rnd()*2-1,r=Math.sqrt(1-y*y),a=rnd()*TAU;return[Math.cos(a)*r,y,Math.sin(a)*r]};
-// tags: 0 brand palette, 1 orange, 2 teal, 3 glass bubble, 4 deep navy
-// 0 network: the homepage "specialties" figure, so arriving from the homepage starts where it left off
-const NODES=[];for(let i=0;i<23;i++){const y=1-2*(i+.5)/23,r=Math.sqrt(1-y*y),a=i*2.39996;NODES.push([Math.cos(a)*r*.85,y*.85,Math.sin(a)*r*.85])}
-const NB=NODES.map((a,i)=>NODES.map((b,j)=>[j,Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])]).filter(x=>x[0]!==i).sort((p,q)=>p[1]-q[1]).slice(0,3).map(x=>x[0]));
-function net(){const t=rnd(),ni=Math.floor(rnd()*23),n=NODES[ni];
- if(t<.5)return[n[0]+gs()*.045,n[1]+gs()*.045,n[2]+gs()*.045,ni%6===0?1:4];
- if(t<.86){const m=NODES[NB[ni][Math.floor(rnd()*3)]],v=rnd(),q=[n[0]+(m[0]-n[0])*v,n[1]+(m[1]-n[1])*v,n[2]+(m[2]-n[2])*v],L=Math.hypot(...q)||1;return[...q.map(x=>x/L*.85+gs()*.006),2]}
- const d=sph();return[d[0]*1.08,d[1]*1.08,d[2]*1.08,0]}
-// 1 heart: implicit heart surface (x²+9/4·d²+y²−1)³ − x²y³ − 9/80·d²y³ = 0, tilted like the anatomical heart, with aorta, coronaries and conduction path
-const hf=(x,y,z)=>{const a=x*x+2.25*z*z+y*y-1;return a*a*a-x*x*y*y*y-.1125*z*z*y*y*y};
-function hr(d){let r=0;while(r<2&&hf(d[0]*r,d[1]*r,d[2]*r)<0)r+=.03;let lo=Math.max(0,r-.03),hi=r;for(let k=0;k<14;k++){const m=(lo+hi)/2;hf(d[0]*m,d[1]*m,d[2]*m)<0?lo=m:hi=m}return lo}
-const HS=.84,HT=-.32,hc_=Math.cos(HT),hs_=Math.sin(HT);
-const hx=p=>{const x=p[0]*HS,y=p[1]*HS-.08,z=p[2]*HS;return[x*hc_-y*hs_,x*hs_+y*hc_,z]};
-const dir=(th,ph)=>[Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)];
-const onH=(th,ph,o=1)=>{const d=dir(th,ph),r=hr(d)*o;return hx(d.map(x=>x*r))};
-const AO=s=>s<.45?[.12,.72+s*1.1,-.05]:(()=>{const a=(s-.45)/.55*Math.PI;return[.12-.42*(1-Math.cos(a))*.5*2*.5-.0, 1.2+Math.sin(a)*.22,-.05-.18*(1-Math.cos(a))*.5]})();
-function heart(){const t=rnd();let p,tag=0;
- if(t<.16){const d=sph(),r=hr(d)*(1+gs()*.008);p=hx(d.map(x=>x*r));tag=rnd()<.15?4:0}
- else if(t<.6){const lat=rnd()<.55,th=lat?rnd()*TAU:Math.floor(rnd()*10)/10*TAU,ph=lat?(Math.floor(rnd()*7)+.5)/7*Math.PI:.06+rnd()*(Math.PI-.12);
-  p=onH(th,ph,1.004).map(x=>x+gs()*.004);tag=rnd()<.25?4:0}
- else if(t<.66){const d=sph(),r=hr(d)*Math.cbrt(rnd())*.92;p=hx(d.map(x=>x*r));tag=4}
- else if(t<.8){const b=Math.floor(rnd()*4),s=rnd(),B=[[.55,.9,1.1,.5],[-.2,.95,-.9,.55],[1.35,.95,.4,1.3],[-1.1,1,-.4,1.2]][b];
-  p=onH(B[0]+B[2]*s+.08*Math.sin(s*9+b),B[1]+B[3]*s,1.015).map(x=>x+gs()*.006);tag=2}
- else if(t<.9){const s=Math.pow(rnd(),.8),c=AO(s),d=sph(),r=.13*(1-s*.25);p=[c[0]+d[0]*r,c[1]+d[1]*r,c[2]+d[2]*r];
-  p=hx(p.map(x=>x/HS));tag=rnd()<.3?4:0}
- else if(t<.93){const k=Math.floor(rnd()*3),s=rnd(),c=AO(.58+k*.13);p=hx([c[0],c[1]+.06+s*.3,c[2]].map(x=>x/HS+gs()*.01));tag=0}
- else if(t<.96){const s=rnd();p=onH(.5+s*.6,.42+s*1.6,1.02).map(x=>x+gs()*.006);tag=1}
- else{const d=sph(),r=1.25+rnd()*.5;p=[d[0]*r,d[1]*r*.9,d[2]*r*.6];tag=rnd()<.6?3:0}
- return[p[0],p[1]+.04,p[2],tag]}
-// 2 ECG trace: points spaced by arc length along a PQRST waveform, over a faint monitor grid
-const EW=2.3,EP=1.15;
-const ecg=x=>{const ph=((x+EW)/EP)%1,g=(c,w,a)=>a*Math.exp(-(((ph-c)/w)**2));return g(.2,.035,.11)+g(.37,.012,-.09)+g(.41,.013,.9)+g(.45,.012,-.24)+g(.66,.05,.24)};
-const EPTS=[];{let L=0,px=-EW,py=ecg(-EW);for(let i=0;i<=3000;i++){const x=-EW+i/3000*2*EW,y=ecg(x);L+=Math.hypot(x-px,y-py);EPTS.push([x,y,L]);px=x;py=y}}
-const ETOT=EPTS[EPTS.length-1][2];
-function ecgPt(){const t=rnd();
- if(t<.78){const l=rnd()*ETOT;let lo=0,hi=EPTS.length-1;while(hi-lo>1){const m=(lo+hi)>>1;EPTS[m][2]<l?lo=m:hi=m}const p=EPTS[lo];return[p[0],p[1]-.18+gs()*.01,gs()*.03,rnd()<.04?1:(rnd()<.5?2:0)]}
- if(t<.95){const gx=Math.round((rnd()*2-1)*EW/.23)*.23,gy=Math.round((rnd()*1.4-.62)/.23)*.23;return[gx+gs()*.004,gy-.18+gs()*.004,0,4]}
- return[(rnd()*2-1)*EW,(rnd()-.5)*1.4-.18,gs()*.1,3]}
-for(let i=0;i<N;i++){S[0].set(net(),i*4);S[1].set(heart(),i*4);S[2].set(ecgPt(),i*4);R.set([Math.pow(rnd(),2.2),rnd(),rnd(),rnd()],i*4)}
-
-const VS=`precision highp float;
-attribute vec4 a0,a1,a2,r;
-uniform float uA,uB,uF,uT,uI,uFade,uPx,uBeat,uScan;uniform vec2 uOff,uSc,uM;
-varying vec3 vC;varying float vA,vB;
-vec3 rY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
-vec3 rX(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
-vec4 shp(float i){
- if(i<.5)return vec4(rX(rY(a0.xyz,uT*.13),.25),a0.w);
- if(i<1.5)return vec4(rX(rY(a1.xyz,sin(uT*.3)*.45),.12),a1.w);
- return vec4(rX(a2.xyz,.18),a2.w);}
-vec3 col(float g){
- if(g<.5){vec3 c1=vec3(.12,.25,.56),c2=vec3(0.,.4,.66),c3=vec3(.09,.62,.88);vec3 c=r.y<.5?mix(c1,c2,r.y*2.):mix(c2,c3,(r.y-.5)*2.);return mix(c,mix(vec3(.96,.48,.13),vec3(1.,.66,.3),r.y),step(.955,r.w));}
- if(g<1.5)return mix(vec3(.93,.42,.08),vec3(1.,.62,.25),r.y);
- if(g<2.5)return mix(vec3(0.,.62,.68),vec3(.05,.72,.85),r.y);
- if(g<3.5)return mix(vec3(.1,.55,.86),vec3(.2,.68,.92),r.y);
- return mix(vec3(.08,.2,.5),vec3(0.,.33,.6),r.y);}
-float bub(float g){return g>2.5&&g<3.5?1.:(g<.5?step(.93,r.x):0.);}
-void main(){
- float f=clamp((uF-r.z*.35)/.65,0.,1.);f=f*f*(3.-2.*f);
- vec4 A=shp(uA),B=shp(uB);
- vec3 pos=mix(A.xyz,B.xyz,f);
- float diff=step(.5,abs(uA-uB));
- pos+=diff*sin(f*3.14159)*.35*vec3(sin(r.z*61.),cos(r.w*47.),sin(r.y*29.));
- pos+=.008*vec3(sin(uT*.7+r.z*40.),cos(uT*.6+r.z*31.),sin(uT*.5+r.w*23.));
- float wH=(abs(uA-1.)<.5?1.-f:0.)+(abs(uB-1.)<.5?f:0.);
- float wE=(uA>1.5?1.-f:0.)+(uB>1.5?f:0.);
- pos*=1.+.045*uBeat*wH;
- float e=clamp(uI*1.6-r.z*.6,0.,1.);e=1.-pow(1.-e,3.);
- pos=mix(pos*.015,pos,e);
- pos=rY(rX(pos,uM.y*.18),uM.x*.25);
- float z=3.4/(3.4-pos.z);
- gl_Position=vec4(pos.xy*z*uSc+uOff,0.,1.);
- vB=mix(bub(A.w),bub(B.w),f);
- float d=uScan-a2.x;d+=d<0.?4.6:0.;
- float trail=exp(-d*.9)*step(.5,abs(a2.w-4.))+.0;
- float grid=1.-step(.5,abs(a2.w-4.));
- float scan=mix(.12+.88*trail,.35,grid);
- gl_PointSize=uPx*mix(.75+r.x*1.4,2.3+r.x*1.6,vB)*z*(1.+wE*trail*.5*(1.-grid)+wH*.3);
- vC=mix(col(A.w),col(B.w),f);
- float hot=mix(step(.5,A.w)*step(A.w,1.5),step(.5,B.w)*step(B.w,1.5),f);
- vA=(.5+.45*(1.-r.x))*clamp(z*1.1-.25,.3,1.)*uFade*(.35+.65*e)*(1.+hot*.25+wH*(.3+uBeat*.35))*mix(1.,scan,wE);}`;
-const FS=`precision mediump float;varying vec3 vC;varying float vA,vB;
-void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;
- float a=smoothstep(1.,.15,d);a*=a;
- float ring=smoothstep(.6,.84,d)*smoothstep(1.,.9,d);
- float hl=smoothstep(.28,0.,length(gl_PointCoord-vec2(.36,.34))*2.);
- a=mix(a,ring*.9+.1*smoothstep(1.,0.,d),vB);
- vec3 c=mix(vC,vec3(1.),smoothstep(.45,0.,d)*.3*(1.-vB));
- gl_FragColor=vec4(c*a*vA+vec3(hl*.55*vB*vA),a*vA+hl*.2*vB*vA);}`;
-let prog=null,U={};
-if(gl){
- const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
- try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
-  const buf=(name,data)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const l=gl.getAttribLocation(prog,name);if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,0,0)};
-  S.forEach((s,i)=>buf('a'+i,s));buf('r',R);
-  ['uA','uB','uF','uT','uI','uFade','uPx','uBeat','uScan','uOff','uSc','uM'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
-  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);
- }catch(err){console.warn(err);prog=null}
-}
-let W=0,H=0,dpr=1;
-function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(w!==W||h!==H){dpr=Math.min(devicePixelRatio||1,small?1.5:1.75);W=w;H=h;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(gl)gl.viewport(0,0,cv.width,cv.height)}layout()}
-// desktop: swarm sits inside each stage's .viz. mobile: hero keeps its inline figure; elsewhere a calm, faint centred background
-function vrect(i){const v=vizs[i],r=v.getBoundingClientRect(),abs=getComputedStyle(v).position==='absolute'||r.height<2,
- o={cx:(r.left+r.width/2)/W*2-1,cy:1-(r.top+r.height/2)/H*2,u:Math.max(60,Math.min(r.height/(+v.dataset.h||2),r.width/(+v.dataset.w||2.4))),a:1};
- if(innerWidth>860)return o;
- const vh=innerHeight,g={cx:0,cy:1-vh/H,u:Math.min(W*.4,vh*.28),a:.12};
- if(i!==0||abs)return g;
- const vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.max(1,Math.min(r.height,vh)),k=1-Math.min(1,vis*1.25);
- return{cx:o.cx+(g.cx-o.cx)*k,cy:o.cy+(g.cy-o.cy)*k,u:o.u+(g.u-o.u)*k,a:1+(g.a-1)*k}}
-
-// arriving from the homepage: start as the homepage's specialties network, exactly where it was on screen, then become the heart
-let from=null;try{const s=JSON.parse(sessionStorage.getItem('yas-swarm')||'null');sessionStorage.removeItem('yas-swarm');if(s&&Date.now()-s.ts<8000&&scrollY<innerHeight*.5)from=s}catch(_){}
-let P=0,mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),intro=(RM||from)?1:0,last=t0,T=from?from.t||0:0,entry=from&&!RM?0:1;
-addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
-if(from){mx=tmx=from.mx||0;my=tmy=from.my||0}
-const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-let lastY=-1,lastH=-1;
-function draw(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
- if(!RM)T+=dt;
- intro=RM||from?1:Math.min(1,(now-t0)/2600);
- const tg=target();P+=(tg-P)*(RM?1:1-Math.pow(.0009,dt));if(Math.abs(tg-P)<1e-4)P=tg;
- mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
- if(scrollY!==lastY||innerHeight!==lastH){lastY=scrollY;lastH=innerHeight;nav.classList.toggle('on',scrollY>30);tocOn();bar()}
- if(!prog)return;
- const i0=Math.floor(P),i1=Math.min(i0+1,stages.length-1),f0=P-i0,f=f0*f0*(3-2*f0),A=vrect(i0),B=vrect(i1);
- let cx=A.cx+(B.cx-A.cx)*f,cy=A.cy+(B.cy-A.cy)*f,u=A.u+(B.u-A.u)*f,sa=shapeOf[i0],sb=shapeOf[i1],sf=f0;
- let fade=(A.a+(B.a-A.a)*f)*(1-(innerWidth>860?.75:.3)*Math.sin(Math.PI*f0));
- if(entry<1){entry=Math.min(1,entry+dt/1.7);const k=ease(entry);
-  cx=from.cx+(cx-from.cx)*k;cy=from.cy+(cy-from.cy)*k;u=from.u+(u-from.u)*k;fade=(from.a??1)+(fade-(from.a??1))*k;
-  sb=sa;sa=SHAPE.net;sf=Math.min(1,k*1.15)}
- if(sa===sb)sf=0;
- const ph=(T%1.05)/1.05,beat=RM?0:Math.exp(-(((ph-.42)/.045)**2))+.55*Math.exp(-(((ph-.6)/.05)**2));
- gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
- gl.uniform1f(U.uA,sa);gl.uniform1f(U.uB,sb);gl.uniform1f(U.uF,sf);
- gl.uniform1f(U.uT,T);gl.uniform1f(U.uI,intro);gl.uniform1f(U.uFade,fade);gl.uniform1f(U.uBeat,beat);
- gl.uniform1f(U.uScan,RM?EW:-EW+((T/(1.05*4))%1)*2*EW);
- gl.uniform1f(U.uPx,Math.max(1.4,Math.min(4.2,2.3*u/300))*dpr);
- gl.uniform2f(U.uOff,cx,cy);gl.uniform2f(U.uSc,u*2/W,u*2/H);gl.uniform2f(U.uM,RM?0:mx,RM?0:my);
- gl.drawArrays(gl.POINTS,0,N)}
-function frame(now){draw(now);requestAnimationFrame(frame)}
-addEventListener('resize',size);addEventListener('load',layout);
-if(document.fonts)document.fonts.ready.then(layout);
-size();draw(performance.now());requestAnimationFrame(frame);
-}
-</script>
+<script src="/specialties/assets/specialty.js"></script>
 </body>
 </html>
