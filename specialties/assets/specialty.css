@@ -125,26 +125,26 @@ main,footer,.nav{position:relative;z-index:1}
 .cgrid li.hl h3{color:#fff}.cgrid li.hl p{color:#DDEFFA}.cgrid li.hl svg{color:#fff}
 .cgrid li.hl a{color:#fff;font-weight:700}
 
-/* SPEC doctor profiles */
 .dhead{margin-bottom:28px}
 .dhead .lead{margin-top:12px}
-.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.doc{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
-.doc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(0,80,140,.45)}
-.portrait{position:relative;aspect-ratio:5/4;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/22px 22px,linear-gradient(150deg,var(--navy),var(--blue) 55%,var(--cyan));display:grid;place-items:center;color:#fff}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.portrait .mono{font:800 64px/1 "Source Sans 3",sans-serif;letter-spacing:-.03em;opacity:.95}
-.pill{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#8A3E08;font-size:12px;font-weight:700}
-.docb{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.docb h3{font-size:24px}
-.docb .t{font-weight:700;color:var(--teal);font-size:14.5px;margin-top:-4px}
-.docb dl{margin:4px 0 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;font-size:14.5px}
-.docb dt{color:var(--muted)}
-.docb dd{margin:0;font-weight:600}
-.tags{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tags li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--blue)}
-.docb .row{margin-top:auto;padding-top:10px}
-.docb .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* SPEC doctor profiles: minimal two-up rows. Square photo, name, title, one line of focus, one line of facts, book + profile */
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.doc{display:grid;grid-template-columns:148px minmax(0,1fr);gap:24px;align-items:center;padding:16px 24px 16px 16px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.96);transition:border-color .3s}
+.doc:hover{border-color:#A9D8F0}
+.dphoto{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:radial-gradient(80% 80% at 50% 25%,#fff 0,var(--mist) 60%,#D6ECF8 100%);display:grid;place-items:center}
+.dphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.dphoto .mono{font:800 40px/1 "Source Sans 3",sans-serif;color:var(--blue);letter-spacing:-.03em}
+.dinfo h3{font-size:22px;line-height:1.15}
+.dinfo .t{margin-top:4px;font-weight:700;font-size:14.5px;color:var(--teal)}
+.dinfo .t span{font-weight:600;color:var(--muted)}
+.dinfo .focus{margin-top:10px;font-size:15px;line-height:1.45;color:var(--ink)}
+.dinfo .meta{margin-top:4px;font-size:14px;color:var(--muted)}
+.dinfo .acts{display:flex;align-items:center;gap:18px;margin-top:14px;flex-wrap:wrap}
+.dinfo .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+.dinfo .more{min-height:42px;font-size:14.5px}
+.docnote{margin-top:18px;font-size:15px;color:var(--muted)}
+.docnote a{font-weight:700}
+
 .more{font-weight:700;text-decoration:none;display:inline-flex;white-space:nowrap;gap:8px;align-items:center;min-height:44px;color:var(--blue);font-size:15.5px;transition:gap .25s}
 .more:hover{color:var(--navy);gap:12px}
 
@@ -286,9 +286,10 @@ dialog h3{font-size:30px}
  .cgrid svg{grid-row:span 2;width:30px;height:30px}.cgrid h3{font-size:18px}
  .steps{margin-top:22px}.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:16px 18px;border-radius:16px}
  .steps li::before{grid-row:span 2;margin:0;font-size:34px}.steps b{font-size:18px;margin:0}
- .portrait{aspect-ratio:16/10}.portrait .mono{font-size:52px}
- .docb{padding:18px 18px 20px}.docb h3{font-size:22px}.docb dl{grid-template-columns:86px minmax(0,1fr)}
- .docb .row{flex-wrap:nowrap}.docb .btn{padding:0 14px;white-space:nowrap}
+ .docs{grid-template-columns:minmax(0,1fr);gap:12px}
+ .doc{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px;align-items:start}
+ .dinfo h3{font-size:19px}.dinfo .focus{font-size:14.5px;margin-top:8px}
+ .dinfo .acts{gap:14px;margin-top:12px;flex-wrap:nowrap}.dinfo .btn{padding:0 14px;font-size:14px;white-space:nowrap}
  .faq summary{font-size:17px;padding:16px 0}
  .formcard h3{font-size:24px}
  .mbar .btn{white-space:nowrap;font-size:15px;padding:0 10px}
@@ -297,9 +298,10 @@ dialog h3{font-size:30px}
 }
 @media(max-width:860px){
  /* doctors + articles: swipeable carousels with the next card peeking */
- .docs,.blog{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 18px;scroll-padding:0 max(5vw,16px)}
- .docs::-webkit-scrollbar,.blog::-webkit-scrollbar{display:none}
- .docs>*,.blog>*{flex:0 0 min(86%,340px);scroll-snap-align:start}
+ .docs{grid-template-columns:minmax(0,1fr)}
+ .blog{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 18px;scroll-padding:0 max(5vw,16px)}
+ .blog::-webkit-scrollbar{display:none}
+ .blog>*{flex:0 0 min(86%,340px);scroll-snap-align:start}
  footer ul{gap:0}footer ul a{display:inline-flex;align-items:center;min-height:44px}}
 @media(hover:none){.doc:hover,.post:hover,.cgrid li:hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
@@ -308,18 +310,4 @@ dialog h3{font-size:30px}
 .band.wash{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(238,247,252,.8) 40%,rgba(255,255,255,0))}
 .band.tight{padding-top:clamp(32px,4vw,60px)}
 .band.near{padding-top:clamp(40px,5vw,72px)}
-/* doctor photos: transparent cut-outs sit on a soft light backdrop (add class "photo" to .portrait) */
-.portrait.photo{background:radial-gradient(75% 70% at 50% 30%,#fff 0,var(--mist) 60%,#D6ECF8 100%)}
-.portrait.photo img{object-fit:contain;object-position:50% 100%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.doc:hover .portrait.photo img{transform:scale(1.03)}
-/* helper card: last card in .docs, for visitors who don't know which doctor to choose */
-.doc.helpcard{background:linear-gradient(150deg,var(--navy),var(--blue) 60%,var(--cyan));border:0;color:#fff}
-.helpcard .docb{justify-content:center;padding:34px 30px;gap:12px}
-.helpcard .kind{color:#BFE9FA;margin:0}
-.helpcard h3{color:#fff;font-size:clamp(24px,2.2vw,28px);line-height:1.1}
-.helpcard p{color:#DDEFFA;font-size:15.5px;line-height:1.55}
-.helpcard .row{margin-top:10px}
-.helpcard .btn.p{background:#fff;color:var(--blue);border-color:#fff}
-.helpcard .btn.p:hover{background:var(--mist)}
-.helpcard .more{color:#fff}
 .pageinfo .rev b{color:var(--ink)}

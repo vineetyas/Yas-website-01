@@ -229,10 +229,9 @@
   </div>
 </section>
 
-<!-- 4. DOCTORS: one <article class="doc"> per physician; match each to a Person in the JSON-LD.
-     Photo: <div class="portrait photo"><img src="/specialties/assets/doctors/[doctor-slug].png" alt="Dr. [Name], [title]" width="386" height="390" loading="lazy"></div>
-     (a transparent cut-out PNG works best). Without a photo, keep the initials version below.
-     Keep the "helpcard" as the last card: it fills the row and catches visitors who don't know whom to choose. -->
+<!-- 4. DOCTORS: one <article class="doc"> per physician (two per row); match each to a Person in the JSON-LD.
+     Photo: a square-ish transparent cut-out PNG in /specialties/assets/doctors/. No photo yet? Replace the <img> with
+     <span class="mono" aria-hidden="true">AB</span> (initials). -->
 <section class="band" id="doctors">
   <div class="wrap">
     <div class="dhead">
@@ -240,23 +239,18 @@
     </div>
     <div class="docs">
       <article class="doc" id="dr-[doctor-slug]">
-        <div class="portrait"><span class="mono" aria-hidden="true">[AB]</span></div>
-        <div class="docb">
-          <h3>Dr. [Name]</h3><p class="t">Consultant [Specialist]</p>
-          <ul class="tags"><li>[Interest 1]</li><li>[Interest 2]</li><li>[Interest 3]</li></ul>
-          <dl><dt>Languages</dt><dd>[Arabic, English]</dd><dt>Experience</dt><dd>[XX] years</dd><dt>Training</dt><dd>[Board / fellowship]</dd></dl>
-          <div class="row"><button class="btn p" data-book data-doc="Dr. [Name]">Book with Dr. [First name]</button><a class="more" href="/doctors/[doctor-slug]">Profile →</a></div>
-        </div>
-      </article>
-      <article class="doc helpcard">
-        <div class="docb">
-          <span class="kind">Not sure who to see?</span>
-          <h3>We'll match you with the right [specialist]</h3>
-          <p>Tell us your symptoms or the reason for your visit and our care team will book you with the most suitable specialist, usually at the earliest available time.</p>
-          <div class="row"><button class="btn p" data-book>Request an appointment</button><a class="more" href="tel:800140">Call 800 140 →</a></div>
+        <div class="dphoto"><img src="/specialties/assets/doctors/[doctor-slug].png" alt="Dr. [Name], [Title]" width="386" height="390" loading="lazy"></div>
+        <div class="dinfo">
+          <h3>Dr. [Name]</h3>
+          <p class="t">[Consultant / Specialist], [Specialty] <span>· [Credentials]</span></p>
+          <p class="focus">[Two or three focus areas in one line]</p>
+          <p class="meta">[Languages] · [XX] years' experience</p>
+          <div class="acts"><button class="btn p" data-book data-doc="Dr. [Name]">Book appointment</button><a class="more" href="[profile URL]" target="_blank" rel="noopener">Profile →</a></div>
         </div>
       </article>
     </div>
+    <p class="docnote">Not sure who to see? <a href="#book">Request an appointment</a> and our care team will match you with the right [specialist], or call <a href="tel:800140">800 140</a>.</p>
+
   </div>
 </section>
 
