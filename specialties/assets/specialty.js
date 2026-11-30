@@ -172,16 +172,18 @@ addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/in
 if(from){mx=tmx=from.mx||0;my=tmy=from.my||0}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 let lastY=-1,lastH=-1,AW=0;
+// header shadow, section-menu highlight and phone bar. Driven by the scroll event (below) so they never wait on the animation loop
+function ui(){if(scrollY===lastY&&innerHeight===lastH)return;lastY=scrollY;lastH=innerHeight;nav.classList.toggle('on',scrollY>30);if(tocU)tocOn();bar()}
 // 0..1: how deep the reader is inside a long gap between two figures (ramps over half a screen at each end)
 function gapW(){const y=scrollY,A=anchors,vh=innerHeight;for(let i=0;i<A.length-1;i++){const s=A[i][1],e=A[i+1][0];
  if(y>s&&y<e){if(e-s<vh*1.2)return 0;return Math.max(0,Math.min(1,(y-s)/(vh*.5),(e-y)/(vh*.5)))}}return 0}
 function draw(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
+ const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now; // rAF can report a time before the first draw; a negative step would push the swarm out of range
  if(!RM)T+=dt;
  intro=RM||from?1:Math.min(1,(now-t0)/2600);
  const tg=target();P+=(tg-P)*(RM?1:1-Math.pow(.0009,dt));if(Math.abs(tg-P)<1e-4)P=tg;
  mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
- if(scrollY!==lastY||innerHeight!==lastH){lastY=scrollY;lastH=innerHeight;nav.classList.toggle('on',scrollY>30);if(tocU)tocOn();bar()}
+ ui();
  if(!prog)return;
  const i0=Math.floor(P),i1=Math.min(i0+1,stages.length-1),f0=P-i0,f=f0*f0*(3-2*f0),A=vrect(i0),B=vrect(i1);
  let cx=A.cx+(B.cx-A.cx)*f,cy=A.cy+(B.cy-A.cy)*f,u=A.u+(B.u-A.u)*f,sa=shapeOf[i0],sb=shapeOf[i1],sf=f0;
@@ -189,7 +191,7 @@ function draw(now){
  // long stretches between figures (about, conditions, FAQs…): park the swarm as a calm ambient background
  // instead of letting it fade out, and settle its shape (no mid-morph swirl while parked)
  AW+=(gapW()-AW)*(RM?1:1-Math.pow(.004,dt));
- if(AW>.002){const d=innerWidth>860,amb=d?{cx:.72,cy:0,u:Math.min(H*.46,W*.28),a:.45}:{cx:0,cy:1-innerHeight/H,u:Math.min(W*.42,innerHeight*.3),a:.2};
+ if(AW>.002){const d=innerWidth>860,amb=d?{cx:.86,cy:0,u:Math.min(H*.42,W*.24),a:.34}:{cx:0,cy:1-innerHeight/H,u:Math.min(W*.42,innerHeight*.3),a:.2};
   cx+=(amb.cx-cx)*AW;cy+=(amb.cy-cy)*AW;u+=(amb.u-u)*AW;fade+=(amb.a-fade)*AW;
   const sharp=f0<.45?0:f0>.55?1:(f0-.45)/.1;sf+=(sharp-sf)*AW}
  if(entry<1){entry=Math.min(1,entry+dt/1.7);const k=ease(entry);
@@ -203,8 +205,10 @@ function draw(now){
  gl.uniform1f(U.uPx,Math.max(1.4,Math.min(4.2,2.3*u/300))*dpr);
  gl.uniform2f(U.uOff,cx,cy);gl.uniform2f(U.uSc,u*2/W,u*2/H);gl.uniform2f(U.uM,RM?0:mx,RM?0:my);
  gl.drawArrays(gl.POINTS,0,N)}
-function frame(now){draw(now);requestAnimationFrame(frame)}
+// schedule the next frame first, so one failing frame (e.g. a lost GPU context) can't stop the loop
+function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(err){console.warn(err)}}
 addEventListener('resize',size);addEventListener('load',layout);
+addEventListener('scroll',ui,{passive:true});addEventListener('resize',ui);
 if(document.fonts)document.fonts.ready.then(layout);
-size();draw(performance.now());requestAnimationFrame(frame);
+size();ui();try{draw(performance.now())}catch(err){console.warn(err)}requestAnimationFrame(frame);
 }

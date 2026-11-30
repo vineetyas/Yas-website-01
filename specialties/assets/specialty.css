@@ -1,5 +1,5 @@
 /* Yas Clinic specialty pages: shared styles for every /specialties/<slug> page. Tokens, type and components match the homepage (index.html).
-   Section order: hero > toc > about (+ highlights, when to see) > conditions (+ tests) > doctors > visit > faq > articles > book. Blocks marked SPEC. */
+   Section order: hero > toc > about (+ when to see) > conditions > doctors > visit > guide > faq > articles > book. Blocks marked SPEC. */
 :root{color-scheme:light;--bg:#fff;--ink:#0E2238;--muted:#4A5C70;--blue:#006098;--navy:#1F3F8F;--sky:#29ABE2;--cyan:#06A7E0;--teal:#00A6B5;--mist:#EEF7FC;--line:#D5E7F2;--orange:#F47B20;--r:18px;--navh:78px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 72px)}
@@ -14,7 +14,7 @@ p{margin:0}
 .sub{font-size:22px;color:var(--ink);font-family:"Source Sans 3",sans-serif;margin:14px 0 18px}
 #gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
 main,footer,.nav{position:relative;z-index:1}
-.band{padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.band{padding:clamp(52px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--blue);transition:background .25s,color .25s,transform .25s,box-shadow .25s}
 .btn.p{background:var(--blue);color:#fff;box-shadow:0 8px 24px -10px rgba(0,96,152,.7)}
@@ -54,7 +54,7 @@ main,footer,.nav{position:relative;z-index:1}
 .menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--blue)}
 
 /* SPEC hero: breadcrumb, department, H1, direct answer, book / call */
-.hero{position:relative;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(24px,4vw,56px);padding-top:calc(var(--navh) + 28px);padding-bottom:40px;background:radial-gradient(55% 60% at 76% 42%,#E4F3FC 0%,rgba(228,243,252,0) 70%)}
+.hero{position:relative;min-height:min(86svh,780px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(24px,4vw,56px);padding-top:calc(var(--navh) + 28px);padding-bottom:40px;background:radial-gradient(55% 60% at 76% 42%,#E4F3FC 0%,rgba(228,243,252,0) 70%)}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}
 .crumbs li+li::before{content:"›";margin-right:6px;color:#9DB6C9}
 .crumbs a{color:var(--muted);text-decoration:none;font-weight:600}
@@ -84,7 +84,7 @@ main,footer,.nav{position:relative;z-index:1}
 .toc a.on{color:var(--blue);border-color:var(--orange)}
 .toc .btn{min-height:40px;padding:0 18px;font-size:14.5px;flex:none}
 
-/* SPEC about the department: intro + clinic information panel, service highlights */
+/* SPEC about the department: intro + clinic information panel */
 .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:start}
 .about .lead+.lead{margin-top:16px}
 .info{padding:28px;border-radius:24px;background:linear-gradient(150deg,var(--navy),var(--blue) 60%,var(--cyan));color:#fff;box-shadow:0 30px 70px -40px rgba(0,50,100,.6)}
@@ -96,21 +96,16 @@ main,footer,.nav{position:relative;z-index:1}
 .info a{color:#fff;font-weight:700}
 .info .btn{width:100%;background:#fff;color:var(--blue);border-color:#fff}
 .info .btn:hover{background:var(--mist)}
-.feats{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.feats li{padding:24px 22px;border-radius:20px;background:var(--mist);display:flex;flex-direction:column;gap:6px}
-.feats svg{width:34px;height:34px;color:var(--teal);margin-bottom:8px}
-.feats b{font:700 19px/1.2 "Source Sans 3",sans-serif;color:var(--blue)}
-.feats span{font-size:15px;color:var(--muted);line-height:1.5}
 
 /* SPEC when to see a specialist: intro + book, numbered reasons, optional urgent-care strip */
-.when{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);margin-top:64px;padding-top:56px;border-top:1px solid var(--line);align-items:start}
+.when{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);margin-top:56px;align-items:center}
 .when h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:12px}
 .when .lead{font-size:17px;margin-bottom:22px}
 .signs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:sg}
 .signs li{counter-increment:sg;position:relative;display:flex;align-items:center;min-height:76px;padding:16px 18px 16px 62px;border-radius:18px;background:#fff;border:1px solid var(--line);font-weight:600;line-height:1.4;transition:border-color .3s}
 .signs li:hover{border-color:var(--sky)}
 .signs li::before{content:counter(sg,decimal-leading-zero);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;background:var(--mist);color:var(--blue);font:800 13px/32px "Source Sans 3",sans-serif;text-align:center}
-.alert{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:28px;padding:16px 18px 16px 22px;border-radius:20px;background:#FFF4EC;border:1px solid #F8D2B4;color:#5A3416;font-size:15.5px;line-height:1.5}
+.alert{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:20px;padding:16px 18px 16px 22px;border-radius:20px;background:#FFF4EC;border:1px solid #F8D2B4;color:#5A3416;font-size:15.5px;line-height:1.5}
 .alert svg{width:30px;height:30px;color:var(--orange)}
 .alert b{color:#8A3E08}
 .alert .btn{min-height:44px;padding:0 20px;background:var(--orange);border-color:var(--orange);color:#fff;white-space:nowrap}
@@ -118,8 +113,8 @@ main,footer,.nav{position:relative;z-index:1}
 
 .kind{display:block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:8px;letter-spacing:.02em}
 
-/* SPEC conditions & tests */
-.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:34px}
+/* SPEC conditions */
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:28px}
 .cgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .cgrid li{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s,box-shadow .3s}
 .cgrid li:hover{transform:translateY(-4px);border-color:var(--sky);box-shadow:0 24px 50px -36px rgba(0,80,140,.5)}
@@ -129,17 +124,10 @@ main,footer,.nav{position:relative;z-index:1}
 .cgrid li.hl{background:linear-gradient(140deg,var(--navy),var(--blue) 60%,var(--cyan));border:0;color:#fff}
 .cgrid li.hl h3{color:#fff}.cgrid li.hl p{color:#DDEFFA}.cgrid li.hl svg{color:#fff}
 .cgrid li.hl a{color:#fff;font-weight:700}
-.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:56px}
-.tests h3{grid-column:1/-1;margin-bottom:14px}
-.tests div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
-.tests b{color:var(--ink);font-size:16.5px}
-.tests span{color:var(--muted);font-size:14.5px;grid-column:1}
-.tests i{grid-row:1/span 2;grid-column:2;align-self:center;font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--blue);white-space:nowrap}
-.tests i.t{background:#E3F6F7;color:#007C87}
 
 /* SPEC doctor profiles */
-.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;margin-bottom:30px}
-.dhead .viz{min-height:30svh}
+.dhead{margin-bottom:28px}
+.dhead .lead{margin-top:12px}
 .docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .doc{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
 .doc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(0,80,140,.45)}
@@ -161,13 +149,30 @@ main,footer,.nav{position:relative;z-index:1}
 .more:hover{color:var(--navy);gap:12px}
 
 /* SPEC visit pathway */
-.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 .steps li{position:relative;padding:26px 22px 22px;border-radius:22px;background:var(--mist);counter-increment:s}
 .steps li::before{content:"0" counter(s);display:block;font:800 44px/1 "Source Sans 3",sans-serif;letter-spacing:-.04em;background:linear-gradient(120deg,var(--navy),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
 .steps b{display:block;font:700 20px/1.2 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:6px}
 .steps span{font-size:15px;color:var(--muted)}
 .bring{margin-top:18px;font-size:15px;color:var(--muted)}
 .bring b{color:var(--ink)}
+
+/* SPEC guide: long-form SEO content. Sticky contents list + one readable column; question headings, answer first */
+.guide{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.gnav{position:sticky;top:calc(var(--navh) + 76px)}
+.gnav .kind{margin-bottom:12px}
+.gnav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.gnav a{display:block;margin-left:-2px;padding:8px 0 8px 16px;border-left:2px solid transparent;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.35;text-decoration:none}
+.gnav a:hover{color:var(--blue);border-color:var(--sky)}
+.prose{max-width:68ch;font-size:17px;line-height:1.75;color:#22364C}
+.prose h2{font-size:clamp(26px,2.6vw,34px);text-transform:none;letter-spacing:-.015em;margin:0 0 14px;scroll-margin-top:calc(var(--navh) + 72px)}
+.prose h2:not(:first-child){margin-top:52px}
+.prose p+p{margin-top:14px}
+.prose ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.prose li{position:relative;padding-left:26px}
+.prose li::before{content:"";position:absolute;left:4px;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.prose b{color:var(--ink)}
+
 
 /* SPEC FAQ */
 .faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
@@ -193,7 +198,7 @@ main,footer,.nav{position:relative;z-index:1}
 
 /* SPEC conversion band */
 .cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.cta .viz{min-height:40svh;margin-top:10px}
+.cta .viz{min-height:200px;margin-top:6px}
 .cta h2{margin-bottom:18px}
 .contact{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
 .contact li{display:flex;gap:12px;align-items:center;font-size:16px}
@@ -209,7 +214,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .ok{padding:14px 16px;border-radius:12px;background:var(--mist);color:var(--blue);font-weight:600;font-size:15px}
 .note{font-size:13px;color:var(--muted)}
 .note a{color:var(--muted)}
-.related{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.related{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
 .related h3{font-size:18px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
 .related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .related a{display:inline-flex;min-height:40px;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
@@ -243,10 +248,10 @@ dialog h3{font-size:30px}
 .mbar{display:none}
 
 /* responsive */
-@media(max-width:1120px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1120px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1020px){.links{display:none}.menu{display:grid;place-items:center}.nav .tel{margin-left:auto}.links.open{display:flex;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:0;background:#fff;border-radius:16px;padding:8px 18px;box-shadow:0 20px 50px -20px rgba(0,40,90,.35)}.links.open a{padding:14px 0;border-bottom:1px solid var(--line)}.fgrid{grid-template-columns:1fr 1fr}.docs,.blog{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
- .hero,.about,.when,.sechead,.dhead,.faqgrid,.cta,.tests{grid-template-columns:minmax(0,1fr)}
+ .hero,.about,.when,.sechead,.faqgrid,.cta,.guide{grid-template-columns:minmax(0,1fr)}
  .hero{align-content:start;gap:0;padding-top:calc(var(--navh) + 8px);min-height:0}
  .hside{display:contents}
  .hero .viz{order:-1;min-height:clamp(130px,20svh,190px);flex:none;margin:0 0 -18px}
@@ -256,6 +261,7 @@ dialog h3{font-size:30px}
  .answer{margin:14px 0 14px;font-size:16px}
  .toc .btn{display:none}
  .info{padding:22px}
+ .gnav{display:none}
  .dhead .viz,.cta .viz{position:absolute;inset:0;min-height:0;z-index:-1;margin:0}
  #doctors,#book{position:relative}
  .faq details p{padding-right:0}
@@ -270,10 +276,7 @@ dialog h3{font-size:30px}
  .hero .row{flex-wrap:nowrap}.hero .row .btn{flex:1 1 auto;padding:0 14px;white-space:nowrap;gap:8px}.mh{display:none}
  .f2{grid-template-columns:minmax(0,1fr)}
  .info dl{grid-template-columns:118px minmax(0,1fr);font-size:14.5px}.info dt{padding-right:8px}
- .feats{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:32px}
- .feats li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 14px;padding:16px 18px;border-radius:16px}
- .feats svg{grid-row:span 2;width:30px;height:30px;margin:0}.feats b{font-size:18px}
- .when{margin-top:40px;padding-top:36px}.signs{grid-template-columns:minmax(0,1fr);gap:10px}.signs li{min-height:0}
+ .when{margin-top:40px}.signs{grid-template-columns:minmax(0,1fr);gap:10px}.signs li{min-height:0}
  .alert{grid-template-columns:30px minmax(0,1fr);padding:16px}.alert .btn{grid-column:1/-1;width:100%}
  .band:not(.hero){padding-top:52px;padding-bottom:52px}
  .sechead,.dhead{margin-bottom:22px;gap:10px}.sub{font-size:19px;margin:10px 0 12px}
@@ -283,7 +286,6 @@ dialog h3{font-size:30px}
  .cgrid svg{grid-row:span 2;width:30px;height:30px}.cgrid h3{font-size:18px}
  .steps{margin-top:22px}.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:16px 18px;border-radius:16px}
  .steps li::before{grid-row:span 2;margin:0;font-size:34px}.steps b{font-size:18px;margin:0}
- .tests{margin-top:40px}
  .portrait{aspect-ratio:16/10}.portrait .mono{font-size:52px}
  .docb{padding:18px 18px 20px}.docb h3{font-size:22px}.docb dl{grid-template-columns:86px minmax(0,1fr)}
  .docb .row{flex-wrap:nowrap}.docb .btn{padding:0 14px;white-space:nowrap}
