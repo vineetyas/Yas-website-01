@@ -148,7 +148,7 @@ main,footer,.nav{position:relative;z-index:1}
 .spec-title{view-transition-name:spec-title}
 
 /* nav (homepage) */
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s;background:rgba(255,255,255,.94)}
 .nav.on{background:rgba(255,255,255,.94);box-shadow:0 1px 0 var(--line)}
 .logo{color:var(--blue);display:block;width:132px;flex:none}
 .logo svg{width:100%;height:auto;display:block}
@@ -181,7 +181,7 @@ main,footer,.nav{position:relative;z-index:1}
 .hero .viz{min-height:50svh;flex:1}
 
 /* SPEC on-page navigation */
-.toc{position:sticky;top:var(--navh);z-index:15;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.toc{position:sticky;top:var(--navh);z-index:15;background:rgba(255,255,255,.97);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .toc .wrap{display:flex;align-items:center;gap:6px}
 .toc ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .toc ul::-webkit-scrollbar{display:none}
@@ -365,7 +365,7 @@ dialog h3{font-size:30px}
  .dhead .viz,.cta .viz{position:absolute;inset:0;min-height:0;z-index:-1;margin:0}
  #doctors,#book{position:relative}
  .faq details p{padding-right:0}
- .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -1px 0 var(--line),0 -10px 30px -20px rgba(0,40,90,.4);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -1px 0 var(--line),0 -10px 30px -20px rgba(0,40,90,.4);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
  .mbar.show{transform:none}
  .mbar .btn{flex:1;min-height:48px;padding:0 12px}
  footer{padding-bottom:96px}
@@ -801,9 +801,12 @@ menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.s
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
 /* ---------- on-page nav highlight ---------- */
-const tocA=$$('#toc a'),secs=tocA.map(a=>$(a.getAttribute('href')));
+const tocU=$('#toc'),tocA=$$('#toc a'),secs=tocA.map(a=>$(a.getAttribute('href')));
+// keep the active link visible by scrolling the bar sideways only. Never use scrollIntoView here:
+// it also scrolls the page and fights the user's wheel/touch scroll (the page "sticks" and jumps back)
 function tocOn(){const y=innerHeight*.35;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});
- tocA.forEach((a,i)=>{const on=i===k;if(a.classList.contains('on')!==on){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}})}
+ tocA.forEach((a,i)=>{const on=i===k;if(a.classList.contains('on')!==on){a.classList.toggle('on',on);
+  if(on&&tocU.scrollWidth>tocU.clientWidth){const l=a.offsetLeft-tocU.offsetLeft,r=l+a.offsetWidth;if(l<tocU.scrollLeft||r>tocU.scrollLeft+tocU.clientWidth)tocU.scrollLeft=Math.max(0,l-24)}}})}
 
 /* ---------- leads: every .lead-form records page + campaign context and pushes a dataLayer event ---------- */
 const q=new URLSearchParams(location.search),ctx={page:location.pathname,ref:document.referrer||'direct'};
@@ -958,13 +961,14 @@ let P=0,mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),intro=(RM||from)?1:0,last=t0,
 addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
 if(from){mx=tmx=from.mx||0;my=tmy=from.my||0}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+let lastY=-1,lastH=-1;
 function draw(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!RM)T+=dt;
  intro=RM||from?1:Math.min(1,(now-t0)/2600);
  const tg=target();P+=(tg-P)*(RM?1:1-Math.pow(.0009,dt));if(Math.abs(tg-P)<1e-4)P=tg;
  mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
- nav.classList.toggle('on',scrollY>30);tocOn();bar();
+ if(scrollY!==lastY||innerHeight!==lastH){lastY=scrollY;lastH=innerHeight;nav.classList.toggle('on',scrollY>30);tocOn();bar()}
  if(!prog)return;
  const i0=Math.floor(P),i1=Math.min(i0+1,stages.length-1),f0=P-i0,f=f0*f0*(3-2*f0),A=vrect(i0),B=vrect(i1);
  let cx=A.cx+(B.cx-A.cx)*f,cy=A.cy+(B.cy-A.cy)*f,u=A.u+(B.u-A.u)*f,sa=shapeOf[i0],sb=shapeOf[i1],sf=f0;
