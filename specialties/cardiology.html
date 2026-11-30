@@ -8,8 +8,8 @@
   /specialties/assets/specialty.css, /specialties/assets/specialty.js). Edit content here; edit layout in the shared files.
   Before publishing, replace:
     1. https://www.yourdomain.ae  -> the live domain (canonical, Open Graph, JSON-LD)
-    2. Doctors are real (taken from adscc.ae, Nov 2026). Still samples: writer Hana Yousef and reviewer Dr. Sara Al Hammadi.
-       Replace them in BOTH the page-info line and the JSON-LD (the reviewer should be one of the department's doctors)
+    2. Doctors are real (taken from adscc.ae, Nov 2026). Reviewer: Dr. Abdulmajeed Alzubaidi.
+       Still a sample: writer Hana Yousef (replace in BOTH the page-info line and the JSON-LD)
     3. Service list, referral and insurance answers -> confirm with the cardiology department
   To make another specialty: start from /specialties/_template.html (its header lists the steps).
 -->
@@ -66,7 +66,7 @@
     {"@type":"MedicalCondition","name":"Heart valve disease"},{"@type":"MedicalCondition","name":"Dyslipidaemia"},
     {"@type":"MedicalCondition","name":"Cardiomyopathy"},{"@type":"MedicalCondition","name":"Cancer therapy-related cardiac dysfunction"}],
    "author":{"@id":"https://www.yourdomain.ae/authors/hana-yousef#person"},
-   "reviewedBy":{"@id":"https://www.yourdomain.ae/doctors/sara-al-hammadi#person"},
+   "reviewedBy":{"@id":"https://www.yourdomain.ae/doctors/abdulmajeed-alzubaidi#person"},
    "lastReviewed":"2026-11-30","datePublished":"2026-11-30","dateModified":"2026-11-30",
    "breadcrumb":{"@id":"https://www.yourdomain.ae/specialties/cardiology#breadcrumb"},
    "mainEntity":{"@id":"https://www.yourdomain.ae/specialties/cardiology#article"},
@@ -78,10 +78,6 @@
    "citation":["https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)","https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack","https://www.escardio.org/Guidelines"]},
   {"@type":"Person","@id":"https://www.yourdomain.ae/authors/hana-yousef#person","name":"Hana Yousef","jobTitle":"Medical Content Writer",
    "url":"https://www.yourdomain.ae/authors/hana-yousef","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsAbout":["Health communication","Cardiovascular health"]},
-  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/sara-al-hammadi#person","name":"Dr. Sara Al Hammadi","honorificPrefix":"Dr.","jobTitle":"Consultant Cardiologist",
-   "url":"https://www.yourdomain.ae/doctors/sara-al-hammadi","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},
-   "knowsAbout":["Heart failure","Echocardiography","Cardio-oncology"],"knowsLanguage":["en","ar"],
-   "hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"license","recognizedBy":{"@type":"GovernmentOrganization","name":"Department of Health, Abu Dhabi"}}]},
   {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/abdulmajeed-alzubaidi#person","name":"Dr. Abdulmajeed Alzubaidi","honorificPrefix":"Dr.","honorificSuffix":"FRCPC, FACC, MD","jobTitle":"Consultant, Cardiology",
    "image":"https://www.yourdomain.ae/specialties/assets/doctors/abdulmajeed-alzubaidi.png","url":"https://adscc.ae/physician/abdulmajeed-alzubaidi/","sameAs":["https://adscc.ae/physician/abdulmajeed-alzubaidi/"],
    "worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsLanguage":["ar","en"],
@@ -417,9 +413,9 @@
       <ul><li><a href="/#specialties">Diabetes &amp; Endocrinology</a></li><li><a href="/#specialties">Nephrology</a></li><li><a href="/#specialties">Pulmonology</a></li><li><a href="/#specialties">Internal Medicine</a></li><li><a href="/#specialties">Dietetics &amp; Nutrition</a></li><li><a href="/#specialties">Hematology &amp; Cellular Therapy</a></li></ul>
     </nav>
     <div class="pageinfo">
-      <p class="rev"><span class="av" aria-hidden="true">SH</span><span>Written by <a href="/authors/hana-yousef" rel="author">Hana Yousef</a>, Medical Content Writer · Medically reviewed by <b>Dr. Sara Al Hammadi</b>, Consultant Cardiologist · Last reviewed <time datetime="2026-11-30">30 November 2026</time></span></p>
+      <p class="rev"><span class="av" aria-hidden="true">AA</span><span>Written by <a href="/authors/hana-yousef" rel="author">Hana Yousef</a>, Medical Content Writer · Medically reviewed by <a href="#dr-abdulmajeed-alzubaidi">Dr. Abdulmajeed Alzubaidi</a>, Consultant Cardiologist · Last reviewed <time datetime="2026-11-30">30 November 2026</time></span></p>
       <p><b>References:</b> World Health Organization, <a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)" rel="noopener" target="_blank">Cardiovascular diseases fact sheet</a>; American Heart Association, <a href="https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack" rel="noopener" target="_blank">Warning signs of a heart attack</a>; European Society of Cardiology, <a href="https://www.escardio.org/Guidelines" rel="noopener" target="_blank">Clinical practice guidelines</a>.</p>
-      <p>This page is for general information and does not replace advice from your doctor. Articles, the page writer and reviewer, and some service details shown are samples for layout and will be replaced with verified information before publishing.</p>
+      <p>This page is for general information and does not replace advice from your doctor. Articles, the page writer and some service details shown are samples for layout and will be replaced with verified information before publishing.</p>
     </div>
 
   </div>
