@@ -32,13 +32,15 @@ $$('.lead-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();c
  window.dataLayer.push({event:'generate_lead',form:f.dataset.form,specialty:SPECIALTY,doctor:d.doctor||''});
  ok.textContent=`Thank you, ${String(d.name).trim()}. This preview form is not yet connected to the booking system, so no request was sent. Please call 800 140.`}));
 
-/* ---------- booking dialog ---------- */
-const dlg=$('#dlg'),dlgT0=$('#dlg-t').textContent;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;const doc=b.getAttribute('data-doc');$('#bf [name=doctor]').value=doc||'';$('#dlg-t').textContent=doc?`Book with ${doc}`:dlgT0;$('#bf .ok').hidden=true;
- window.dataLayer.push({event:'book_click',location:b.closest('section,header,nav,.mbar')?.id||'page',doctor:doc||''});
- try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
-$('#dx').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* ---------- booking CTAs: every [data-book] is a link to the on-page form (#book), no pop-up.
+   A doctor's button (data-doc) pre-selects that doctor and retitles the form; then the name field gets focus. ---------- */
+const lf=$('#lf'),lfT=$('#lf-t'),lfT0=lfT?lfT.textContent:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b||!lf)return;const doc=b.getAttribute('data-doc')||'';
+ // go to the form itself (on phones it sits below the section's text); #book stays as the no-JS fallback
+ e.preventDefault();lf.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});try{history.replaceState(null,'','#book')}catch(_){}
+ const d=$('[name=doctor]',lf);if(d)d.value=doc;if(lfT)lfT.textContent=doc?`Request an appointment with ${doc}`:lfT0;$('.ok',lf).hidden=true;
+ window.dataLayer.push({event:'book_click',location:b.closest('section,header,nav,.mbar')?.id||'page',doctor:doc});
+ setTimeout(()=>{const i=$('[name=name]',lf);if(i)i.focus({preventScroll:true})},RM?0:700)});
 
 /* ---------- mobile action bar: shown whenever the hero buttons are off-screen (incl. below the first fold), hides over the booking form ---------- */
 const mbar=$('#mbar'),hc=$('#herocta'),bk=$('#lf');
@@ -173,7 +175,10 @@ if(from){mx=tmx=from.mx||0;my=tmy=from.my||0}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 let lastY=-1,lastH=-1,AW=0;
 // header shadow, section-menu highlight and phone bar. Driven by the scroll event (below) so they never wait on the animation loop
-function ui(){if(scrollY===lastY&&innerHeight===lastH)return;lastY=scrollY;lastH=innerHeight;nav.classList.toggle('on',scrollY>30);if(tocU)tocOn();bar()}
+// the section menu stays hidden over the first fold and slides in once the hero has scrolled away
+const tocBar=$('.toc'),heroEl=$('#hero');
+function ui(){if(scrollY===lastY&&innerHeight===lastH)return;lastY=scrollY;lastH=innerHeight;nav.classList.toggle('on',scrollY>30);
+ if(tocBar)tocBar.classList.toggle('show',!heroEl||heroEl.getBoundingClientRect().bottom<innerHeight*.45);if(tocU)tocOn();bar()}
 // 0..1: how deep the reader is inside a long gap between two figures (ramps over half a screen at each end)
 function gapW(){const y=scrollY,A=anchors,vh=innerHeight;for(let i=0;i<A.length-1;i++){const s=A[i][1],e=A[i+1][0];
  if(y>s&&y<e){if(e-s<vh*1.2)return 0;return Math.max(0,Math.min(1,(y-s)/(vh*.5),(e-y)/(vh*.5)))}}return 0}

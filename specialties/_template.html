@@ -75,7 +75,7 @@
    "lastReviewed":"[YYYY-MM-DD]","dateModified":"[YYYY-MM-DD]",
    "breadcrumb":{"@id":"https://www.yourdomain.ae/specialties/[slug]#breadcrumb"},
    "primaryImageOfPage":{"@type":"ImageObject","url":"https://www.yourdomain.ae/specialties/assets/images/og-[slug].jpg","width":1200,"height":630},
-   "speakable":{"@type":"SpeakableSpecification","cssSelector":["#answer","#keyfacts"]}},
+   "speakable":{"@type":"SpeakableSpecification","cssSelector":["#answer"]}},
   {"@type":"Person","@id":"https://www.yourdomain.ae/authors/[writer-slug]#person","name":"[Writer name]","jobTitle":"Medical Content Writer","url":"https://www.yourdomain.ae/authors/[writer-slug]","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"}},
   {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/[doctor-slug]#person","name":"Dr. [Name]","jobTitle":"Consultant [Specialist]","url":"https://www.yourdomain.ae/doctors/[doctor-slug]","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsAbout":["[Interest 1]","[Interest 2]"],"knowsLanguage":["en","ar"]},
   {"@type":"BreadcrumbList","@id":"https://www.yourdomain.ae/specialties/[slug]#breadcrumb","itemListElement":[
@@ -145,7 +145,7 @@
     <a href="/#about">About</a><a href="/#excellence">Excellence</a><a href="/#programs">Programs</a><a href="/#specialties" aria-current="true">Specialties</a><a href="/#stories">Stories</a><a href="/#app">App</a><a href="#book">Contact</a>
   </nav>
   <a class="tel" href="tel:800140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>800 140</a>
-  <button class="btn p" data-book>Book appointment</button>
+  <a class="btn p" href="#book" data-book>Book appointment</a>
   <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
@@ -158,7 +158,7 @@
     <h1><span class="spec-title">[Specialty]</span><span class="s">[Short promise, e.g. Expert kidney and bladder care in Abu Dhabi]</span></h1>
     <p class="lead answer" id="answer">Our consultant [specialist]s <b>[diagnose, treat and help prevent …]</b>, from [common condition] and [common condition] to [complex condition]. [Consultations, key tests and treatments] are under one roof at Yas Clinic Khalifa City, a JCI-accredited hospital.</p>
     <div class="row" id="herocta">
-      <button class="btn p" data-book>Book <span class="mh">a [specialty] </span>appointment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="btn p" href="#book" data-book>Book <span class="mh">a [specialty] </span>appointment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn s" href="tel:800140">Call 800 140</a>
     </div>
   </div>
@@ -172,34 +172,23 @@
     <ul id="toc">
       <li><a href="#overview">About</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#visit">Your visit</a></li><li><a href="#guide">Guide</a></li><li><a href="#faq">FAQs</a></li><li><a href="#articles">Articles</a></li>
     </ul>
-    <button class="btn p" data-book>Book</button>
+    <a class="btn p" href="#book" data-book>Book</a>
   </div>
 </nav>
 
-<!-- 2. ABOUT THE DEPARTMENT: intro + clinic information panel, highlights, when to see a specialist -->
+<!-- 2. ABOUT THE DEPARTMENT: image panel with white text, then when to see a specialist -->
 <section class="band" id="overview">
   <div class="wrap">
-    <div class="about">
-      <div>
+    <!-- IMAGE (placeholder): wide photo of the department behind white text. Landscape, WebP, about 2000px wide; keep the main subject on the right -->
+    <div class="aboutpanel" data-placeholder>
+      <img class="bg" src="/specialties/assets/images/placeholders/department.svg" alt="The [specialty] clinic at Yas Clinic Khalifa City" width="2400" height="1100" loading="lazy">
+      <div class="aboutin">
         <h2>About the department</h2>
         
         <p class="lead">The Department of [Specialty] at Yas Clinic Khalifa City cares for [who: adults, children, families] with [what the specialty covers]. [Who you see and why patients come to you.]</p>
         <p class="lead">[What makes care here different: links to other specialties, in-house lab and imaging, technology, programmes.]</p>
-        <!-- IMAGE: wide photo of the department (clinic room, equipment, team). 3:2, WebP about 1600px wide. Placeholder until then. -->
-        <figure class="ph about-ph" data-placeholder><img src="/specialties/assets/images/placeholders/clinic.svg" alt="The [specialty] clinic at Yas Clinic Khalifa City" width="1200" height="800" loading="lazy"><figcaption>Our [specialty] clinic</figcaption></figure>
+        <div class="row"><a class="btn p" href="#book" data-book>Book an appointment</a><a class="btn ghost" href="tel:800140">Call 800 140</a></div>
       </div>
-      <aside class="info" id="keyfacts" aria-labelledby="kf-h">
-        <h3 id="kf-h">Clinic information</h3>
-        <dl>
-          <dt>Location</dt><dd>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</dd>
-          <dt>Appointments</dt><dd><a href="tel:800140">800 140</a>, online or in the Yas Clinic app</dd>
-          <dt>Referral</dt><dd>[Not needed / Needed for …]</dd>
-          <dt>Insurance</dt><dd>[Most major UAE plans accepted]</dd>
-          <dt>Languages</dt><dd>[Arabic, English and more]</dd>
-          <dt>Urgent care</dt><dd>Open 24/7</dd>
-        </dl>
-        <button class="btn p" data-book>Book an appointment</button>
-      </aside>
     </div>
 
 
@@ -207,7 +196,7 @@
       <div>
         <h3>When to see a [specialist]</h3>
         <p class="lead">Book an appointment if you notice any of these, or if your family doctor has suggested a specialist review.</p>
-        <button class="btn p" data-book>Book an appointment</button>
+        <a class="btn p" href="#book" data-book>Book an appointment</a>
       </div>
       <!-- Four to eight reasons, short and in plain language -->
       <ol class="signs">
@@ -257,7 +246,7 @@
           <p class="t">[Consultant / Specialist], [Specialty] <span>· [Credentials]</span></p>
           <p class="focus">[Two or three focus areas in one line]</p>
           <p class="meta">[Languages] · [XX] years' experience</p>
-          <div class="acts"><button class="btn p" data-book data-doc="Dr. [Name]">Book appointment</button><a class="more" href="[profile URL]" target="_blank" rel="noopener">Profile →</a></div>
+          <div class="acts"><a class="btn p" href="#book" data-book data-doc="Dr. [Name]">Book appointment</a><a class="more" href="[profile URL]" target="_blank" rel="noopener">Profile →</a></div>
         </div>
       </article>
     </div>
@@ -270,12 +259,6 @@
 <section class="band tight" id="visit">
   <div class="wrap">
     <h2>Your visit, step by step</h2>
-    <!-- IMAGES: three real photos, 4:3. Reception, a consultation, a typical test or treatment for this specialty -->
-    <div class="vstrip">
-      <figure class="ph" data-placeholder><img src="/specialties/assets/images/placeholders/reception.svg" alt="Reception at Yas Clinic Khalifa City" width="1200" height="900" loading="lazy"><figcaption>Reception</figcaption></figure>
-      <figure class="ph" data-placeholder><img src="/specialties/assets/images/placeholders/consultation.svg" alt="A [specialty] consultation" width="1200" height="900" loading="lazy"><figcaption>Consultation</figcaption></figure>
-      <figure class="ph" data-placeholder><img src="/specialties/assets/images/placeholders/tests.svg" alt="[Test or treatment] at Yas Clinic Khalifa City" width="1200" height="900" loading="lazy"><figcaption>[Tests]</figcaption></figure>
-    </div>
     <ol class="steps">
       <li><b>Book</b><span>Online, in the Yas Clinic app or on 800 140. We confirm your insurance cover.</span></li>
       <li><b>Consultation</b><span>A full assessment with a consultant [specialist].</span></li>
@@ -302,8 +285,6 @@
     <article class="prose">
       <h2 id="what-is">What is [specialty]?</h2>
       <p>[Specialty] is the branch of medicine that [definition in one sentence]. A [specialist] is a doctor with specialist training in [what they treat].</p>
-      <!-- OPTIONAL FIGURE: a diagram or illustration that explains the specialty, caption below -->
-      <figure class="fig"><img src="/specialties/assets/images/placeholders/equipment.svg" alt="[Describe the diagram]" width="1200" height="900" loading="lazy"><figcaption>[One-sentence caption that explains the diagram.]</figcaption></figure>
       <p>[Why it matters: how common the conditions are, why early care helps.]</p>
 
       <h2 id="why-yas-clinic">Why choose [specialty] at Yas Clinic Khalifa City?</h2>
@@ -450,23 +431,8 @@
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><button class="btn p" data-book>Book appointment</button></div>
+<div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><a class="btn p" href="#book" data-book>Book appointment</a></div>
 
-<dialog id="dlg" aria-labelledby="dlg-t">
-  <form class="lead-form" id="bf" method="dialog" novalidate data-form="specialty-dialog">
-    <button type="button" class="x" id="dx" aria-label="Close">×</button>
-    <h3 id="dlg-t">Book a [specialty] appointment</h3>
-    <p class="note" id="dlg-n">Tell us how to reach you and our care team will call you back.</p>
-    <label>Full name<input name="name" required autocomplete="name"></label>
-    <div class="f2"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label></div>
-    <label>Message <span class="note">(optional)</span><textarea name="message" rows="3"></textarea></label>
-    <input type="hidden" name="specialty"><input type="hidden" name="doctor"><input type="hidden" name="source">
-    <p class="note">We use your details only to contact you about this request. <a href="/privacy">Privacy policy</a></p>
-    <div class="ok" role="status" hidden></div>
-    <button class="btn p" type="submit" style="justify-self:start">Request appointment</button>
-  </form>
-
-</dialog>
 
 <script src="/specialties/assets/specialty.js"></script>
 </body>

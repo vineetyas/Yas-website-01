@@ -76,8 +76,7 @@
    "breadcrumb":{"@id":"https://www.yourdomain.ae/specialties/cardiology#breadcrumb"},
    "mainEntity":{"@id":"https://www.yourdomain.ae/specialties/cardiology#article"},
    "primaryImageOfPage":{"@type":"ImageObject","url":"https://www.yourdomain.ae/specialties/assets/images/og-cardiology.jpg","width":1200,"height":630},
-   "image":[{"@type":"ImageObject","url":"https://www.yourdomain.ae/specialties/assets/images/heart-diagram.jpg","width":1200,"height":900,"caption":"Diagram of the heart: aorta, coronary arteries, heart muscle and electrical conduction system"}],
-   "speakable":{"@type":"SpeakableSpecification","cssSelector":["#answer","#keyfacts"]},
+   "speakable":{"@type":"SpeakableSpecification","cssSelector":["#answer"]},
    "potentialAction":{"@type":"ReserveAction","name":"Book a cardiology appointment","target":"https://www.yourdomain.ae/specialties/cardiology#book"}},
   {"@type":"Article","@id":"https://www.yourdomain.ae/specialties/cardiology#article","headline":"Cardiology at Yas Clinic Khalifa City: conditions, tests and how to book",
    "author":{"@id":"https://www.yourdomain.ae/authors/hana-yousef#person"},"publisher":{"@id":"https://www.yourdomain.ae/#hospital"},
@@ -171,7 +170,7 @@
     <a href="/#about">About</a><a href="/#excellence">Excellence</a><a href="/#programs">Programs</a><a href="/#specialties" aria-current="true">Specialties</a><a href="/#stories">Stories</a><a href="/#app">App</a><a href="#book">Contact</a>
   </nav>
   <a class="tel" href="tel:800140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>800 140</a>
-  <button class="btn p" data-book="Cardiology">Book appointment</button>
+  <a class="btn p" href="#book" data-book="Cardiology">Book appointment</a>
   <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
@@ -189,7 +188,7 @@
     <h1><span class="spec-title">Cardiology</span><span class="s">Expert heart care in Abu Dhabi</span></h1>
     <p class="lead answer" id="answer">Our consultant cardiologists <b>diagnose, treat and help prevent conditions of the heart and blood vessels</b>, from chest pain, palpitations and high blood pressure to heart failure. Consultations, ECG, echocardiography and lab tests are under one roof at Yas Clinic Khalifa City, a JCI-accredited hospital.</p>
     <div class="row" id="herocta">
-      <button class="btn p" data-book="Cardiology">Book <span class="mh">a cardiology </span>appointment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="btn p" href="#book" data-book="Cardiology">Book <span class="mh">a cardiology </span>appointment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn s" href="tel:800140">Call 800 140</a>
     </div>
   </div>
@@ -203,33 +202,22 @@
     <ul id="toc">
       <li><a href="#overview">About</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#visit">Your visit</a></li><li><a href="#guide">Guide</a></li><li><a href="#faq">FAQs</a></li><li><a href="#articles">Articles</a></li>
     </ul>
-    <button class="btn p" data-book="Cardiology">Book</button>
+    <a class="btn p" href="#book" data-book="Cardiology">Book</a>
   </div>
 </nav>
 
-<!-- ABOUT THE DEPARTMENT: intro + clinic information panel, service highlights, when to see a specialist -->
+<!-- 2. ABOUT THE DEPARTMENT: image panel with white text, then when to see a specialist -->
 <section class="band" id="overview">
   <div class="wrap">
-    <div class="about">
-      <div>
+    <!-- IMAGE (placeholder): wide photo of the department behind white text. Landscape, WebP, about 2000px wide; keep the main subject on the right -->
+    <div class="aboutpanel" data-placeholder>
+      <img class="bg" src="/specialties/assets/images/placeholders/department.svg" alt="The cardiology clinic at Yas Clinic Khalifa City" width="2400" height="1100" loading="lazy">
+      <div class="aboutin">
         <h2>About the department</h2>
         <p class="lead">The Department of Cardiology at Yas Clinic Khalifa City cares for adults with conditions of the heart and blood vessels. We see patients with new symptoms, people living with long-term heart conditions, and those who want to understand and lower their risk.</p>
         <p class="lead">Because the hospital brings 35+ specialties, an in-house laboratory and advanced imaging together, your heart care is joined up with the rest of your health, including diabetes, kidney, lung and cancer care.</p>
-        <!-- IMAGE (placeholder): wide photo of the cardiology clinic or echo room, ideally with staff. 3:2, WebP, ~1600px wide -->
-        <figure class="ph about-ph" data-placeholder><img src="/specialties/assets/images/placeholders/clinic.svg" alt="The cardiology clinic at Yas Clinic Khalifa City" width="1200" height="800" loading="lazy"><figcaption>Our cardiology clinic</figcaption></figure>
+        <div class="row"><a class="btn p" href="#book" data-book>Book an appointment</a><a class="btn ghost" href="tel:800140">Call 800 140</a></div>
       </div>
-      <aside class="info" id="keyfacts" aria-labelledby="kf-h">
-        <h3 id="kf-h">Clinic information</h3>
-        <dl>
-          <dt>Location</dt><dd>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</dd>
-          <dt>Appointments</dt><dd><a href="tel:800140">800 140</a>, online or in the Yas Clinic app</dd>
-          <dt>Referral</dt><dd>Not needed; we check what your insurer requires</dd>
-          <dt>Insurance</dt><dd>Most major UAE plans accepted</dd>
-          <dt>Languages</dt><dd>Arabic, English and more</dd>
-          <dt>Urgent care</dt><dd>Open 24/7</dd>
-        </dl>
-        <button class="btn p" data-book="Cardiology">Book an appointment</button>
-      </aside>
     </div>
 
 
@@ -237,7 +225,7 @@
       <div>
         <h3>When to see a cardiologist</h3>
         <p class="lead">Book an appointment if you notice any of these, or if your family doctor has suggested a heart check.</p>
-        <button class="btn p" data-book>Book an appointment</button>
+        <a class="btn p" href="#book" data-book>Book an appointment</a>
       </div>
       <ol class="signs">
         <li>Chest discomfort, pressure or tightness, especially on exertion</li>
@@ -289,7 +277,7 @@
           <p class="t">Consultant, Cardiology <span>· FRCPC, FACC, MD</span></p>
           <p class="focus">Interventional cardiology, cardiovascular CT angiography and cardiac imaging</p>
           <p class="meta">Arabic, English · 20 years' experience</p>
-          <div class="acts"><button class="btn p" data-book data-doc="Dr. Abdulmajeed Alzubaidi">Book appointment</button><a class="more" href="https://adscc.ae/physician/abdulmajeed-alzubaidi/" target="_blank" rel="noopener">Profile →</a></div>
+          <div class="acts"><a class="btn p" href="#book" data-book data-doc="Dr. Abdulmajeed Alzubaidi">Book appointment</a><a class="more" href="https://adscc.ae/physician/abdulmajeed-alzubaidi/" target="_blank" rel="noopener">Profile →</a></div>
         </div>
       </article>
       <article class="doc" id="dr-ahmed-amer">
@@ -299,7 +287,7 @@
           <p class="t">Specialist, Cardiology <span>· MSc, MBBS</span></p>
           <p class="focus">Heart failure, coronary artery disease and valvular heart disease</p>
           <p class="meta">Arabic, English · 27 years' experience</p>
-          <div class="acts"><button class="btn p" data-book data-doc="Dr. Ahmed Amer">Book appointment</button><a class="more" href="https://adscc.ae/physician/ahmed-amer/" target="_blank" rel="noopener">Profile →</a></div>
+          <div class="acts"><a class="btn p" href="#book" data-book data-doc="Dr. Ahmed Amer">Book appointment</a><a class="more" href="https://adscc.ae/physician/ahmed-amer/" target="_blank" rel="noopener">Profile →</a></div>
         </div>
       </article>
     </div>
@@ -312,12 +300,6 @@
 <section class="band tight" id="visit">
   <div class="wrap">
     <h2>Your visit, step by step</h2>
-    <!-- IMAGES (placeholders): three real photos, 4:3. Reception, a consultation, a heart test (ECG or echo) -->
-    <div class="vstrip">
-      <figure class="ph" data-placeholder><img src="/specialties/assets/images/placeholders/reception.svg" alt="Reception at Yas Clinic Khalifa City" width="1200" height="900" loading="lazy"><figcaption>Reception</figcaption></figure>
-      <figure class="ph" data-placeholder><img src="/specialties/assets/images/placeholders/consultation.svg" alt="A cardiology consultation" width="1200" height="900" loading="lazy"><figcaption>Consultation</figcaption></figure>
-      <figure class="ph" data-placeholder><img src="/specialties/assets/images/placeholders/tests.svg" alt="ECG and echocardiography testing" width="1200" height="900" loading="lazy"><figcaption>ECG &amp; echo</figcaption></figure>
-    </div>
     <ol class="steps">
       <li><b>Book</b><span>Online, in the Yas Clinic app or on 800 140. We confirm your insurance cover.</span></li>
       <li><b>Consultation</b><span>A full assessment with a consultant cardiologist, usually with an ECG the same day.</span></li>
@@ -344,7 +326,6 @@
     <article class="prose">
       <h2 id="what-is-cardiology">What is cardiology?</h2>
       <p>Cardiology is the branch of medicine that diagnoses and treats conditions of the heart and blood vessels, including coronary artery disease, heart rhythm problems, heart failure, valve disease and high blood pressure. A cardiologist is a doctor with specialist training in these conditions and in the tests used to find them.</p>
-      <figure class="fig"><img src="/specialties/assets/images/heart-diagram.jpg" alt="Diagram of the heart showing the aorta, coronary arteries, heart muscle and electrical conduction system" width="1200" height="900" loading="lazy"><figcaption>The heart: the muscle that pumps, the coronary arteries that feed it, and the electrical system that sets its rhythm.</figcaption></figure>
       <p>Cardiovascular disease is the leading cause of death worldwide, yet much of it can be prevented or controlled when it is found early. Seeing a cardiologist when symptoms first appear, or when your risk is high, makes a real difference to long-term heart health.</p>
 
       <h2 id="why-yas-clinic">Why choose cardiology at Yas Clinic Khalifa City?</h2>
@@ -507,23 +488,8 @@
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><button class="btn p" data-book="Cardiology">Book appointment</button></div>
+<div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><a class="btn p" href="#book" data-book="Cardiology">Book appointment</a></div>
 
-<dialog id="dlg" aria-labelledby="dlg-t">
-  <form class="lead-form" id="bf" method="dialog" novalidate data-form="cardiology-dialog">
-    <button type="button" class="x" id="dx" aria-label="Close">×</button>
-    <h3 id="dlg-t">Book a cardiology appointment</h3>
-    <p class="note" id="dlg-n">Tell us how to reach you and our care team will call you back.</p>
-    <label>Full name<input name="name" required autocomplete="name"></label>
-    <div class="f2"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label></div>
-    <label>Message <span class="note">(optional)</span><textarea name="message" rows="3"></textarea></label>
-    <input type="hidden" name="specialty" value="Cardiology"><input type="hidden" name="doctor"><input type="hidden" name="source">
-    <p class="note">We use your details only to contact you about this request. <a href="/privacy">Privacy policy</a></p>
-    <div class="ok" role="status" hidden></div>
-    <button class="btn p" type="submit" style="justify-self:start">Request appointment</button>
-  </form>
-
-</dialog>
 
 <script src="/specialties/assets/specialty.js"></script>
 </body>

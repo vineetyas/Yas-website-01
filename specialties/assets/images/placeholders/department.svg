@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1100" preserveAspectRatio="xMidYMid slice">
+<!-- Yas Clinic placeholder: replace with a wide photo of the department (clinic room, equipment, team). White text sits on the left. -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16346F"/><stop offset=".55" stop-color="#0A5A97"/><stop offset="1" stop-color="#1A9AD6"/></linearGradient>
+<radialGradient id="gl" cx=".76" cy=".5" r=".42"><stop offset="0" stop-color="#7FD0F2" stop-opacity=".45"/><stop offset="1" stop-color="#7FD0F2" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill="#BFE9FA" opacity=".18"/></pattern>
+</defs>
+<rect width="2400" height="1100" fill="url(#bg)"/><rect width="2400" height="1100" fill="url(#dots)"/><rect width="2400" height="1100" fill="url(#gl)"/>
+<g transform="translate(1680 340) scale(18)" fill="none" stroke="#E6F6FD" stroke-opacity=".85" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-5h4v5"/><path d="M12 7v5M9.5 9.5h5"/></g>
+<circle cx="2110" cy="330" r="13" fill="#F47B20"/>
+</svg>
