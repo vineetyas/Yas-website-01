@@ -1,5 +1,5 @@
 param([string]$OutDir)
-# Usage (Windows PowerShell):  .	oolsender-heart-images.ps1 -OutDir specialtiesssetsimages
+# Usage (Windows PowerShell, from the project folder):  powershell -File tools/render-heart-images.ps1 -OutDir specialties/assets/images
 # Writes og-cardiology.jpg (1200x630 share image) and heart-diagram.jpg (1200x900 labelled diagram).
 # Renders the site's particle heart (same geometry as specialty.js) into a share image and a labelled diagram.
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
