@@ -27,8 +27,8 @@ p{margin:0}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:56ch}
 #gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
 main,footer,.nav{position:relative;z-index:1}
-.band{padding:clamp(64px,9vw,130px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--blue);transition:background .25s,color .25s,transform .25s,box-shadow .25s}
 .btn.p{background:var(--blue);color:#fff;box-shadow:0 8px 24px -10px rgba(0,96,152,.7)}
 .btn.p:hover{background:var(--navy);border-color:var(--navy);transform:translateY(-2px)}
@@ -128,6 +128,18 @@ main,footer,.nav{position:relative;z-index:1}
 .tile:hover svg{color:var(--cyan)}
 .tile.all{background:linear-gradient(140deg,var(--blue),var(--cyan));color:#fff;border:0;cursor:pointer;text-align:left;font-family:inherit}
 .tile.all b{font:800 40px/1 "Source Sans 3",sans-serif}
+a.tile{color:var(--ink);text-decoration:none;position:relative}
+a.tile::after{content:"→";position:absolute;top:16px;right:18px;font-weight:700;color:var(--sky);transition:transform .3s}
+a.tile:hover::after{transform:translateX(4px)}
+/* page transition: same-origin navigations to specialty pages morph instead of reloading */
+@view-transition{navigation:auto}
+.nav{view-transition-name:site-nav}
+#gl{view-transition-name:swarm}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root){animation:.3s ease both vt-out}
+::view-transition-new(root){animation:.55s .08s cubic-bezier(.2,.7,.2,1) both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
 /* numbers */
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
 .nums div{padding:26px 0 22px;border-top:2px solid var(--blue)}
@@ -140,7 +152,13 @@ main,footer,.nav{position:relative;z-index:1}
 .caps span{color:var(--muted);font-size:15px}
 /* cta */
 .cta{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-.cta .viz{min-height:52svh}
+.cta .viz{min-height:40svh}
+.ctile{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.ctile a,.ctile div{display:block;padding:22px 24px;border-radius:var(--r);background:var(--mist);text-decoration:none;transition:background .25s,transform .25s}
+.ctile a:hover{background:#E1F1FA;transform:translateY(-2px)}
+.ctile small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+@media(max-width:860px){.ctile{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ctile{grid-template-columns:minmax(0,1fr)}}
 .cta h2{margin-bottom:18px}
 .cta .row{margin-top:30px}
 .call{margin-top:22px;color:var(--muted);font-size:15px}
@@ -270,7 +288,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 @media(max-width:1020px){.links{display:none}.menu{display:grid;place-items:center}.nav .btn{margin-left:auto}.links.open{display:flex;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:0;background:#fff;border-radius:16px;padding:8px 18px;box-shadow:0 20px 50px -20px rgba(0,40,90,.35)}.links.open a{padding:14px 0;border-bottom:1px solid var(--line)}.cards{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.caps{grid-template-columns:1fr}}
 @media(max-width:860px){.about,.appin,.shead{grid-template-columns:minmax(0,1fr)}.phonecard{justify-self:stretch;max-width:none}.video{aspect-ratio:4/5}.vcap{right:20px;bottom:56px}.play{width:76px;height:76px;margin:-38px 0 0 -38px}.carehead,.collage,.labs,.sgrid{grid-template-columns:minmax(0,1fr)}.collage .a{grid-row:auto;min-height:0;aspect-ratio:4/5;max-height:520px}.feat{grid-template-columns:minmax(0,1fr)}.feat img{min-height:0;aspect-ratio:4/5;max-height:420px}.hero,.two,.phead,.spec,.cta{grid-template-columns:minmax(0,1fr)}.hero{position:relative;align-items:end;padding-top:96px}.hero .viz,.two>.stick,.cta .viz{position:absolute;inset:0;height:auto;min-height:0;z-index:-1}.hero{align-content:start;gap:0;padding-top:84px}.hero .viz{position:relative;inset:auto;z-index:auto;order:-1;min-height:clamp(170px,30svh,260px);margin-bottom:-20px}.hero .lead{margin:14px 0 20px;font-size:16px}.hero .row{gap:10px}.hero>div:first-child{background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));padding:10px 0}#excellence,#programs,#cta,#specialties{position:relative}.spec .stick{position:static;height:auto}.spec .stick .viz{position:absolute;inset:0;z-index:-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){body{font-size:16px}.menu{margin-left:auto}.cellfig .viz{min-height:320px}.feat img{max-height:360px}.nav .btn{display:none}.logo{width:112px}.coe{flex-direction:column;align-items:flex-start}.out{grid-template-columns:1fr}.acc li{grid-template-columns:72px minmax(0,1fr);gap:14px}.acc .b img{max-height:40px}.yr{padding:22px 20px}.yr li{grid-template-columns:70px minmax(0,1fr);font-size:13.5px}.mhead{padding-top:72px;padding-bottom:10px}.mhead .lead{display:none}.years{gap:4px}.years button{padding:0 11px;font-size:14px}.yr .y{font-size:48px}.yr .sum{font-size:16px;margin:6px 0 10px;padding-bottom:10px}.yr ul{gap:6px}.yr li{font-size:13px;line-height:1.35}.yr .k{width:38px;height:38px;top:16px;right:16px}.track{padding-top:16px;padding-bottom:20px}.coe img{width:220px}.fgrid{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.nums div:nth-child(odd){padding-right:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -560,9 +578,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
         <button class="btn p" data-book>Book an appointment</button>
         <button class="btn s" data-book="Patient referral">Refer a patient</button>
       </div>
-      <p class="call">Urgent care open <b>24/7</b> · Call <b>800 140</b> · <a href="mailto:info@adscc.ae">info@adscc.ae</a></p>
     </div>
     <div class="viz" aria-hidden="true"></div>
+    <div class="caps ctile">
+      <div><small>Urgent care</small><b>Open 24/7</b><span>Urgent care services</span></div>
+      <a href="tel:800140"><small>Call us</small><b>800 140</b><span>Appointments &amp; enquiries</span></a>
+      <a href="mailto:info@adscc.ae"><small>Email</small><b>info@adscc.ae</b><span>Write to our team</span></a>
+      <div><small>Visit</small><b>Khalifa City</b><span>Abu Dhabi, UAE</span></div>
+    </div>
   </div>
 </section>
 </main>
@@ -659,7 +682,8 @@ const MS=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- render ---------- */
-$('#grid').innerHTML=SPEC.map(([k,n])=>`<div class="tile">${ICONS[k]}<span>${esc(n)}</span></div>`).join('')+`<button class="tile all" data-book><b>35+</b><span>Specialties &amp; subspecialties. Find a specialist →</span></button>`;
+const PAGES={cardiology:'/specialties/cardiology'};
+$('#grid').innerHTML=SPEC.map(([k,n])=>PAGES[k]?`<a class="tile" href="${PAGES[k]}">${ICONS[k]}<span>${esc(n)}</span></a>`:`<div class="tile">${ICONS[k]}<span>${esc(n)}</span></div>`).join('')+`<button class="tile all" data-book><b>35+</b><span>Specialties &amp; subspecialties. Find a specialist →</span></button>`;
 $('#track').insertAdjacentHTML('beforeend',MS.map(([y,s,l],i)=>`<article class="yr" data-y="${y}"><span class="k">0${i+1}</span><div class="y">${y}</div><p class="sum">${esc(s)}</p><ul>${l.map(([m,t])=>`<li><b>${esc(m)}</b><span>${esc(t)}</span></li>`).join('')}</ul></article>`).join(''));
 $('#years').innerHTML=MS.map(([y])=>`<button type="button" data-y="${y}">${y}</button>`).join('');
 const opts=["General consultation","Bone marrow transplant (AD-BMT)","CAR-T cell therapy","Gene therapy","Patient referral",...SPEC.map(s=>s[1])];
@@ -841,7 +865,14 @@ function vrect(i){const v=vizs[i],r=v.getBoundingClientRect(),abs=getComputedSty
  if(abs||!INL[i]||r.height>vh*.9)return g;
  const vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.max(1,Math.min(r.height,vh)),k=1-Math.min(1,vis*1.25);
  return{cx:o.cx+(g.cx-o.cx)*k,cy:o.cy+(g.cy-o.cy)*k,u:o.u+(g.u-o.u)*k,a:1+(g.a-1)*k}}
-let P=0,mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),intro=RM?1:0,last=t0,T=0;
+let P=0,mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),intro=RM?1:0,last=t0,T=0,cur=null;
+// specialty tiles: name the clicked tile's icon + label so the browser morphs them into the specialty page's heading,
+// and hand the swarm's on-screen position to the next page so it carries on from the same spot
+$('#grid').addEventListener('click',e=>{const a=e.target.closest('a.tile');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ $$('#grid [style*="view-transition-name"]').forEach(x=>x.style.viewTransitionName='');
+ a.querySelector('svg').style.viewTransitionName='spec-ico';a.querySelector('span').style.viewTransitionName='spec-title';
+ try{sessionStorage.setItem('yas-swarm',JSON.stringify({...(cur||{}),t:T,mx,my,ts:Date.now()}))}catch(_){}});
+addEventListener('pageshow',e=>{if(e.persisted)setTimeout(()=>$$('#grid [style*="view-transition-name"]').forEach(x=>x.style.viewTransitionName=''),800)});
 addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -856,6 +887,7 @@ function frame(now){
   const i0=Math.floor(P),i1=Math.min(i0+1,6),f0=P-i0,f=f0*f0*(3-2*f0),A=vrect(i0),B=vrect(i1);
   const cx=A.cx+(B.cx-A.cx)*f,cy=A.cy+(B.cy-A.cy)*f,u=A.u+(B.u-A.u)*f;
   const fade=(A.a+(B.a-A.a)*f)*(1-(innerWidth>860?.6:.3)*Math.sin(Math.PI*f0));
+  cur={cx,cy,u,a:fade};
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform1f(U.uP,P);gl.uniform1f(U.uT,T);gl.uniform1f(U.uI,intro);gl.uniform1f(U.uRoll,hp*Math.PI*5);gl.uniform1f(U.uFade,fade);
   gl.uniform1f(U.uPx,Math.max(1.4,Math.min(4.2,2.3*u/300))*dpr);
