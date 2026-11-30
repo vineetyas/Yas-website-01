@@ -83,8 +83,9 @@
 /* hero: one photo, one name, one line, one action. Hierarchy comes from size and space, not from colour or caps */
 .dhero{padding:calc(var(--navh) + 16px) 16px 48px}
 .dwrap{max-width:1080px;margin:0 auto;display:grid;gap:22px}
-.pwrap{position:relative;width:100%;max-width:168px}
-.pwrap .viz{position:absolute;inset:0;min-height:0;height:auto;z-index:-1}
+.pwrap{position:relative;display:grid;width:100%;max-width:168px}
+.pwrap>*{grid-area:1/1}
+.pwrap .viz{position:relative;min-height:0;height:auto} /* in normal flow on purpose: the shared script treats an absolutely positioned figure as a faint background on phones */
 .ph{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,var(--navy) 0%,var(--blue) 55%,var(--cyan) 100%);box-shadow:0 30px 60px -40px rgba(0,50,100,.55)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .htxt .crumbs{margin-bottom:14px}
@@ -146,9 +147,8 @@
 }
 @media(min-width:900px){
  .dhero{padding-top:calc(var(--navh) + 64px);padding-bottom:80px}
- .dwrap{grid-template-columns:280px minmax(0,1fr);align-items:center;gap:64px}
+ .dwrap{grid-template-columns:280px minmax(0,1fr);align-items:center;gap:112px}
  .pwrap{max-width:280px}
- .pwrap .viz{inset:0}
  .ph{border-radius:26px}
  .dhero h1 .w{display:inline}
  .role{font-size:19px}
@@ -220,7 +220,7 @@
 <section class="dhero" id="hero" data-stage="hero">
   <div class="dwrap">
     <div class="pwrap">
-      <div class="viz" data-h="1.9" data-w="1.9" aria-hidden="true"></div>
+      <div class="viz" data-h="1.55" data-w="1.24" aria-hidden="true"></div>
       <div class="ph"><img src="https://adscc.ae/wp-content/uploads/2025/07/Dr-Zubaidi_S.png" alt="Dr. Abdulmajeed Alzubaidi" width="386" height="390" fetchpriority="high"></div>
     </div>
     <div class="htxt">
