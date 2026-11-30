@@ -157,7 +157,7 @@ main,footer,.nav{position:relative;z-index:1}
 .tags li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--blue)}
 .docb .row{margin-top:auto;padding-top:10px}
 .docb .btn{min-height:44px;padding:0 18px;font-size:15px}
-.more{font-weight:700;text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px;color:var(--blue);font-size:15.5px;transition:gap .25s}
+.more{font-weight:700;text-decoration:none;display:inline-flex;white-space:nowrap;gap:8px;align-items:center;min-height:44px;color:var(--blue);font-size:15.5px;transition:gap .25s}
 .more:hover{color:var(--navy);gap:12px}
 
 /* SPEC visit pathway */
@@ -306,3 +306,18 @@ dialog h3{font-size:30px}
 .band.wash{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(238,247,252,.8) 40%,rgba(255,255,255,0))}
 .band.tight{padding-top:clamp(32px,4vw,60px)}
 .band.near{padding-top:clamp(40px,5vw,72px)}
+/* doctor photos: transparent cut-outs sit on a soft light backdrop (add class "photo" to .portrait) */
+.portrait.photo{background:radial-gradient(75% 70% at 50% 30%,#fff 0,var(--mist) 60%,#D6ECF8 100%)}
+.portrait.photo img{object-fit:contain;object-position:50% 100%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.doc:hover .portrait.photo img{transform:scale(1.03)}
+/* helper card: last card in .docs, for visitors who don't know which doctor to choose */
+.doc.helpcard{background:linear-gradient(150deg,var(--navy),var(--blue) 60%,var(--cyan));border:0;color:#fff}
+.helpcard .docb{justify-content:center;padding:34px 30px;gap:12px}
+.helpcard .kind{color:#BFE9FA;margin:0}
+.helpcard h3{color:#fff;font-size:clamp(24px,2.2vw,28px);line-height:1.1}
+.helpcard p{color:#DDEFFA;font-size:15.5px;line-height:1.55}
+.helpcard .row{margin-top:10px}
+.helpcard .btn.p{background:#fff;color:var(--blue);border-color:#fff}
+.helpcard .btn.p:hover{background:var(--mist)}
+.helpcard .more{color:#fff}
+.pageinfo .rev b{color:var(--ink)}

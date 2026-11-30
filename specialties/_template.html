@@ -245,7 +245,9 @@
 </section>
 
 <!-- 4. DOCTORS: one <article class="doc"> per physician; match each to a Person in the JSON-LD.
-     Add a photo with <img src="…" alt="Dr. …"> inside .portrait (it covers the initials). -->
+     Photo: <div class="portrait photo"><img src="/specialties/assets/doctors/[doctor-slug].png" alt="Dr. [Name], [title]" width="386" height="390" loading="lazy"></div>
+     (a transparent cut-out PNG works best). Without a photo, keep the initials version below.
+     Keep the "helpcard" as the last card: it fills the row and catches visitors who don't know whom to choose. -->
 <section class="band" id="doctors" data-stage="net">
   <div class="wrap">
     <div class="dhead">
@@ -260,6 +262,14 @@
           <ul class="tags"><li>[Interest 1]</li><li>[Interest 2]</li><li>[Interest 3]</li></ul>
           <dl><dt>Languages</dt><dd>[Arabic, English]</dd><dt>Experience</dt><dd>[XX] years</dd><dt>Training</dt><dd>[Board / fellowship]</dd></dl>
           <div class="row"><button class="btn p" data-book data-doc="Dr. [Name]">Book with Dr. [First name]</button><a class="more" href="/doctors/[doctor-slug]">Profile →</a></div>
+        </div>
+      </article>
+      <article class="doc helpcard">
+        <div class="docb">
+          <span class="kind">Not sure who to see?</span>
+          <h3>We'll match you with the right [specialist]</h3>
+          <p>Tell us your symptoms or the reason for your visit and our care team will book you with the most suitable specialist, usually at the earliest available time.</p>
+          <div class="row"><button class="btn p" data-book>Request an appointment</button><a class="more" href="tel:800140">Call 800 140 →</a></div>
         </div>
       </article>
     </div>

@@ -8,8 +8,8 @@
   /specialties/assets/specialty.css, /specialties/assets/specialty.js). Edit content here; edit layout in the shared files.
   Before publishing, replace:
     1. https://www.yourdomain.ae  -> the live domain (canonical, Open Graph, JSON-LD)
-    2. Sample people (Dr. Sara Al Hammadi, Dr. Karim Nassar, Dr. Priya Menon, Hana Yousef) -> real clinicians and writer,
-       in BOTH the visible HTML and the JSON-LD block below; then remove the "Sample profile" pills
+    2. Doctors are real (taken from adscc.ae, Nov 2026). Still samples: writer Hana Yousef and reviewer Dr. Sara Al Hammadi.
+       Replace them in BOTH the page-info line and the JSON-LD (the reviewer should be one of the department's doctors)
     3. Service list, referral and insurance answers -> confirm with the cardiology department
   To make another specialty: start from /specialties/_template.html (its header lists the steps).
 -->
@@ -54,7 +54,7 @@
     {"@type":"MedicalProcedure","name":"Cardiovascular risk assessment"},
     {"@type":"MedicalProcedure","name":"Pre-operative cardiac assessment"},
     {"@type":"MedicalProcedure","name":"Cardio-oncology monitoring"}],
-   "employee":[{"@id":"https://www.yourdomain.ae/doctors/sara-al-hammadi#person"},{"@id":"https://www.yourdomain.ae/doctors/karim-nassar#person"},{"@id":"https://www.yourdomain.ae/doctors/priya-menon#person"}]},
+   "employee":[{"@id":"https://www.yourdomain.ae/doctors/abdulmajeed-alzubaidi#person"},{"@id":"https://www.yourdomain.ae/doctors/ahmed-amer#person"}]},
   {"@type":"MedicalWebPage","@id":"https://www.yourdomain.ae/specialties/cardiology#webpage","url":"https://www.yourdomain.ae/specialties/cardiology",
    "name":"Cardiology in Abu Dhabi | Yas Clinic Khalifa City","inLanguage":"en-AE",
    "description":"Consultant-led cardiology at Yas Clinic Khalifa City, Abu Dhabi: conditions treated, tests, doctors, how to book and answers to common questions.",
@@ -82,12 +82,19 @@
    "url":"https://www.yourdomain.ae/doctors/sara-al-hammadi","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},
    "knowsAbout":["Heart failure","Echocardiography","Cardio-oncology"],"knowsLanguage":["en","ar"],
    "hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"license","recognizedBy":{"@type":"GovernmentOrganization","name":"Department of Health, Abu Dhabi"}}]},
-  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/karim-nassar#person","name":"Dr. Karim Nassar","honorificPrefix":"Dr.","jobTitle":"Consultant Cardiologist",
-   "url":"https://www.yourdomain.ae/doctors/karim-nassar","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},
-   "knowsAbout":["Arrhythmias","Atrial fibrillation","Holter monitoring"],"knowsLanguage":["en","ar","fr"]},
-  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/priya-menon#person","name":"Dr. Priya Menon","honorificPrefix":"Dr.","jobTitle":"Specialist Cardiologist",
-   "url":"https://www.yourdomain.ae/doctors/priya-menon","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},
-   "knowsAbout":["Preventive cardiology","Hypertension","Lipid disorders"],"knowsLanguage":["en","hi","ml"]},
+  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/abdulmajeed-alzubaidi#person","name":"Dr. Abdulmajeed Alzubaidi","honorificPrefix":"Dr.","honorificSuffix":"FRCPC, FACC, MD","jobTitle":"Consultant, Cardiology",
+   "image":"https://www.yourdomain.ae/specialties/assets/doctors/abdulmajeed-alzubaidi.png","url":"https://adscc.ae/physician/abdulmajeed-alzubaidi/","sameAs":["https://adscc.ae/physician/abdulmajeed-alzubaidi/"],
+   "worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsLanguage":["ar","en"],
+   "knowsAbout":["Interventional cardiology","Cardiovascular CT angiography","Cardiac imaging","STEMI management"],
+   "alumniOf":[{"@type":"CollegeOrUniversity","name":"University of British Columbia"},{"@type":"CollegeOrUniversity","name":"Cairo University"}],
+   "hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Fellow of the Royal College of Physicians and Surgeons of Canada (FRCPC)"},{"@type":"EducationalOccupationalCredential","name":"Fellow of the American College of Cardiology (FACC)"}]},
+  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/ahmed-amer#person","name":"Dr. Ahmed Amer","honorificPrefix":"Dr.","honorificSuffix":"MSc, MBBS","jobTitle":"Specialist, Cardiology",
+   "image":"https://www.yourdomain.ae/specialties/assets/doctors/ahmed-amer.png","url":"https://adscc.ae/physician/ahmed-amer/","sameAs":["https://adscc.ae/physician/ahmed-amer/"],
+   "worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsLanguage":["ar","en"],
+   "knowsAbout":["Non-invasive cardiology","Heart failure and cardiomyopathy","Coronary artery disease","Valvular heart disease","Pulmonary hypertension","Adult congenital heart disease"],
+   "alumniOf":[{"@type":"CollegeOrUniversity","name":"Ain Shams University"}],
+   "hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Egyptian Cardiology Board"},{"@type":"EducationalOccupationalCredential","credentialCategory":"license","recognizedBy":{"@type":"GovernmentOrganization","name":"Department of Health, Abu Dhabi"}}]},
+
   {"@type":"BreadcrumbList","@id":"https://www.yourdomain.ae/specialties/cardiology#breadcrumb","itemListElement":[
    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.yourdomain.ae/"},
    {"@type":"ListItem","position":2,"name":"Specialties","item":"https://www.yourdomain.ae/#specialties"},
@@ -101,8 +108,8 @@
    {"@type":"Question","name":"Can I see a cardiologist during cancer, transplant or CAR-T treatment?","acceptedAnswer":{"@type":"Answer","text":"Yes. Some cancer and cellular therapies can affect the heart. Our cardiologists work with the transplant and CAR-T teams to check heart health before, during and after treatment."}}]},
   {"@type":"ItemList","@id":"https://www.yourdomain.ae/specialties/cardiology#articles","name":"Heart health articles","itemListElement":[
    {"@type":"ListItem","position":1,"item":{"@type":"BlogPosting","headline":"Chest pain: when is it your heart, and when should you worry?","url":"https://www.yourdomain.ae/blog/chest-pain-when-to-worry","datePublished":"2026-11-12","author":{"@id":"https://www.yourdomain.ae/authors/hana-yousef#person"}}},
-   {"@type":"ListItem","position":2,"item":{"@type":"BlogPosting","headline":"Blood pressure numbers explained for UAE adults","url":"https://www.yourdomain.ae/blog/blood-pressure-numbers-explained","datePublished":"2026-10-28","author":{"@id":"https://www.yourdomain.ae/doctors/priya-menon#person"}}},
-   {"@type":"ListItem","position":3,"item":{"@type":"BlogPosting","headline":"Protecting your heart during cancer treatment","url":"https://www.yourdomain.ae/blog/heart-health-during-cancer-treatment","datePublished":"2026-10-09","author":{"@id":"https://www.yourdomain.ae/doctors/sara-al-hammadi#person"}}}]}
+   {"@type":"ListItem","position":2,"item":{"@type":"BlogPosting","headline":"Blood pressure numbers explained for UAE adults","url":"https://www.yourdomain.ae/blog/blood-pressure-numbers-explained","datePublished":"2026-10-28","author":{"@id":"https://www.yourdomain.ae/authors/hana-yousef#person"}}},
+   {"@type":"ListItem","position":3,"item":{"@type":"BlogPosting","headline":"Protecting your heart during cancer treatment","url":"https://www.yourdomain.ae/blog/heart-health-during-cancer-treatment","datePublished":"2026-10-09","author":{"@id":"https://www.yourdomain.ae/authors/hana-yousef#person"}}}]}
  ]
 }
 </script>
@@ -292,33 +299,34 @@
       <div class="viz" aria-hidden="true"></div>
     </div>
     <div class="docs">
-      <article class="doc" id="dr-sara-al-hammadi">
-        <div class="portrait"><span class="pill">Sample profile</span><span class="mono" aria-hidden="true">SH</span></div>
+      <article class="doc" id="dr-abdulmajeed-alzubaidi">
+        <div class="portrait photo"><img src="/specialties/assets/doctors/abdulmajeed-alzubaidi.png" alt="Dr. Abdulmajeed Alzubaidi, Consultant Cardiologist" width="386" height="390" loading="lazy"></div>
         <div class="docb">
-          <h3>Dr. Sara Al Hammadi</h3><p class="t">Consultant Cardiologist</p>
-          <ul class="tags"><li>Heart failure</li><li>Echocardiography</li><li>Cardio-oncology</li></ul>
-          <dl><dt>Languages</dt><dd>Arabic, English</dd><dt>Experience</dt><dd>18 years</dd><dt>Training</dt><dd>Board-certified in cardiology</dd></dl>
-          <div class="row"><button class="btn p" data-book="Cardiology" data-doc="Dr. Sara Al Hammadi">Book with Dr. Sara</button><a class="more" href="/doctors/sara-al-hammadi">Profile →</a></div>
+          <h3>Dr. Abdulmajeed Alzubaidi</h3><p class="t">Consultant, Cardiology · FRCPC, FACC, MD</p>
+          <ul class="tags"><li>Interventional cardiology</li><li>Cardiovascular CT angiography</li><li>Cardiac imaging</li></ul>
+          <dl><dt>Languages</dt><dd>Arabic, English</dd><dt>Experience</dt><dd>20 years</dd><dt>Training</dt><dd>Interventional cardiology fellowship, University of British Columbia, Canada</dd></dl>
+          <div class="row"><button class="btn p" data-book data-doc="Dr. Abdulmajeed Alzubaidi">Book with Dr. Alzubaidi</button><a class="more" href="https://adscc.ae/physician/abdulmajeed-alzubaidi/" target="_blank" rel="noopener">Profile →</a></div>
         </div>
       </article>
-      <article class="doc" id="dr-karim-nassar">
-        <div class="portrait"><span class="pill">Sample profile</span><span class="mono" aria-hidden="true">KN</span></div>
+      <article class="doc" id="dr-ahmed-amer">
+        <div class="portrait photo"><img src="/specialties/assets/doctors/ahmed-amer.png" alt="Dr. Ahmed Amer, Specialist Cardiologist" width="386" height="390" loading="lazy"></div>
         <div class="docb">
-          <h3>Dr. Karim Nassar</h3><p class="t">Consultant Cardiologist</p>
-          <ul class="tags"><li>Arrhythmias</li><li>Atrial fibrillation</li><li>Holter</li></ul>
-          <dl><dt>Languages</dt><dd>Arabic, English, French</dd><dt>Experience</dt><dd>15 years</dd><dt>Training</dt><dd>Fellowship in electrophysiology</dd></dl>
-          <div class="row"><button class="btn p" data-book="Cardiology" data-doc="Dr. Karim Nassar">Book with Dr. Karim</button><a class="more" href="/doctors/karim-nassar">Profile →</a></div>
+          <h3>Dr. Ahmed Amer</h3><p class="t">Specialist, Cardiology · MSc, MBBS</p>
+          <ul class="tags"><li>Heart failure</li><li>Coronary artery disease</li><li>Valvular heart disease</li></ul>
+          <dl><dt>Languages</dt><dd>Arabic, English</dd><dt>Experience</dt><dd>27 years</dd><dt>Training</dt><dd>Egyptian Cardiology Board; MSc Cardiology, Ain Shams University</dd></dl>
+          <div class="row"><button class="btn p" data-book data-doc="Dr. Ahmed Amer">Book with Dr. Amer</button><a class="more" href="https://adscc.ae/physician/ahmed-amer/" target="_blank" rel="noopener">Profile →</a></div>
         </div>
       </article>
-      <article class="doc" id="dr-priya-menon">
-        <div class="portrait"><span class="pill">Sample profile</span><span class="mono" aria-hidden="true">PM</span></div>
+      <!-- Helper card: fills the row and catches visitors who don't know which doctor to choose. Keep it last. -->
+      <article class="doc helpcard">
         <div class="docb">
-          <h3>Dr. Priya Menon</h3><p class="t">Specialist Cardiologist</p>
-          <ul class="tags"><li>Prevention</li><li>Hypertension</li><li>Cholesterol</li></ul>
-          <dl><dt>Languages</dt><dd>English, Hindi, Malayalam</dd><dt>Experience</dt><dd>11 years</dd><dt>Training</dt><dd>Preventive cardiology</dd></dl>
-          <div class="row"><button class="btn p" data-book="Cardiology" data-doc="Dr. Priya Menon">Book with Dr. Priya</button><a class="more" href="/doctors/priya-menon">Profile →</a></div>
+          <span class="kind">Not sure who to see?</span>
+          <h3>We'll match you with the right cardiologist</h3>
+          <p>Tell us your symptoms or the reason for your visit and our care team will book you with the most suitable specialist, usually at the earliest available time.</p>
+          <div class="row"><button class="btn p" data-book>Request an appointment</button><a class="more" href="tel:800140">Call 800 140 →</a></div>
         </div>
       </article>
+
     </div>
   </div>
 </section>
@@ -409,9 +417,9 @@
       <ul><li><a href="/#specialties">Diabetes &amp; Endocrinology</a></li><li><a href="/#specialties">Nephrology</a></li><li><a href="/#specialties">Pulmonology</a></li><li><a href="/#specialties">Internal Medicine</a></li><li><a href="/#specialties">Dietetics &amp; Nutrition</a></li><li><a href="/#specialties">Hematology &amp; Cellular Therapy</a></li></ul>
     </nav>
     <div class="pageinfo">
-      <p class="rev"><span class="av" aria-hidden="true">SH</span><span>Written by <a href="/authors/hana-yousef" rel="author">Hana Yousef</a>, Medical Content Writer · Medically reviewed by <a href="#dr-sara-al-hammadi">Dr. Sara Al Hammadi</a>, Consultant Cardiologist · Last reviewed <time datetime="2026-11-30">30 November 2026</time></span></p>
+      <p class="rev"><span class="av" aria-hidden="true">SH</span><span>Written by <a href="/authors/hana-yousef" rel="author">Hana Yousef</a>, Medical Content Writer · Medically reviewed by <b>Dr. Sara Al Hammadi</b>, Consultant Cardiologist · Last reviewed <time datetime="2026-11-30">30 November 2026</time></span></p>
       <p><b>References:</b> World Health Organization, <a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)" rel="noopener" target="_blank">Cardiovascular diseases fact sheet</a>; American Heart Association, <a href="https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack" rel="noopener" target="_blank">Warning signs of a heart attack</a>; European Society of Cardiology, <a href="https://www.escardio.org/Guidelines" rel="noopener" target="_blank">Clinical practice guidelines</a>.</p>
-      <p>This page is for general information and does not replace advice from your doctor. Doctor profiles, articles and some service details shown are samples for layout and will be replaced with verified information before publishing.</p>
+      <p>This page is for general information and does not replace advice from your doctor. Articles, the page writer and reviewer, and some service details shown are samples for layout and will be replaced with verified information before publishing.</p>
     </div>
 
   </div>
