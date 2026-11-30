@@ -302,7 +302,7 @@ dialog h3{font-size:30px}
 @media(hover:none){.doc:hover,.post:hover,.cgrid li:hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 /* section backgrounds / spacing used by the template (instead of inline styles) */
-.band.tint{background:var(--mist)}
-.band.wash{background:linear-gradient(180deg,#fff,var(--mist) 40%,#fff)}
+.band.tint{background:rgba(238,247,252,.82)}
+.band.wash{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(238,247,252,.8) 40%,rgba(255,255,255,0))}
 .band.tight{padding-top:clamp(32px,4vw,60px)}
 .band.near{padding-top:clamp(40px,5vw,72px)}

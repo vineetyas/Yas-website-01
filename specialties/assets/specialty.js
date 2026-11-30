@@ -171,7 +171,10 @@ let P=0,mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),intro=(RM||from)?1:0,last=t0,
 addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
 if(from){mx=tmx=from.mx||0;my=tmy=from.my||0}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-let lastY=-1,lastH=-1;
+let lastY=-1,lastH=-1,AW=0;
+// 0..1: how deep the reader is inside a long gap between two figures (ramps over half a screen at each end)
+function gapW(){const y=scrollY,A=anchors,vh=innerHeight;for(let i=0;i<A.length-1;i++){const s=A[i][1],e=A[i+1][0];
+ if(y>s&&y<e){if(e-s<vh*1.2)return 0;return Math.max(0,Math.min(1,(y-s)/(vh*.5),(e-y)/(vh*.5)))}}return 0}
 function draw(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!RM)T+=dt;
@@ -183,6 +186,12 @@ function draw(now){
  const i0=Math.floor(P),i1=Math.min(i0+1,stages.length-1),f0=P-i0,f=f0*f0*(3-2*f0),A=vrect(i0),B=vrect(i1);
  let cx=A.cx+(B.cx-A.cx)*f,cy=A.cy+(B.cy-A.cy)*f,u=A.u+(B.u-A.u)*f,sa=shapeOf[i0],sb=shapeOf[i1],sf=f0;
  let fade=(A.a+(B.a-A.a)*f)*(1-(innerWidth>860?.9:.3)*Math.sin(Math.PI*f0));
+ // long stretches between figures (about, conditions, FAQs…): park the swarm as a calm ambient background
+ // instead of letting it fade out, and settle its shape (no mid-morph swirl while parked)
+ AW+=(gapW()-AW)*(RM?1:1-Math.pow(.004,dt));
+ if(AW>.002){const d=innerWidth>860,amb=d?{cx:.72,cy:0,u:Math.min(H*.46,W*.28),a:.45}:{cx:0,cy:1-innerHeight/H,u:Math.min(W*.42,innerHeight*.3),a:.2};
+  cx+=(amb.cx-cx)*AW;cy+=(amb.cy-cy)*AW;u+=(amb.u-u)*AW;fade+=(amb.a-fade)*AW;
+  const sharp=f0<.45?0:f0>.55?1:(f0-.45)/.1;sf+=(sharp-sf)*AW}
  if(entry<1){entry=Math.min(1,entry+dt/1.7);const k=ease(entry);
   cx=from.cx+(cx-from.cx)*k;cy=from.cy+(cy-from.cy)*k;u=from.u+(u-from.u)*k;fade=(from.a??1)+(fade-(from.a??1))*k;
   sb=sa;sa=SHAPE.net;sf=Math.min(1,k*1.15)}
