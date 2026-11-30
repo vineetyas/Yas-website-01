@@ -140,6 +140,26 @@
 .more2:hover{text-decoration:underline}
 .pageinfo{margin-top:12px}
 
+/* phones and tablets: a centred, single-column composition. Long-form text (bio, timeline,
+   qualification lists, form fields) stays left-aligned so it is easy to read */
+@media(max-width:899.98px){
+ .dwrap{justify-items:center;text-align:center}
+ .pwrap{max-width:200px}
+ .htxt .crumbs ol{justify-content:center}
+ .intro{margin-left:auto;margin-right:auto}
+ .acts{justify-content:center}
+ .facts2{justify-content:center;justify-items:center;gap:12px 28px}
+ .sec h2,.qgrid h3{text-align:center}
+ .tags2{justify-content:center}
+ .roles li{text-align:center}
+ .bk>div:first-child{text-align:center}
+ .bk p.sub2{margin:0 auto}
+ .bk .contact li{justify-content:center}
+ .bk .formcard{text-align:left}
+ #book>.in:last-child{text-align:center}
+ .more2{justify-content:center}
+}
+
 @media(min-width:600px){
  .dhero{padding-left:max(5vw,24px);padding-right:max(5vw,24px)}
  .sec{padding:64px max(5vw,24px)}
