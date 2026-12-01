@@ -3,10 +3,15 @@
    Treatment pages are content-first: no particle swarm, no parallax, no scroll-driven animation. Only hover feedback.
    Section order: hero (no buttons) > section menu > guide (article + sticky sidebar) > doctors > FAQ > book. Blocks marked TREAT. */
 
+/* TREAT page width: one wider container for every section (hero, guide, doctors, FAQ, booking, footer) so the page uses
+   the screen on laptops and large monitors. Change --wrap here to resize the whole page. */
+:root{--wrap:1360px}
+.wrap{max-width:var(--wrap)}
+
 /* TREAT hero: minimal. Text on white at the left; the photo bleeds off the right edge and fades into the page */
 #hero.thero{background:#fff}
 .thero{position:relative;display:flex;align-items:center;min-height:min(72svh,600px);padding-top:calc(var(--navh) + 36px);padding-bottom:clamp(48px,5vw,72px);background:#fff;overflow:hidden}
-.thtext{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto}
+.thtext{position:relative;z-index:2;width:100%;max-width:var(--wrap);margin:0 auto}
 .thtext>*{max-width:520px}
 .tkicker{margin:28px 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
 .thero h1{font-size:clamp(40px,4.4vw,62px);font-weight:800;color:var(--blue);line-height:1.02;letter-spacing:-.03em}
@@ -22,7 +27,7 @@
 
 /* TREAT guide: article on the left, sticky sidebar (contents + booking card) on the right */
 #guide{padding-top:clamp(24px,3vw,40px)}
-.tlayout{display:grid;grid-template-columns:minmax(0,780px) 300px;justify-content:space-between;gap:clamp(36px,5vw,72px);align-items:start}
+.tlayout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(40px,4vw,64px);align-items:start}
 .tlayout .prose{max-width:none}
 .side{position:sticky;top:calc(var(--navh) + 72px);display:grid;gap:18px}
 .side .gnav{position:static}
@@ -84,13 +89,37 @@
 .prose ul.txchecks li::before{content:"";top:.2em;left:0;width:16px;height:16px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300A6B5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
 /* checklist used directly in the article (outside a .txlist row) */
 .prose>ul.txchecks{margin:12px 0 18px}
-/* stages table */
-.tbl{margin:20px 0 6px;overflow-x:auto;border:1px solid var(--line);border-radius:18px}
-.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:520px}
-.tbl caption{text-align:left;padding:14px 18px;font-weight:700;color:var(--ink);background:var(--mist);caption-side:top}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 18px;border-top:1px solid var(--line)}
-.tbl thead th{font-size:13px;color:var(--teal);letter-spacing:.02em;background:#fff}
-.tbl tbody th{font:800 20px/1.2 "Source Sans 3",sans-serif;color:var(--blue);white-space:nowrap}
+/* TREAT comparison table (generic): <div class="cmp"><table> ... options across the top, criteria down the side.
+   Hairlines only; scrolls sideways on narrow screens with the first column pinned. */
+.cmp{margin:22px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:2px solid var(--blue)}
+.cmp:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:560px}
+.cmp caption{text-align:left;caption-side:bottom;padding:10px 0 0;font-size:13px;color:var(--muted)}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cmp thead th{font:700 16px/1.25 "Source Sans 3",sans-serif;color:var(--blue);background:#F5FAFD}
+.cmp thead td{background:#F5FAFD}
+.cmp tbody th{width:20%;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--teal)}
+.cmp tbody td{color:var(--ink)}
+.cmp tr>:first-child{position:sticky;left:0;z-index:1;background:#fff;padding-left:0}
+.cmp thead tr>:first-child{background:#F5FAFD}
+.cmp tbody tr:hover td{background:#FAFDFF}
+
+/* TREAT videos (generic): YouTube thumbnails that become a player on click (see treatment.js). First video is large. */
+.vids{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 20px;margin:22px 0 8px}
+.vid{margin:0;display:grid;gap:10px;align-content:start}
+.vid:first-child{grid-row:span 2}
+.yt,.ytf{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:16px;overflow:hidden;background:#0E2238;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .4s,opacity .3s;opacity:.92}
+.yt:hover img{transform:scale(1.03);opacity:1}
+.yt .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.yt .play::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent var(--blue)}
+.vid:not(:first-child) .yt .play{width:44px;height:44px;margin:-22px 0 0 -22px}
+.vid:not(:first-child) .yt .play::after{left:17px;top:13px;border-width:9px 0 9px 13px}
+.yt .dur{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:6px;background:rgba(14,34,56,.85);color:#fff;font-size:12px;font-weight:700}
+.yt:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.vid figcaption{display:grid;gap:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.vid figcaption b{font:700 16px/1.3 "Source Sans 3",sans-serif;color:var(--ink)}
+.vid:first-child figcaption b{font-size:19px}
 /* inline call-to-action inside the article */
 .inlinecta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;margin:36px 0 8px;padding:22px 24px;border-radius:20px;border:1px solid #BFE3F5;background:linear-gradient(120deg,#F1F9FE,#fff)}
 .inlinecta b{display:block;font:700 20px/1.2 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:4px}
@@ -136,6 +165,8 @@
  .prose .txlist>li.tx{grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:24px 0}
  .prose .txlist>li.tx::before{font-size:26px}
  .prose ul.txchecks{grid-template-columns:minmax(0,1fr)}
+ .vids{grid-template-columns:minmax(0,1fr)}.vid:first-child{grid-row:auto}
+ .cmp table{font-size:14px;min-width:620px}.cmp th,.cmp td{padding:12px}.cmp tbody th{width:110px}
 
  .inlinecta{grid-template-columns:minmax(0,1fr)}
  .inlinecta .row{flex-wrap:wrap}.inlinecta .btn{flex:1 1 auto}

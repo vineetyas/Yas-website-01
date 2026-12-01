@@ -16,7 +16,8 @@
     4. body data-specialty = the department name (it is sent with every lead).
     5. Hero (keep it minimal, no buttons): breadcrumb, kicker, H1 (= main keyword), #answer (40-60 word direct answer;
        it is the "speakable" text), reviewer line, one landscape photo.
-    6. Guide: one question per <h2 id>, answer it in the first sentence; treatment options go in the numbered .txlist rows (name + one sentence each). Keep the sidebar and
+    6. Guide: one question per <h2 id>, answer it in the first sentence; treatment options go in the numbered .txlist rows (name + one sentence each);
+       optional reusable sections: comparison table (.cmp) and YouTube videos (.vids, needs treatment.js + VideoObject JSON-LD). Keep the sidebar and
        mobile contents lists (.gnav, .mtoc) in step with the <h2> ids. Aim for 1000-1500 words.
     7. Doctors, FAQ, booking form (data-form + hidden "treatment"), related treatments, reviewer + references.
   Before publishing, replace:
@@ -114,6 +115,9 @@
    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.yourdomain.ae/"},
    {"@type":"ListItem","position":2,"name":"Cardiology","item":"https://www.yourdomain.ae/specialties/cardiology"},
    {"@type":"ListItem","position":3,"name":"Heart failure treatment","item":"https://www.yourdomain.ae/treatments/heart-failure-treatment"}]},
+  {"@type":"VideoObject","name":"What is heart failure?","description":"An animation explaining what heart failure is, its causes and symptoms, and its impact on daily life.","thumbnailUrl":"https://i.ytimg.com/vi/m4aC0-x4zWQ/hqdefault.jpg","uploadDate":"2018-06-26T08:17:17-07:00","duration":"PT2M28S","embedUrl":"https://www.youtube-nocookie.com/embed/m4aC0-x4zWQ","contentUrl":"https://www.youtube.com/watch?v=m4aC0-x4zWQ","author":{"@type":"Organization","name":"British Heart Foundation"},"isPartOf":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#webpage"}},
+  {"@type":"VideoObject","name":"Heart Failure Warning Signs and Symptoms","description":"The warning signs and symptoms of heart failure, including shortness of breath, fluid build-up and tiredness.","thumbnailUrl":"https://i.ytimg.com/vi/52eMwhf8UfI/hqdefault.jpg","uploadDate":"2022-01-07T08:42:10-08:00","duration":"PT1M44S","embedUrl":"https://www.youtube-nocookie.com/embed/52eMwhf8UfI","contentUrl":"https://www.youtube.com/watch?v=52eMwhf8UfI","author":{"@type":"Organization","name":"American Heart Association"},"isPartOf":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#webpage"}},
+  {"@type":"VideoObject","name":"Self care for people with heart failure","description":"Practical self-care for people who have been diagnosed with heart failure.","thumbnailUrl":"https://i.ytimg.com/vi/-f8nC-sXUk4/hqdefault.jpg","uploadDate":"2016-11-24T21:43:23-08:00","duration":"PT4M25S","embedUrl":"https://www.youtube-nocookie.com/embed/-f8nC-sXUk4","contentUrl":"https://www.youtube.com/watch?v=-f8nC-sXUk4","author":{"@type":"Organization","name":"Heart Foundation"},"isPartOf":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#webpage"}},
   {"@type":"FAQPage","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#faq","mainEntity":[
    {"@type":"Question","name":"Can heart failure be cured?","acceptedAnswer":{"@type":"Answer","text":"Heart failure is usually a long-term condition, but it can be controlled very well. When the cause can be treated, such as a blocked artery, a faulty valve, a fast heart rhythm or thyroid disease, heart function can improve a lot. With modern medicines, many people's heart pumping strength improves and they live active lives for many years."}},
    {"@type":"Question","name":"What is the best treatment for heart failure?","acceptedAnswer":{"@type":"Answer","text":"There is no single best treatment. For heart failure with reduced ejection fraction, international guidelines recommend four groups of medicines together: an ARNI, ACE inhibitor or ARB; a beta-blocker; a mineralocorticoid receptor antagonist; and an SGLT2 inhibitor, plus diuretics for fluid. Your cardiologist adds devices, procedures and cardiac rehab depending on your type of heart failure and its cause."}},
@@ -223,8 +227,10 @@
           <li><a href="#causes">Causes and risk factors</a></li>
           <li><a href="#diagnosis">Diagnosis</a></li>
           <li><a href="#treatment-options">Treatment options</a></li>
+          <li><a href="#compare">Treatments compared</a></li>
           <li><a href="#stages">Stages</a></li>
           <li><a href="#your-journey">Your treatment journey</a></li>
+          <li><a href="#videos">Videos</a></li>
           <li><a href="#living-well">Living well with heart failure</a></li>
           <li><a href="#cost">Cost and insurance</a></li>
           <li><a href="#why-yas-clinic">Why Yas Clinic</a></li>
@@ -305,6 +311,24 @@
         </li>
       </ol>
 
+      <h2 id="compare">How do heart failure treatments compare?</h2>
+      <p>Most people need more than one of these treatments. This table shows how they differ, so you know what to expect.</p>
+      <!-- TREAT COMPARISON (generic): <div class="cmp"> wraps any <table>. First row = options being compared (thead th),
+           first column = what is compared (tbody th scope="row"). 2-5 columns work best; it scrolls sideways on phones
+           with the first column fixed. Also used for the stages table below. -->
+      <div class="cmp" role="region" aria-labelledby="cmp-cap" tabindex="0">
+        <table>
+          <caption id="cmp-cap">Heart failure treatments compared</caption>
+          <thead><tr><td></td><th scope="col">Medicines</th><th scope="col">Treating the cause</th><th scope="col">Devices</th><th scope="col">Cardiac rehab</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Who it is for</th><td>Almost everyone with heart failure</td><td>When tests find a treatable cause</td><td>Low EF (35% or less) after 3 months of medicines</td><td>Most people once their condition is stable</td></tr>
+            <tr><th scope="row">What it involves</th><td>Daily tablets, adjusted over a few weeks</td><td>Stents, bypass, valve repair or rhythm treatment</td><td>A small device placed under the skin in a short procedure</td><td>Supervised exercise and education sessions</td></tr>
+            <tr><th scope="row">When you feel the benefit</th><td>Within weeks; full effect in 3-6 months</td><td>Depends on the cause</td><td>ICD protects from day one; CRT helps within months</td><td>Within a few weeks</td></tr>
+            <tr><th scope="row">Where</th><td>Yas Clinic</td><td>Assessed at Yas Clinic</td><td>Assessed at Yas Clinic, fitted at a partner centre</td><td>Yas Clinic</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="inlinecta">
         <div><b>Already diagnosed, but still breathless?</b><p>A medicines review with a cardiologist often finds room to improve your treatment.</p></div>
         <div class="row"><a class="btn p" href="#book" data-book>Book a review</a></div>
@@ -312,7 +336,7 @@
 
       <h2 id="stages">What are the stages of heart failure?</h2>
       <p>Doctors use four stages, A to D, to describe how far heart failure has progressed. Treatment at every stage aims to stop you moving to the next one.</p>
-      <div class="tbl">
+      <div class="cmp" role="region" aria-label="Stages of heart failure" tabindex="0">
         <table>
           <caption>Stages of heart failure (American Heart Association / American College of Cardiology)</caption>
           <thead><tr><th scope="col">Stage</th><th scope="col">What it means</th><th scope="col">Main focus of treatment</th></tr></thead>
@@ -336,6 +360,27 @@
       </ol>
       <!-- IMAGE (stock, Unsplash): cardiologist reviewing results -->
       <figure class="fig wide"><img src="https://images.unsplash.com/photo-1758691461888-b74515208d7a?auto=format&fit=crop&w=1200&q=70" alt="A cardiologist reviewing a patient's test results on a computer" width="1200" height="600" loading="lazy"><figcaption>Your cardiologist reviews your echo and blood results at each visit and adjusts your plan.</figcaption></figure>
+
+      <h2 id="videos">Watch: heart failure explained</h2>
+      <p>Short videos from leading heart charities that explain heart failure, its warning signs and how to look after yourself.</p>
+      <!-- TREAT VIDEOS (generic): one <figure class="vid"> per YouTube video (1-3). The first one is shown large.
+           Only the thumbnail loads until the visitor presses play (treatment.js swaps in a privacy-enhanced youtube-nocookie player).
+           For each video: data-yt = the 11-character video ID, the duration badge, title + channel, and a matching VideoObject in the JSON-LD.
+           Prefer Yas Clinic's own doctor videos when available. -->
+      <div class="vids">
+        <figure class="vid">
+          <button class="yt" type="button" data-yt="m4aC0-x4zWQ" aria-label="Play video: What is heart failure? (2 minutes 28 seconds)"><img src="https://i.ytimg.com/vi/m4aC0-x4zWQ/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:28</span></button>
+          <figcaption><b>What is heart failure?</b><span>British Heart Foundation</span></figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="yt" type="button" data-yt="52eMwhf8UfI" aria-label="Play video: Heart failure warning signs and symptoms (1 minute 44 seconds)"><img src="https://i.ytimg.com/vi/52eMwhf8UfI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">1:44</span></button>
+          <figcaption><b>Warning signs and symptoms</b><span>American Heart Association</span></figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="yt" type="button" data-yt="-f8nC-sXUk4" aria-label="Play video: Self care for people with heart failure (4 minutes 25 seconds)"><img src="https://i.ytimg.com/vi/-f8nC-sXUk4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">4:25</span></button>
+          <figcaption><b>Self-care with heart failure</b><span>Heart Foundation</span></figcaption>
+        </figure>
+      </div>
 
       <h2 id="living-well">How can you live well with heart failure?</h2>
       <p>Small daily habits make a big difference to how you feel and help prevent hospital admissions.</p>
@@ -383,8 +428,10 @@
           <li><a href="#causes">Causes</a></li>
           <li><a href="#diagnosis">Diagnosis</a></li>
           <li><a href="#treatment-options">Treatment options</a></li>
+          <li><a href="#compare">Treatments compared</a></li>
           <li><a href="#stages">Stages</a></li>
           <li><a href="#your-journey">Your treatment journey</a></li>
+          <li><a href="#videos">Videos</a></li>
           <li><a href="#living-well">Living well</a></li>
           <li><a href="#cost">Cost and insurance</a></li>
           <li><a href="#why-yas-clinic">Why Yas Clinic</a></li>
@@ -549,5 +596,6 @@
 <div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><a class="btn p" href="#book" data-book>Book appointment</a></div>
 
 <script src="/specialties/assets/specialty.js"></script>
+<script src="/treatments/assets/treatment.js" defer></script>
 </body>
 </html>
