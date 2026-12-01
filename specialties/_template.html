@@ -19,7 +19,10 @@
          [slug]        URL part                e.g. urology
     3. <body data-specialty="[Specialty]">: the specialty name (used by forms, analytics and the moving ghost word behind Conditions).
        Hero visual: put the department doctors' cut-out photos in .hvis (see the comment there).
-    4. Hero icon: paste the specialty's icon <svg> from the homepage ICONS list into <span class="spec-ico">.
+    4. Icons: in the two icon paths, replace "general-medicine" with the department's file in /specialties/assets/icons/ (the Sadu set: cardiology, general-medicine,
+       neurology, clinical-genetics, gynecology, ophthalmology, dermatology, hematology, orthopedics, diabetes, immunology,
+       psychiatry, dietetics, infectious, pulmonology, family-medicine, internal-medicine, rheumatology, gastro, nephrology,
+       urology, dentistry, pain). It is used in the eyebrow and, large, in the hero frame.
     5. Keep the JSON-LD in step with the visible page: same doctors, same FAQ wording, same reviewer and dates.
        "medicalSpecialty" takes a schema.org value, e.g. Cardiovascular, Urologic, PlasticSurgery, PrimaryCare, Dermatology.
     6. Delete optional blocks you do not need (marked OPTIONAL). The page still works without them.
@@ -153,7 +156,7 @@
 <section class="hero band" id="hero">
   <div>
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#specialties">Specialties</a></li><li aria-current="page">[Specialty]</li></ol></nav>
-    <p class="eyebrow"><span class="spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span>Department of [Specialty] · Khalifa City, Abu Dhabi</p>
+    <p class="eyebrow"><span class="spec-ico" aria-hidden="true"><img src="/specialties/assets/icons/general-medicine.svg" alt="" width="28" height="28"></span>Department of [Specialty] · Khalifa City, Abu Dhabi</p>
     <h1><span class="spec-title">[Specialty]</span><span class="s">[Short promise, e.g. Expert kidney and bladder care in Abu Dhabi]</span></h1>
     <p class="lead answer" id="answer">Our consultant [specialist]s <b>[diagnose, treat and help prevent …]</b>, from [common condition] and [common condition] to [complex condition]. [Consultations, key tests and treatments] are under one roof at Yas Clinic Khalifa City, a JCI-accredited hospital.</p>
     <div class="row" id="herocta">
@@ -163,14 +166,14 @@
   </div>
   <!-- HERO VISUAL: a department illustration in a circular frame, depth rings and three trust chips.
        Use an image that represents the specialty (Cardiology uses hero-heart.png, rendered by tools/render-heart-images.ps1;
-       other specialties can use their homepage icon, as below, or any transparent PNG/SVG illustration).
+       other specialties use their icon from the Sadu set, as below).
        Every layer has its own parallax depth: data-mx follows the pointer (desktop), data-px moves with scroll. -->
   <div class="hvis">
     <div class="hstage">
       <span class="ring r2" data-mx="-26" data-px="-.05" aria-hidden="true"></span>
       <span class="ring r1" data-mx="-14" aria-hidden="true"></span>
       <div class="orb" data-mx="6">
-        <span class="beat"><span class="hicon" data-mx="16" data-px="-.08" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span></span>
+        <span class="beat"><img class="hicon" src="/specialties/assets/icons/general-medicine.svg" alt="" data-mx="16" data-px="-.08" aria-hidden="true"></span>
       </div>
       <span class="chip c1" data-mx="34" data-px="-.22"><i aria-hidden="true"></i>[Trust point 1]</span>
       <span class="chip c2" data-mx="46" data-px="-.32"><i aria-hidden="true"></i>[Trust point 2]</span>
