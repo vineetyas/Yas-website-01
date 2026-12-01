@@ -11,7 +11,13 @@
     2. Photo is loaded from adscc.ae; copy it to this site (e.g. /img/doctors/abdulmajeed-alzubaidi.webp) and update the <img> and JSON-LD "image"
     3. Confirm with the doctor's office: clinic location (Yas Clinic Khalifa City), years of experience (directory says 20 years as a field,
        30+ years in the bio), and whether video consultations are offered
-  To add another doctor: copy this file to /doctors/<slug>.html and replace the text, photo, JSON-LD and data-specialty; the layout and animation are specialty-neutral.
+  TEMPLATE: to add another doctor (any specialty), copy this file to /doctors/<slug>.html and update, top to bottom:
+    - <title>, meta description, canonical, og:* and profile:* tags
+    - JSON-LD: the Person block (name, jobTitle, image, sameAs, knowsAbout, knowsLanguage, alumniOf, hasCredential),
+      the department block and the breadcrumb (replace "cardiology" URLs with the doctor's specialty page)
+    - <body data-specialty="...">: the specialty name used by forms and analytics. Keep data-shape="seal" (neutral figure)
+    - every data-doc="..." and the hidden "doctor" input in both forms, the photo, and the blocks marked TEMPLATE below
+  Layout, spacing and animation need no changes: everything is mobile-first and specialty-neutral.
 -->
 <title>Dr. Abdulmajeed Alzubaidi | Consultant Interventional Cardiologist, Abu Dhabi | Yas Clinic Khalifa City</title>
 <meta name="description" content="Book an appointment with Dr. Abdulmajeed Alzubaidi (MD, FRCPC, FACC), consultant interventional cardiologist in Abu Dhabi. Interventional cardiology, cardiovascular CT angiography and cardiac imaging. Arabic and English. Call 800 140.">
@@ -103,6 +109,8 @@
 .facts2 div{display:grid;gap:2px}
 .facts2 dt{order:2;font-size:12.5px;color:var(--muted)}
 .facts2 dd{margin:0;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.facts2 dd a{color:inherit;text-decoration:none}
+.facts2 dd a:hover{color:var(--blue);text-decoration:underline}
 
 /* sections: no background bands, just a hairline between them and even, compact spacing */
 .sec{padding:0 16px 40px}
@@ -131,12 +139,21 @@
 .lst b{display:block;font-size:15px;color:var(--ink)}
 .lst span{display:block;font-size:14px;color:var(--muted);line-height:1.45}
 
-.bk{display:grid;gap:24px}
-.bk p.sub2{font-size:16px;color:var(--muted);max-width:46ch}
-.bk .contact{margin:18px 0 0}
-.more2{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-weight:700;color:var(--blue);text-decoration:none}
+/* booking: one light band, fields in a row on wide screens, stacked on phones */
+.bookband{padding:32px 16px;background:var(--mist)}
+.bkb{display:grid;gap:20px}
+.bkt h2{font-size:clamp(22px,5vw,30px);margin-bottom:8px}
+.bkt p{font-size:15.5px;color:var(--muted);max-width:44ch}
+.bkt .bkl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:6px}
+.more2{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--blue);text-decoration:none}
 .more2:hover{text-decoration:underline}
-.pageinfo{margin-top:12px}
+.hform{display:grid;gap:10px}
+.hrow{display:grid;gap:10px}
+.hform label{gap:4px;font-size:13px}
+.hform input{padding:11px 14px;border-color:#C9E2F0;background:#fff}
+.hform .btn{width:100%;min-height:46px}
+.hform .note{margin:0;font-size:12.5px}
+.hform .ok{margin:0}
 
 /* phones and tablets: a centred, single-column composition. Long-form text (bio, timeline,
    qualification lists, form fields) stays left-aligned so it is easy to read */
@@ -150,12 +167,10 @@
  .sec h2,.qsub{text-align:center}
  .tags2{justify-content:center}
  .q2{text-align:center}
- .bk>div:first-child{text-align:center}
- .bk p.sub2{margin:0 auto}
- .bk .contact li{justify-content:center}
- .bk .formcard{text-align:left}
- #book>.in:last-child{text-align:center}
- .more2{justify-content:center}
+ .bkt{text-align:center}
+ .bkt p{margin-left:auto;margin-right:auto}
+ .bkt .bkl{justify-content:center}
+ .hform .note{text-align:center}
 }
 
 @media(min-width:600px){
@@ -164,6 +179,9 @@
  .sec .in{padding-top:44px}
  .xp{margin:0 calc(-1*max(5vw,24px));padding-left:max(5vw,24px);padding-right:max(5vw,24px);scroll-padding:0 max(5vw,24px);grid-auto-columns:42%}
  .q2{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;text-align:left}
+ .bookband{padding:36px max(5vw,24px)}
+ .hrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hrow .btn{grid-column:1/-1}
 }
 @media(min-width:900px){
  .dhero{padding-top:calc(var(--navh) + 56px);padding-bottom:56px}
@@ -175,7 +193,13 @@
  .sec{padding-bottom:48px}
  .sec .in{padding-top:48px}
  .xp{margin:0;padding:4px 0 16px;scroll-padding:0;grid-auto-columns:calc((100% - 54px)/4)}
- .bk{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+ .bookband{padding:44px max(5vw,24px)}
+ .bkb{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:56px;align-items:center}
+ .hrow{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end}
+ .hrow .btn{grid-column:auto;width:auto;padding:0 22px;white-space:nowrap}
+ .bio{column-count:2;column-gap:56px}
+ .bio p{max-width:none;break-inside:avoid}
+ .bio p+p{margin-top:0;padding-top:12px}
 }
 </style>
 </head>
@@ -237,7 +261,7 @@
 </header>
 
 <main id="main">
-<!-- FIRST FOLD: photo + name lead; one sentence; book / call -->
+<!-- FIRST FOLD. TEMPLATE: photo (transparent or plain-background portrait works best), name, role, one-sentence summary (#answer, read by voice assistants), and three facts: experience, languages, department -->
 <section class="dhero" id="hero" data-stage="hero">
   <div class="dwrap">
     <div class="pwrap">
@@ -256,13 +280,13 @@
       <dl class="facts2" id="keyfacts">
         <div><dt>Experience</dt><dd>20+ years</dd></div>
         <div><dt>Languages</dt><dd>Arabic, English</dd></div>
-        <div><dt>Credentials</dt><dd>FRCPC, FACC</dd></div>
+        <div><dt>Department</dt><dd><a href="/specialties/cardiology">Cardiology</a></dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<!-- ABOUT: from the ADSCC physician profile -->
+<!-- ABOUT. TEMPLATE: 1 to 3 short paragraphs (they flow into two columns on wide screens) and one tag per specialisation -->
 <section class="sec" id="about">
   <div class="in">
     <h2>About</h2>
@@ -274,10 +298,10 @@
   </div>
 </section>
 
-<!-- QUALIFICATIONS: from the ADSCC physician profile -->
+<!-- EXPERIENCE & QUALIFICATIONS. TEMPLATE: roles most recent first; add class="now" to current roles. Any number of roles works (the timeline scrolls sideways). Remove the Certifications or Education column if empty -->
 <section class="sec" id="credentials">
   <div class="in">
-    <h2>Qualifications</h2>
+    <h2>Experience &amp; Qualifications</h2>
     <h3 class="qsub">Experience</h3>
     <ol class="xp" reversed aria-label="Professional experience, most recent first">
       <li class="now"><i>2020 – PRESENT</i><b>Medical Advisor</b><span>Ministry of Presidential Affairs, UAE</span></li>
@@ -312,33 +336,25 @@
   </div>
 </section>
 
-<!-- BOOK -->
-<section class="sec" id="book">
-  <div class="in bk">
-    <div>
-      <h2>Book an appointment</h2>
-      <p class="sub2">Send a request and a coordinator will call you to arrange a time with Dr. Alzubaidi and check your insurance.</p>
-      <ul class="contact">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:800140">800 140</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Yas Clinic Khalifa City, Abu Dhabi</span></li>
-      </ul>
+<!-- BOOK: compact horizontal band on a light background. TEMPLATE: change the doctor's name, the hidden "doctor" value and the "see all" link -->
+<section class="bookband" id="book">
+  <div class="in bkb">
+    <div class="bkt">
+      <h2 id="lf-t">Book an appointment</h2>
+      <p>Leave your details and a coordinator will call you to arrange a time with Dr. Alzubaidi.</p>
+      <p class="bkl"><a class="call" href="tel:800140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>800 140</a><a class="more2" href="/specialties/cardiology#doctors">All cardiologists →</a></p>
     </div>
-    <form class="formcard lead-form" id="lf" novalidate data-form="doctor-booking" aria-labelledby="lf-t">
-      <h3 id="lf-t">Request an appointment</h3>
-      <label>Full name<input name="name" required autocomplete="name"></label>
-      <div class="f2"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label></div>
-      <label>Message <span class="note">(optional)</span><textarea name="message" rows="3"></textarea></label>
+    <form class="hform lead-form" id="lf" novalidate data-form="doctor-booking" aria-labelledby="lf-t">
+      <div class="hrow">
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <button class="btn p" type="submit">Request a call</button>
+      </div>
       <input type="hidden" name="specialty" value="Cardiology"><input type="hidden" name="doctor" value="Dr. Abdulmajeed Alzubaidi"><input type="hidden" name="source">
       <p class="note">We use your details only to contact you about this request. <a href="/privacy">Privacy policy</a></p>
       <div class="ok" role="status" hidden></div>
-      <button class="btn p" type="submit" style="justify-self:start">Request appointment</button>
     </form>
-  </div>
-  <div class="in">
-    <a class="more2" href="/specialties/cardiology#doctors">See all cardiologists →</a>
-    <div class="pageinfo">
-      <p>Profile information from the <a href="https://adscc.ae/physician/abdulmajeed-alzubaidi/" rel="noopener" target="_blank">ADSCC physician directory</a> · Updated <time datetime="2026-11-30">30 Nov 2026</time>. This page is for general information and does not replace advice from your doctor.</p>
-    </div>
   </div>
 </section>
 </main>
