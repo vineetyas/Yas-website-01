@@ -440,18 +440,8 @@ dialog h3{font-size:30px}
 @keyframes orbit{to{transform:rotate(360deg)}}
 .vheart .ecg{stroke-dasharray:100;stroke-dashoffset:100;animation:ecg 2.4s cubic-bezier(.45,0,.2,1) infinite}
 @keyframes ecg{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-/* SPEC About banner parallax: photo zooms out and the pulse line draws itself as the banner scrolls in (--ap 0..1),
-   glass fact chips float at different depths, the text slides in line by line */
+/* SPEC About banner parallax: photo zooms out as the banner scrolls in (--ap 0..1) and the text slides in line by line */
 .aboutpanel .bg{scale:calc(1.16 - .16*var(--ap,1))}
-.apulse{position:absolute;left:0;right:0;top:auto;bottom:5%;height:15%;width:100%;z-index:1;pointer-events:none;overflow:visible}
-.apulse path{fill:none;stroke:#BFE9FA;stroke-opacity:.75;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;
- stroke-dasharray:100;stroke-dashoffset:calc(100 - 100*var(--ap,1));filter:drop-shadow(0 0 6px rgba(127,208,242,.9))}
-.afacts{position:absolute;z-index:2;top:20%;right:max(5vw,16px,calc((100vw - 1240px)/2));list-style:none;margin:0;padding:0;display:grid;gap:14px;justify-items:end}
-.afacts li{min-width:230px;padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:14.5px;line-height:1.35;box-shadow:0 20px 40px -24px rgba(0,20,50,.6)}
-.afacts b{display:block;font:800 28px/1.05 "Source Sans 3",sans-serif;letter-spacing:-.02em}
-.afacts li:nth-child(1){opacity:clamp(0,calc(var(--ap,1)*3 - 1.3),1)}
-.afacts li:nth-child(2){opacity:clamp(0,calc(var(--ap,1)*3 - 1.6),1);margin-right:70px}
-.afacts li:nth-child(3){opacity:clamp(0,calc(var(--ap,1)*3 - 1.9),1)}
 .aboutin[data-reveal]>*{opacity:0;translate:-40px 0;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
 .aboutin[data-reveal]>*:nth-child(2){transition-delay:.12s}.aboutin[data-reveal]>*:nth-child(3){transition-delay:.24s}
 .aboutin[data-reveal].in>*{opacity:1;translate:0 0}
@@ -462,13 +452,21 @@ dialog h3{font-size:30px}
 .when[data-layout="stack"] .lead{margin:0}
 .when[data-layout="stack"] .signs{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* SPEC Conditions: the specialty name moves in three rows, alternating directions */
-.bigword.w1{top:3%}
-.bigword.w2{top:39%;opacity:.6}
-.bigword.w3{top:auto;bottom:4%;opacity:.8}
+.bigword.w2{opacity:.6}
+.bigword.w3{opacity:.8}
 /* doctor cards: View profile in teal so it stands apart from the page's blue booking buttons */
 .acts .btn.p{background:var(--teal);border-color:var(--teal);box-shadow:0 8px 24px -10px rgba(0,166,181,.6)}
 .acts .btn.p:hover{background:#00838F;border-color:#00838F}
 @media(max-width:1020px){.when[data-layout="stack"] .signs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.afacts{display:none}.when[data-layout="stack"]>div:first-child{grid-template-columns:minmax(0,1fr)}.apulse{bottom:3%;height:10%}}
+@media(max-width:860px){.when[data-layout="stack"]>div:first-child{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.when[data-layout="stack"] .signs{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.vheart .pring,.vheart .orbit,.vheart .ecg{animation:none}.vheart .ecg{stroke-dashoffset:0}.aboutin[data-reveal]>*{opacity:1;translate:none}}
+/* SPEC Conditions word rows: one stack, rows spread evenly over the section's height */
+.bigwords{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:space-evenly;overflow:hidden;pointer-events:none}
+.bigwords .bigword{position:relative;top:auto;bottom:auto;left:-10vw}
+/* SPEC hero heart, minimal: thin outline on a faint tint, fine orange ECG that redraws with each beat, one soft ring */
+.vheart.min{width:82%;height:82%}
+.vheart.min .pring{animation-duration:2.6s}
+.vheart.min .ecg{animation-duration:2.6s}
+.beat:has(.vheart.min){animation-duration:2.6s}
+.bigwords .bigword{font-size:clamp(64px,10.5vw,160px)}
