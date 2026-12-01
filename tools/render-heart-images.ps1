@@ -1,6 +1,6 @@
 param([string]$OutDir)
 # Usage (Windows PowerShell, from the project folder):  powershell -File tools/render-heart-images.ps1 -OutDir specialties/assets/images
-# Writes og-cardiology.jpg (1200x630 share image) and heart-diagram.jpg (1200x900 labelled diagram).
+# Writes og-cardiology.jpg (1200x630 share image), heart-diagram.jpg (1200x900 labelled diagram) and hero-heart.png (720x720 transparent, hero visual).
 # Renders the site's particle heart (same geometry as specialty.js) into a share image and a labelled diagram.
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.Drawing.Text; using System.Collections.Generic; using System.Linq;
@@ -99,8 +99,14 @@ public static class HeartArt {
       Label(g,con,new PointF(con.X+95,con.Y+100),"Electrical conduction",true);
     } SaveJpg(b,path,88);}
   }
+  public static void Hero(string path){
+    int W=720,H=720;using(var b=new Bitmap(W,H,PixelFormat.Format32bppArgb)){using(var g=Graphics.FromImage(b)){Setup(g);g.Clear(Color.Transparent);
+      DrawHeart(g,9500,360,376,200,2.0);
+    } b.Save(path,ImageFormat.Png);}
+  }
 }
 '@
 [HeartArt]::Share((Join-Path $OutDir 'og-cardiology.jpg'))
 [HeartArt]::Diagram((Join-Path $OutDir 'heart-diagram.jpg'))
+[HeartArt]::Hero((Join-Path $OutDir 'hero-heart.png'))
 Get-ChildItem $OutDir | Select-Object Name,Length

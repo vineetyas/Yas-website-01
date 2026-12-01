@@ -50,7 +50,20 @@ function bar(){if(!mbar||!hc||!bk)return;const h=hc.getBoundingClientRect(),a=!(
 const tocBar=$('.toc'),heroEl=$('#hero');
 let lastY=-1,lastH=-1;
 function ui(){if(scrollY===lastY&&innerHeight===lastH)return;lastY=scrollY;lastH=innerHeight;nav.classList.toggle('on',scrollY>30);
- if(tocBar)tocBar.classList.toggle('show',!heroEl||heroEl.getBoundingClientRect().bottom<innerHeight*.45);if(tocU)tocOn();bar()}
+ if(tocBar)tocBar.classList.toggle('show',!heroEl||heroEl.getBoundingClientRect().bottom<innerHeight*.45);if(tocU)tocOn();bar();visit();guide()}
+
+/* ---------- Your visit: a progress line fills and each step rises in as the section scrolls through ---------- */
+const visEl=$('#visit'),vtr=$('.vtrack'),vSteps=$$('#visit .steps li'),vDots=$$('.vtrack b');
+function visit(){if(!visEl||!vSteps.length)return;const r=visEl.getBoundingClientRect(),vh=innerHeight;
+ const p=RM?1:Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height*.85)));
+ if(vtr)vtr.style.setProperty('--p',p.toFixed(3));
+ vSteps.forEach((li,i)=>{const on=RM||p>i/vSteps.length*.9+.04;li.classList.toggle('in',on);if(vDots[i])vDots[i].classList.toggle('on',on)})}
+
+/* ---------- Guide: highlight the question being read in the "In this guide" list ---------- */
+const gA=$$('.gnav a'),gH=gA.map(a=>$(a.getAttribute('href')));
+function guide(){if(!gA.length)return;const y=innerHeight*.32;let k=-1;gH.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<=y)k=i});
+ const g=$('#guide'),r=g&&g.getBoundingClientRect(),inView=r&&r.top<innerHeight*.6&&r.bottom>y;
+ gA.forEach((a,i)=>{const on=!!inView&&i===Math.max(k,0);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 
 /* ---------- parallax ----------
    [data-px="s"]   moves vertically by s x (distance of its section's centre from the viewport centre)

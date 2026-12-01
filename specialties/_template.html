@@ -161,15 +161,16 @@
       <a class="btn s" href="tel:800140">Call 800 140</a>
     </div>
   </div>
-  <!-- HERO VISUAL: the department's doctors in a circular portrait frame, depth rings and three trust chips.
-       Use one or two transparent cut-out PNGs from /specialties/assets/doctors/ (d1 = front, d2 = behind; delete d2 for one doctor).
+  <!-- HERO VISUAL: a department illustration in a circular frame, depth rings and three trust chips.
+       Use an image that represents the specialty (Cardiology uses hero-heart.png, rendered by tools/render-heart-images.ps1;
+       other specialties can use their homepage icon, as below, or any transparent PNG/SVG illustration).
        Every layer has its own parallax depth: data-mx follows the pointer (desktop), data-px moves with scroll. -->
   <div class="hvis">
     <div class="hstage">
       <span class="ring r2" data-mx="-26" data-px="-.05" aria-hidden="true"></span>
       <span class="ring r1" data-mx="-14" data-px="-.03" aria-hidden="true"></span>
       <div class="orb" data-mx="6">
-        <img class="hdoc d1" src="/specialties/assets/images/placeholders/care-team.svg" alt="Dr. [Name], [Title]" width="386" height="390" data-mx="18" data-px="-.1">
+        <span class="beat"><span class="hicon" data-mx="16" data-px="-.08" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span></span>
       </div>
       <span class="chip c1" data-mx="34" data-px="-.22"><i aria-hidden="true"></i>[Trust point 1]</span>
       <span class="chip c2" data-mx="46" data-px="-.32"><i aria-hidden="true"></i>[Trust point 2]</span>
@@ -273,11 +274,12 @@
 <section class="band tight" id="visit">
   <div class="wrap">
     <h2>Your visit, step by step</h2>
+    <div class="vtrack" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></div>
     <ol class="steps">
-      <li><b>Book</b><span>Online, in the Yas Clinic app or on 800 140. We confirm your insurance cover.</span></li>
-      <li><b>Consultation</b><span>A full assessment with a consultant [specialist].</span></li>
-      <li><b>Tests</b><span>[Department tests] in-house, with results back to the same team.</span></li>
-      <li><b>Your plan</b><span>Clear next steps, treatment and follow-up, all visible in the app.</span></li>
+      <li data-px="-.02"><b>Book</b><span>Online, in the Yas Clinic app or on 800 140. We confirm your insurance cover.</span></li>
+      <li data-px="-.04"><b>Consultation</b><span>A full assessment with a consultant [specialist].</span></li>
+      <li data-px="-.06"><b>Tests</b><span>[Department tests] in-house, with results back to the same team.</span></li>
+      <li data-px="-.08"><b>Your plan</b><span>Clear next steps, treatment and follow-up, all visible in the app.</span></li>
     </ol>
     <p class="bring"><b>What to bring:</b> Emirates ID or passport, insurance card, a list of your medicines and any previous test results.</p>
   </div>
@@ -337,11 +339,20 @@
 <section class="band" id="articles">
   <div class="wrap">
     <div class="bhead"><div><h2>[Topic] articles</h2></div><a class="more" href="/blog?topic=[slug]">All [topic] articles →</a></div>
+    <div class="bgrid">
     <div class="blog">
       <a class="post" href="/blog/[post-slug]">
         <div class="art" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3F8F"/><stop offset=".6" stop-color="#006098"/><stop offset="1" stop-color="#06A7E0"/></linearGradient></defs><rect width="320" height="180" fill="url(#g1)"/><circle cx="160" cy="90" r="40" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><circle cx="160" cy="90" r="7" fill="#F47B20"/></svg></div>
         <div class="pb"><span class="kind">[Category] · [X] min read</span><h3>[Article title]</h3><p>[One-line summary.]</p><div class="meta"><time datetime="[YYYY-MM-DD]">[D Mon YYYY]</time></div></div>
       </a>
+    </div>
+    <aside class="bcta">
+      <span class="kind">Have a question about [topic]?</span>
+      <h3>Talk to a [specialist]</h3>
+      <p>Articles help you understand the condition. A consultation gives you answers about yours.</p>
+      <a class="btn p" href="#book" data-book>Book a consultation</a>
+      <a class="more" href="tel:800140">Or call 800 140 →</a>
+    </aside>
     </div>
   </div>
 </section>
