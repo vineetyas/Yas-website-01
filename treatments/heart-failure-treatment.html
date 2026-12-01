@@ -206,14 +206,6 @@
   </figure>
 </section>
 
-<nav class="toc" aria-label="On this page">
-  <div class="wrap">
-    <ul id="toc">
-      <li><a href="#guide">Overview</a></li><li><a href="#symptoms">Symptoms</a></li><li><a href="#diagnosis">Diagnosis</a></li><li><a href="#treatment-options">Treatments</a></li><li><a href="#compare">Compare</a></li><li><a href="#cost">Cost</a></li><li><a href="#videos">Videos</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#faq">FAQs</a></li>
-    </ul>
-    <a class="btn p" href="#book" data-book>Book</a>
-  </div>
-</nav>
 
 <!-- TREAT GUIDE: the long-form content (1000-1500 words). One question per <h2 id>, answered in its first sentence.
      Keep .gnav (desktop sidebar) and .mtoc (phones) in step with the <h2> ids. -->
@@ -426,19 +418,14 @@
 </section>
 
 
-<!-- TREAT VIDEOS (generic): a full-width dark band with gentle scroll parallax (background photo and rings move at
-     different speeds via data-px, handled by specialty.js; off for visitors who prefer reduced motion).
-     One <figure class="vid"> per YouTube video (1-3); the first is shown large. Only the thumbnail loads until the visitor
+<!-- TREAT VIDEOS (generic): a plain white section with a heading and up to three videos side by side.
+     One <figure class="vid"> per YouTube video (1-3). Only the thumbnail loads until the visitor
      presses play (treatment.js swaps in a privacy-enhanced youtube-nocookie player).
      For each video: data-yt = the 11-character video ID, the duration badge, title + channel, and a matching VideoObject
      in the JSON-LD. Prefer Yas Clinic's own doctor videos when available. -->
-<section class="band vband" id="videos" aria-labelledby="videos-h">
-  <div class="vbg" aria-hidden="true"><img data-px=".16" src="https://images.unsplash.com/photo-1513224502586-d1e602410265?auto=format&fit=crop&w=1800&q=60" alt="" width="1800" height="1200" loading="lazy"></div>
-  <span class="vring va" data-px="-.14" aria-hidden="true"></span>
-  <span class="vring vb" data-px=".1" aria-hidden="true"></span>
+<section class="band vmin" id="videos" aria-labelledby="videos-h">
   <div class="wrap">
-    <div class="vhead" data-px="-.03">
-      <p class="tkicker">Videos</p>
+    <div class="vhead">
       <h2 id="videos-h">Heart failure explained</h2>
       <p class="lead">Short videos from leading heart charities on what heart failure is, its warning signs and how to look after yourself.</p>
     </div>
@@ -495,10 +482,8 @@
 <section class="band" id="faq">
   <div class="wrap tfaq">
     <div class="tfaq-h">
-      <p class="tkicker">FAQs</p>
       <h2>Heart failure FAQs</h2>
       <p class="lead">Straight answers to the questions patients ask us most.</p>
-      <div class="askbox"><b>Still have a question?</b><p>Our team can answer questions about appointments, tests and insurance.</p><a class="btn p" href="tel:800140">Call 800 140</a><a class="more" href="#book" data-book>Or send us a message →</a></div>
     </div>
     <div class="faq tfaq-list">
       <details open><summary>Can heart failure be cured?</summary><p>Heart failure is usually a long-term condition, but it can be controlled very well. When the cause can be treated, such as a blocked artery, a faulty valve, a fast heart rhythm or thyroid disease, heart function can improve a lot. With modern medicines, many people's heart pumping strength improves and they live active lives for many years.</p></details>
