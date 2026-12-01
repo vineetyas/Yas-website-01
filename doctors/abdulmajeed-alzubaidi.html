@@ -140,7 +140,7 @@
 .lst span{display:block;font-size:14px;color:var(--muted);line-height:1.45}
 
 /* booking: one light band, fields in a row on wide screens, stacked on phones */
-.bookband{padding:32px 16px;background:var(--mist)}
+.bookband{padding:32px 16px;background:rgba(41,171,226,.08)} /* a see-through tint (looks like --mist on white) so the particle figure behind the page stays visible */
 .bkb{display:grid;gap:20px}
 .bkt h2{font-size:clamp(22px,5vw,30px);margin-bottom:8px}
 .bkt p{font-size:15.5px;color:var(--muted);max-width:44ch}
@@ -187,6 +187,7 @@
  .sec .in{padding-top:48px}
  .xp{margin:0;padding:4px 0 16px;scroll-padding:0;grid-auto-columns:calc((100% - 54px)/4)}
  .bookband{padding:44px max(5vw,24px)}
+ .facts2{gap:12px 72px}
  .bkb{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:56px;align-items:start}
  .hrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
  .bio p{font-size:17px}
@@ -252,6 +253,7 @@
 
 <main id="main">
 <!-- FIRST FOLD. TEMPLATE: photo (transparent or plain-background portrait works best), name, role, one-sentence summary (#answer, read by voice assistants), and three facts: experience, languages, department -->
+<!-- The first fold is the animation stage: doctor-swarm.js draws the particle ring inside its .viz -->
 <section class="dhero" id="hero" data-stage="hero">
   <div class="dwrap">
     <div class="pwrap">
@@ -276,13 +278,15 @@
   </div>
 </section>
 
-<!-- ABOUT. TEMPLATE: 1 to 3 short paragraphs (they flow into two columns on wide screens) and one tag per specialisation -->
+<!-- ABOUT. TEMPLATE: 2 to 4 short paragraphs and one tag per specialisation -->
 <section class="sec" id="about">
   <div class="in">
     <h2>About</h2>
     <div class="bio">
       <p>Dr. Abdulmajeed Alzubaidi has more than 30 years of experience in internal medicine and cardiovascular disease. His work focuses on advanced cardiac interventions, cardiovascular CT angiography and cardiac imaging, including emergency treatment of heart attacks (STEMI).</p>
       <p>Trained in internal medicine, cardiology and interventional cardiology at the University of British Columbia, Canada, Dr. Alzubaidi has been a consultant interventional cardiologist in Abu Dhabi since 2005.</p>
+      <p>Alongside clinical practice, Dr. Alzubaidi has led cardiac and hospital services across Abu Dhabi. He served as Chief Medical Officer of Sheikh Khalifa Medical City (2012 to 2017) and of Mafraq Hospital and Sheikh Shakhbout Medical City (2018 to 2020), chaired Cardiac Sciences at Sheikh Khalifa Medical City (2017 to 2020) and was President of the Emirates Cardiac Society (2018 to 2021). Since 2020 he has been a Medical Advisor to the Ministry of Presidential Affairs.</p>
+      <p>His focus on cardiac quality and performance improvement includes leading the electronic medical record implementation at Sheikh Khalifa Medical City and chairing the SEHA Physician Advisory Council on EMR (2008 to 2012). He is a Fellow of the Royal College of Physicians and Surgeons of Canada and of the American College of Cardiology, is American Board certified in internal medicine and cardiovascular diseases, and holds CBCCT certification in cardiovascular CT angiography.</p>
     </div>
     <ul class="tags2" aria-label="Specialisations"><li>Interventional cardiology</li><li>Cardiovascular CT angiography</li><li>Cardiac imaging</li><li>STEMI management</li><li>Cardiac quality &amp; performance</li></ul>
   </div>
@@ -330,11 +334,11 @@
 <section class="bookband" id="book">
   <div class="in bkb">
     <div class="bkt">
-      <h2 id="lf-t">Book an appointment</h2>
+      <h2 id="bk-t">Book an appointment</h2>
       <p>Leave your details and a coordinator will call you to arrange a time with Dr. Alzubaidi.</p>
-      <p class="bkl"><a class="call" href="tel:800140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>800 140</a><a class="more2" href="/specialties/cardiology#doctors">All cardiologists →</a></p>
+      <p class="bkl"><a class="call" href="tel:800140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>800 140</a></p>
     </div>
-    <form class="hform lead-form" id="lf" novalidate data-form="doctor-booking" aria-labelledby="lf-t">
+    <form class="hform lead-form" id="lf" novalidate data-form="doctor-booking" aria-labelledby="bk-t">
       <div class="hrow">
         <label>Full name<input name="name" required autocomplete="name"></label>
         <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label>
@@ -406,21 +410,8 @@
 
 <div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><button class="btn p" data-book="Cardiology" data-doc="Dr. Abdulmajeed Alzubaidi">Book appointment</button></div>
 
-<dialog id="dlg" aria-labelledby="dlg-t">
-  <form class="lead-form" id="bf" method="dialog" novalidate data-form="doctor-dialog">
-    <button type="button" class="x" id="dx" aria-label="Close">×</button>
-    <h3 id="dlg-t">Book with Dr. Abdulmajeed Alzubaidi</h3>
-    <p class="note" id="dlg-n">Tell us how to reach you and our care team will call you back to find a time.</p>
-    <label>Full name<input name="name" required autocomplete="name"></label>
-    <div class="f2"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label></div>
-    <label>Message <span class="note">(optional)</span><textarea name="message" rows="3"></textarea></label>
-    <input type="hidden" name="specialty" value="Cardiology"><input type="hidden" name="doctor"><input type="hidden" name="source">
-    <p class="note">We use your details only to contact you about this request. <a href="/privacy">Privacy policy</a></p>
-    <div class="ok" role="status" hidden></div>
-    <button class="btn p" type="submit" style="justify-self:start">Request appointment</button>
-  </form>
-</dialog>
 
 <script src="/specialties/assets/specialty.js"></script>
+<script src="/doctors/assets/doctor-swarm.js"></script>
 </body>
 </html>
