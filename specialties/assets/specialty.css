@@ -339,7 +339,7 @@ dialog h3{font-size:30px}
  .bld img{object-position:42% 40%}
 }
 .aboutpanel .bg.bp{object-position:62% 55%}
-@media(max-width:600px){.aboutpanel .bg.bp{height:380px;bottom:auto;object-position:74% 62%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}}
+@media(max-width:600px){.aboutpanel .bg.bp{height:380px;bottom:auto;object-position:74% 62%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 55%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 55%,transparent)}}
 /* SPEC hero visual: doctors in a circular portrait frame + depth rings + floating trust chips (parallax layers) */
 .hvis{display:flex;align-items:center;justify-content:center;align-self:stretch;padding:20px 0}
 .hstage{position:relative;width:min(100%,520px);aspect-ratio:1}
@@ -412,3 +412,21 @@ dialog h3{font-size:30px}
 @media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}.vtrack{display:none}}
 @media(max-width:600px){.post{grid-template-columns:96px minmax(0,1fr)}.post .art{min-height:88px}.post .pb{padding:12px 14px}.post h3{font-size:16px}#visit .steps li{translate:0 16px}}
 @media(prefers-reduced-motion:reduce){.beat{animation:none}#visit .steps li{opacity:1;translate:none}}
+/* secondary booking button on doctor cards (View profile is the primary action) */
+.btn.soft{background:var(--mist);color:var(--blue);border-color:transparent;box-shadow:none}
+.btn.soft:hover{background:#DDEFFA;transform:translateY(-2px)}
+/* second fold: start the panel inside the bottom of the hero with a long, eased fade so the two folds melt together */
+#overview .aboutpanel{margin-top:clamp(-170px,-11vw,-90px);pointer-events:none;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.08) 10%,rgba(0,0,0,.3) 20%,rgba(0,0,0,.65) 30%,rgba(0,0,0,.92) 40%,#000 48%);
+ mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.08) 10%,rgba(0,0,0,.3) 20%,rgba(0,0,0,.65) 30%,rgba(0,0,0,.92) 40%,#000 48%)}
+#overview .aboutin{padding-top:clamp(230px,20vw,300px)}
+#hero{position:relative;z-index:2;background:radial-gradient(55% 60% at 76% 42%,#E4F3FC 0%,rgba(228,243,252,0) 70%)}
+#hero .hvis,#hero>div:first-child{position:relative;z-index:1}
+/* reasons grid: cards fly in one after another, the number badge pops and fills */
+.signs[data-reveal] li{opacity:0;translate:0 30px;transition:opacity .6s ease calc(var(--i,0)*90ms),translate .75s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*90ms),border-color .3s,box-shadow .3s}
+.signs[data-reveal].in li{opacity:1;translate:0 0}
+.signs[data-reveal] li::before{scale:.3;transition:scale .55s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*90ms + 250ms),background .4s calc(var(--i,0)*90ms + 250ms),color .4s calc(var(--i,0)*90ms + 250ms)}
+.signs[data-reveal].in li::before{scale:1;background:var(--blue);color:#fff}
+.signs li:hover{box-shadow:0 20px 44px -30px rgba(0,60,120,.45)}
+@media(max-width:600px){#overview .aboutpanel{margin-top:-60px}#overview .aboutin{padding-top:230px}}
+@media(prefers-reduced-motion:reduce){.signs[data-reveal] li{opacity:1;translate:none}.signs[data-reveal] li::before{scale:1}}

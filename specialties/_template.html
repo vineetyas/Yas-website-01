@@ -201,7 +201,6 @@
         
         <p class="lead">The Department of [Specialty] at Yas Clinic Khalifa City cares for [who: adults, children, families] with [what the specialty covers]. [Who you see and why patients come to you.]</p>
         <p class="lead">[What makes care here different: links to other specialties, in-house lab and imaging, technology, programmes.]</p>
-        <div class="row"><a class="btn p" href="#book" data-book>Book an appointment</a><a class="btn ghost" href="tel:800140">Call 800 140</a></div>
       </div>
     </div>
 
@@ -210,16 +209,15 @@
       <div>
         <h3>When to see a [specialist]</h3>
         <p class="lead">Book an appointment if you notice any of these, or if your family doctor has suggested a specialist review.</p>
-        <a class="btn p" href="#book" data-book>Book an appointment</a>
       </div>
       <!-- Four to eight reasons, short and in plain language -->
-      <ol class="signs">
-        <li>[Reason or symptom 1]</li>
-        <li>[Reason or symptom 2]</li>
-        <li>[Reason or symptom 3]</li>
-        <li>[Reason or symptom 4]</li>
-        <li>[Reason or symptom 5]</li>
-        <li>[Reason or symptom 6]</li>
+      <ol class="signs" data-reveal>
+        <li style="--i:0" data-px="-.03">[Reason or symptom 1]</li>
+        <li style="--i:1" data-px="-.07">[Reason or symptom 2]</li>
+        <li style="--i:2" data-px="-.03">[Reason or symptom 3]</li>
+        <li style="--i:3" data-px="-.07">[Reason or symptom 4]</li>
+        <li style="--i:4" data-px="-.03">[Reason or symptom 5]</li>
+        <li style="--i:5" data-px="-.07">[Reason or symptom 6]</li>
       </ol>
     </div>
     <!-- OPTIONAL urgent-care strip: describe the warning signs for this specialty, or delete the block -->
@@ -261,7 +259,7 @@
           <p class="t">[Consultant / Specialist], [Specialty] <span>· [Credentials]</span></p>
           <p class="focus">[Two or three focus areas in one line]</p>
           <p class="meta">[Languages] · [XX] years' experience</p>
-          <div class="acts"><a class="btn p" href="#book" data-book data-doc="Dr. [Name]">Book appointment</a><a class="more" href="[profile URL]" target="_blank" rel="noopener">Profile →</a></div>
+          <div class="acts"><a class="btn p" href="[profile URL]">View profile</a><a class="btn soft" href="#book" data-book data-doc="Dr. [Name]">Book appointment</a></div>
         </div>
       </article>
     </div>

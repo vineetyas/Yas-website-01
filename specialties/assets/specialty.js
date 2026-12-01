@@ -84,5 +84,10 @@ function para(){ticking=false;const vh=innerHeight;
 function kick(){if(!ticking&&!RM){ticking=true;requestAnimationFrame(para)}}
 
 addEventListener('scroll',()=>{ui();kick()},{passive:true});addEventListener('resize',()=>{ui();kick()});
+/* ---------- reveal: [data-reveal] containers get .in once they scroll into view; CSS staggers the children (--i) ---------- */
+const RV=$$('[data-reveal]');
+if(RM||!('IntersectionObserver' in window))RV.forEach(el=>el.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});RV.forEach(el=>io.observe(el))}
+
 ui();kick();
 }
