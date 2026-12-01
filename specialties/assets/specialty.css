@@ -471,3 +471,10 @@ dialog h3{font-size:30px}
 .vheart.min .ecg{animation-duration:2.6s}
 .beat:has(.vheart.min){animation-duration:2.6s}
 .bigwords .bigword{font-size:clamp(64px,10.5vw,160px)}
+/* SPEC hero icon from the department icon set (Sadu): navy faceted heart, cyan diamond that pulses with the beat */
+.vheart.sadu{width:80%;height:80%}
+.vheart.sadu .pring{animation-duration:2.6s}
+.vheart.sadu .dia{transform-box:fill-box;transform-origin:center;animation:dia 2.6s ease-in-out infinite}
+@keyframes dia{0%,100%{transform:scale(1)}8%{transform:scale(1.14)}16%{transform:scale(1)}24%{transform:scale(1.08)}32%{transform:scale(1)}}
+.beat:has(.vheart.sadu){animation-duration:2.6s}
+@media(prefers-reduced-motion:reduce){.vheart.sadu .dia{animation:none}}
