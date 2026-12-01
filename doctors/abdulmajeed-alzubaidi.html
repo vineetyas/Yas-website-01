@@ -118,7 +118,7 @@
 #about .in{border-top:0;padding-top:4px}
 .in{max-width:1080px;margin:0 auto}
 .sec h2{font-size:clamp(22px,5vw,30px);margin-bottom:16px}
-.bio p{font-size:16px;line-height:1.7;color:#22364C;max-width:68ch}
+.bio p{font-size:16px;line-height:1.7;color:#22364C;max-width:none}
 .bio p+p{margin-top:12px}
 .tags2{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tags2 li{padding:7px 13px;border-radius:999px;background:var(--mist);color:var(--blue);font-weight:700;font-size:13.5px}
@@ -149,14 +149,14 @@
 .more2:hover{text-decoration:underline}
 .hform{display:grid;gap:10px}
 .hrow{display:grid;gap:10px}
-.hform label{gap:4px;font-size:13px}
-.hform input{padding:11px 14px;border-color:#C9E2F0;background:#fff}
-.hform .btn{width:100%;min-height:46px}
+.hform label{gap:6px;font-size:14px}
+.hform input{min-height:54px;padding:14px 16px;font-size:16px;border-radius:12px;border-color:#C9E2F0;background:#fff}
+.hform .btn{width:100%;min-height:52px;margin-top:6px}
 .hform .note{margin:0;font-size:12.5px}
 .hform .ok{margin:0}
 
-/* phones and tablets: a centred, single-column composition. Long-form text (bio, timeline,
-   qualification lists, form fields) stays left-aligned so it is easy to read */
+/* phones and tablets: only the first fold (photo, name, role, summary, actions, facts) is centred.
+   Everything below it stays left-aligned, which reads better for lists and paragraphs */
 @media(max-width:899.98px){
  .dwrap{justify-items:center;text-align:center}
  .pwrap{max-width:200px}
@@ -164,13 +164,6 @@
  .intro{margin-left:auto;margin-right:auto}
  .acts{justify-content:center}
  .facts2{justify-content:center;justify-items:center;gap:12px 28px}
- .sec h2,.qsub{text-align:center}
- .tags2{justify-content:center}
- .q2{text-align:center}
- .bkt{text-align:center}
- .bkt p{margin-left:auto;margin-right:auto}
- .bkt .bkl{justify-content:center}
- .hform .note{text-align:center}
 }
 
 @media(min-width:600px){
@@ -181,7 +174,7 @@
  .q2{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;text-align:left}
  .bookband{padding:36px max(5vw,24px)}
  .hrow{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hrow .btn{grid-column:1/-1}
+ .hrow .btn{grid-column:1/-1;justify-self:start;width:auto;padding:0 36px}
 }
 @media(min-width:900px){
  .dhero{padding-top:calc(var(--navh) + 56px);padding-bottom:56px}
@@ -194,12 +187,9 @@
  .sec .in{padding-top:48px}
  .xp{margin:0;padding:4px 0 16px;scroll-padding:0;grid-auto-columns:calc((100% - 54px)/4)}
  .bookband{padding:44px max(5vw,24px)}
- .bkb{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:56px;align-items:center}
- .hrow{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end}
- .hrow .btn{grid-column:auto;width:auto;padding:0 22px;white-space:nowrap}
- .bio{column-count:2;column-gap:56px}
- .bio p{max-width:none;break-inside:avoid}
- .bio p+p{margin-top:0;padding-top:12px}
+ .bkb{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:56px;align-items:start}
+ .hrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .bio p{font-size:17px}
 }
 </style>
 </head>
