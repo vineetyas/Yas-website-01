@@ -123,6 +123,7 @@ main,footer,.nav{position:relative;z-index:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tile{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;min-height:128px;transition:background .3s,border-color .3s,transform .3s}
 .tile svg{width:40px;height:40px;color:var(--blue);transition:color .3s}
+.tile img{width:48px;height:48px;display:block}
 .tile span{font-weight:700;font-size:15px;line-height:1.3}
 .tile:hover{border-color:var(--sky);transform:translateY(-3px)}
 .tile:hover svg{color:var(--cyan)}
@@ -677,7 +678,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 /* ---------- render ---------- */
 const PAGES={cardiology:'/specialties/cardiology'};
-$('#grid').innerHTML=SPEC.map(([k,n])=>PAGES[k]?`<a class="tile" href="${PAGES[k]}">${ICONS[k]}<span>${esc(n)}</span></a>`:`<div class="tile">${ICONS[k]}<span>${esc(n)}</span></div>`).join('')+`<button class="tile all" data-book><b>35+</b><span>Specialties &amp; subspecialties. Find a specialist →</span></button>`;
+$('#grid').innerHTML=SPEC.map(([k,n])=>PAGES[k]?`<a class="tile" href="${PAGES[k]}"><img src="assets/icons/sadu/${k}.png" alt="" width="48" height="48" loading="lazy"><span>${esc(n)}</span></a>`:`<div class="tile"><img src="assets/icons/sadu/${k}.png" alt="" width="48" height="48" loading="lazy"><span>${esc(n)}</span></div>`).join('')+`<button class="tile all" data-book><b>35+</b><span>Specialties &amp; subspecialties. Find a specialist →</span></button>`;
 $('#track').insertAdjacentHTML('beforeend',MS.map(([y,s,l],i)=>`<article class="yr" data-y="${y}"><span class="k">0${i+1}</span><div class="y">${y}</div><p class="sum">${esc(s)}</p><ul>${l.map(([m,t])=>`<li><b>${esc(m)}</b><span>${esc(t)}</span></li>`).join('')}</ul></article>`).join(''));
 $('#years').innerHTML=MS.map(([y])=>`<button type="button" data-y="${y}">${y}</button>`).join('');
 const opts=["General consultation","Bone marrow transplant (AD-BMT)","CAR-T cell therapy","Gene therapy","Patient referral",...SPEC.map(s=>s[1])];
