@@ -57,7 +57,7 @@
 {
  "@context":"https://schema.org",
  "@graph":[
-  {"@type":["Hospital","MedicalOrganization"],"@id":"https://www.yourdomain.ae/#hospital","name":"Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/","telephone":"800 140","email":"info@adscc.ae",
+  {"@type":["Hospital","MedicalOrganization"],"@id":"https://www.yourdomain.ae/#hospital","name":"Yas Clinic Khalifa City","image":"https://www.yourdomain.ae/specialties/assets/images/yas-clinic-khalifa-city-building.webp","url":"https://www.yourdomain.ae/","telephone":"800 140","email":"info@adscc.ae",
    "address":{"@type":"PostalAddress","addressLocality":"Khalifa City","addressRegion":"Abu Dhabi","addressCountry":"AE"},
    "department":{"@id":"https://www.yourdomain.ae/specialties/[slug]#department"}},
   {"@type":"MedicalClinic","@id":"https://www.yourdomain.ae/specialties/[slug]#department","name":"[Specialty], Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/specialties/[slug]",
@@ -179,7 +179,8 @@
 <!-- 2. ABOUT THE DEPARTMENT: image panel with white text, then when to see a specialist -->
 <section class="band" id="overview">
   <div class="wrap">
-    <!-- IMAGE (placeholder): wide photo of the department behind white text. Landscape, WebP, about 2000px wide; keep the main subject on the right -->
+    <!-- IMAGE (placeholder): second-fold background behind white text. Use a licensed, watermark-free landscape photo
+         (WebP, about 2000px wide, subject on the right), e.g. /specialties/assets/images/[slug]-department.webp. The top edge fades into the hero. -->
     <div class="aboutpanel" data-placeholder>
       <img class="bg" src="/specialties/assets/images/placeholders/department.svg" alt="The [specialty] clinic at Yas Clinic Khalifa City" width="2400" height="1100" loading="lazy">
       <div class="aboutin">
@@ -295,8 +296,8 @@
         <li><b>[Reason 3].</b> [Detail, e.g. programmes or technology.]</li>
         <li><b>Joined-up care.</b> 35+ specialties, an in-house laboratory and advanced imaging in a JCI-accredited hospital.</li>
       </ul>
-      <!-- OPTIONAL IMAGE: equipment or treatment room, 4:3 -->
-      <figure class="fig ph" data-placeholder><img src="/specialties/assets/images/placeholders/equipment.svg" alt="[Equipment or room] at Yas Clinic Khalifa City" width="1200" height="900" loading="lazy"><figcaption>[Caption]</figcaption></figure>
+      <!-- IMAGE: the Yas Clinic Khalifa City building (shared by every specialty page). Cropped with CSS (.bld) -->
+      <figure class="fig ph bld"><img src="/specialties/assets/images/yas-clinic-khalifa-city-building.webp" alt="Yas Clinic Khalifa City hospital building in Khalifa City, Abu Dhabi" width="2000" height="1333" loading="lazy"><figcaption>Yas Clinic Khalifa City, Abu Dhabi</figcaption></figure>
 
       <h2 id="first-visit">What happens at your first visit?</h2>
       <p>[What the consultation involves, which tests are usual, what the patient leaves with.]</p>

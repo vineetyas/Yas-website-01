@@ -330,3 +330,18 @@ dialog h3{font-size:30px}
 .coord b{display:block;color:var(--ink);font-size:15.5px}
 @media(hover:none){.ph:hover img{transform:none}}
 #lf{scroll-margin-top:calc(var(--navh) + 72px)}
+/* second fold: the About panel runs edge to edge and its top fades out, so the hero flows straight into the photo */
+#overview{padding-top:0}
+.aboutpanel{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;box-shadow:none;min-height:clamp(540px,50vw,720px);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%);mask-image:linear-gradient(180deg,transparent 0,#000 20%)}
+.aboutpanel::after{background:linear-gradient(90deg,rgba(8,30,66,.9) 0%,rgba(8,40,86,.72) 40%,rgba(8,50,100,.12) 72%,rgba(8,50,100,0) 100%)}
+.aboutin{max-width:none;width:100%;padding:clamp(130px,13vw,190px) max(5vw,16px) clamp(56px,6vw,88px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.aboutin>*{max-width:600px}
+.bld img{object-position:50% 38%}
+.prose .fig.bld{aspect-ratio:16/10}
+@media(max-width:600px){
+ .aboutpanel{min-height:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%);mask-image:linear-gradient(180deg,transparent 0,#000 12%)}
+ .aboutin{padding:220px 16px 32px}
+ .prose .fig.bld{aspect-ratio:4/3}
+ .bld img{object-position:42% 40%}
+}
