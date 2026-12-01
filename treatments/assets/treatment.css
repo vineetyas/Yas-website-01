@@ -68,26 +68,22 @@
 .tests li::before{display:none}
 .tests svg{grid-row:span 2;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--mist);color:var(--blue)}
 .tests b{font:700 17px/1.25 "Source Sans 3",sans-serif;color:var(--blue)}
-/* TREAT options: numbered rows. Portrait photo left, number + heading + text right; extras (pillars, note) span the row */
-.prose ol.txlist{list-style:none;margin:28px 0 6px;padding:0;display:grid;gap:0;counter-reset:none}
-.prose .txlist>li{padding-left:0}
-.prose .txlist>li::before{display:none}
-.tx{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px 28px;align-items:start;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--navh) + 72px)}
-.tx:last-child{border-bottom:1px solid var(--line)}
-.txf{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:5/6;background:var(--mist)}
-.txf img{width:100%;height:100%;object-fit:cover}
-.txb{display:grid;gap:8px;font-size:16px;line-height:1.65}
-.txn{font:800 15px/1 "Source Sans 3",sans-serif;letter-spacing:.08em;color:var(--orange)}
-.prose .txb h3{margin:0;font-size:clamp(22px,2vw,26px);line-height:1.15}
-.pillars,.duo{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.duo{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
-.pillars>div,.duo>div{padding:16px;border-radius:16px;background:var(--mist)}
-.pillars dt,.duo dt{font:700 16px/1.25 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:6px}
-.pillars dd,.duo dd{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
-.prose ul.tags{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.prose ul.tags li{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
-.prose ul.tags li::before{display:none}
-.txnote{grid-column:1/-1;margin:0;padding:14px 18px;border-left:3px solid var(--sky);background:#F7FBFE;border-radius:0 12px 12px 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+/* TREAT options: basic numbered rows (h3 + one short p) for any treatment page. No images.
+   .txlist > .tx       numbered rows (number drawn by CSS), hairline dividers
+   .txchecks           optional two-column checklist (also usable anywhere in the article, e.g. the cost section) */
+.prose ol.txlist{list-style:none;margin:28px 0 8px;padding:0;display:block;counter-reset:tx}
+.prose .txlist>li.tx{counter-increment:tx;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:20px;padding:24px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--navh) + 72px)}
+.prose .txlist>li.tx:last-child{border-bottom:1px solid var(--line)}
+.prose .txlist>li.tx::before{content:counter(tx,decimal-leading-zero);position:static;grid-column:1;grid-row:1/span 6;width:auto;height:auto;border-radius:0;background:none;font:300 34px/1 "Source Sans 3",sans-serif;letter-spacing:-.02em;color:var(--sky)}
+.tx>*{grid-column:2}
+.prose .tx h3{margin:2px 0 8px;font-size:clamp(21px,1.9vw,24px);line-height:1.2}
+.prose .tx>p{margin:0;font-size:16px;line-height:1.65}
+.prose .tx>*+*:not(h3+p){margin-top:16px}
+.prose ul.txchecks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.prose ul.txchecks li{padding-left:26px;font-size:15px;line-height:1.45}
+.prose ul.txchecks li::before{content:"";top:.2em;left:0;width:16px;height:16px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300A6B5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+/* checklist used directly in the article (outside a .txlist row) */
+.prose>ul.txchecks{margin:12px 0 18px}
 /* stages table */
 .tbl{margin:20px 0 6px;overflow-x:auto;border:1px solid var(--line);border-radius:18px}
 .tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:520px}
@@ -102,11 +98,16 @@
 .inlinecta .row{flex-wrap:nowrap}
 .prose .alert{margin-top:22px}
 .prose .alert p{margin:0}
-/* why Yas Clinic: four reasons */
-.why{list-style:none;margin:18px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
-.why li{padding:18px 18px 18px 18px!important;border-radius:18px;background:var(--mist);font-size:15px;line-height:1.55}
-.why li::before{display:none}
-.why b{display:block;font:700 18px/1.25 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:4px}
+/* TREAT why Yas Clinic: hospital photo beside four reasons (hairline list, no boxes) */
+.whyblock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:stretch;margin-top:22px}
+.whyimg{position:relative;margin:0;min-height:360px;border-radius:20px;overflow:hidden;background:var(--mist)}
+.whyimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.whyimg figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--blue);font-weight:700;font-size:12.5px;line-height:1.3}
+.prose ul.whylist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:0}
+.prose ul.whylist li{padding:16px 0 16px 34px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--muted)}
+.prose ul.whylist li:last-child{border-bottom:1px solid var(--line)}
+.prose ul.whylist li::before{top:19px;left:0;width:20px;height:20px;border-radius:50%;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006098' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.whylist b{display:block;font:700 17px/1.3 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:2px}
 
 /* related treatments */
 .related p{font-size:15px;color:var(--muted);margin:-6px 0 14px}
@@ -126,17 +127,15 @@
  .thtext>*{max-width:none}
  .tkicker{margin-top:16px}
  .types{grid-template-columns:minmax(0,1fr)}
- .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
  .thero h1{font-size:clamp(34px,10vw,44px)}
  .thero .crumbs{display:none}
- .tests,.why{grid-template-columns:minmax(0,1fr)!important}
- .tx{grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 0}
- .txf{aspect-ratio:16/9;border-radius:16px}
- .pillars,.duo{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .pillars>div,.duo>div{padding:14px}.pillars dt,.duo dt{font-size:15px}.pillars dd,.duo dd{font-size:13.5px}
- .duo{margin-top:0}
+ .tests{grid-template-columns:minmax(0,1fr)!important}
+ .whyblock{grid-template-columns:minmax(0,1fr)}.whyimg{min-height:0;aspect-ratio:16/10}
+ .prose .txlist>li.tx{grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:24px 0}
+ .prose .txlist>li.tx::before{font-size:26px}
+ .prose ul.txchecks{grid-template-columns:minmax(0,1fr)}
 
  .inlinecta{grid-template-columns:minmax(0,1fr)}
  .inlinecta .row{flex-wrap:wrap}.inlinecta .btn{flex:1 1 auto}

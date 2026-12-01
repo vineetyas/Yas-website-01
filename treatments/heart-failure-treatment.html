@@ -16,7 +16,7 @@
     4. body data-specialty = the department name (it is sent with every lead).
     5. Hero (keep it minimal, no buttons): breadcrumb, kicker, H1 (= main keyword), #answer (40-60 word direct answer;
        it is the "speakable" text), reviewer line, one landscape photo.
-    6. Guide: one question per <h2 id>, answer it in the first sentence; treatment options go in the numbered .txlist rows. Keep the sidebar and
+    6. Guide: one question per <h2 id>, answer it in the first sentence; treatment options go in the numbered .txlist rows (name + one sentence each). Keep the sidebar and
        mobile contents lists (.gnav, .mtoc) in step with the <h2> ids. Aim for 1000-1500 words.
     7. Doctors, FAQ, booking form (data-form + hidden "treatment"), related treatments, reviewer + references.
   Before publishing, replace:
@@ -25,9 +25,12 @@
     c. Writer (Hana Yousef) is a sample. Reviewer (Dr. Ahmed Amer) must confirm he has reviewed the page.
     d. Confirm with the cardiology department: device implantation, cardiac MRI and catheter procedures are described as
        "arranged with partner centres"; change if they are done in-house.
+    e. Hospital JSON-LD: add "geo" (latitude/longitude) and the full street address once confirmed. Opening hours are
+       set to 24/7 because the site states urgent care is open 24/7; add clinic hours for cardiology if they differ.
+    f. Cost section: if the hospital publishes self-pay prices, add a range ("from AED ...") to #cost and the FAQ.
 -->
 <title>Heart Failure Treatment in Abu Dhabi | Yas Clinic Khalifa City</title>
-<meta name="description" content="Heart failure treatment in Abu Dhabi with consultant cardiologists: echo and NT-proBNP testing, guideline-based medicines, devices referral and cardiac rehab at Yas Clinic Khalifa City. Call 800 140.">
+<meta name="description" content="Heart failure treatment in Abu Dhabi by consultant cardiologists. Echo and blood tests in-house, guideline-based medicines and cardiac rehab. Call 800 140.">
 <link rel="canonical" href="https://www.yourdomain.ae/treatments/heart-failure-treatment">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Hana Yousef">
@@ -60,7 +63,9 @@
   {"@type":["Hospital","MedicalOrganization"],"@id":"https://www.yourdomain.ae/#hospital","name":"Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/","telephone":"800 140","email":"info@adscc.ae",
    "image":"https://www.yourdomain.ae/specialties/assets/images/yas-clinic-khalifa-city-building.webp",
    "address":{"@type":"PostalAddress","addressLocality":"Khalifa City","addressRegion":"Abu Dhabi","addressCountry":"AE"},
-   "parentOrganization":{"@type":"Organization","name":"Abu Dhabi Stem Cells Center","url":"https://www.adscc.ae"}},
+   "parentOrganization":{"@type":"Organization","name":"Abu Dhabi Stem Cells Center","url":"https://www.adscc.ae"},
+   "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},
+   "areaServed":{"@type":"City","name":"Abu Dhabi"}},
   {"@type":"MedicalClinic","@id":"https://www.yourdomain.ae/specialties/cardiology#department","name":"Cardiology, Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/specialties/cardiology",
    "medicalSpecialty":"Cardiovascular","telephone":"800 140","parentOrganization":{"@id":"https://www.yourdomain.ae/#hospital"},
    "address":{"@type":"PostalAddress","addressLocality":"Khalifa City","addressRegion":"Abu Dhabi","addressCountry":"AE"},
@@ -80,7 +85,7 @@
    "indication":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#condition"}},
   {"@type":"MedicalWebPage","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#webpage","url":"https://www.yourdomain.ae/treatments/heart-failure-treatment",
    "name":"Heart Failure Treatment in Abu Dhabi | Yas Clinic Khalifa City","inLanguage":"en-AE",
-   "description":"How heart failure is diagnosed and treated at Yas Clinic Khalifa City, Abu Dhabi: symptoms, tests, medicines, devices, cardiac rehab, costs and insurance, and how to book.",
+   "description":"How heart failure is diagnosed and treated at Yas Clinic Khalifa City, Abu Dhabi: symptoms, tests, medicines, devices, cardiac rehab, cost and insurance, and how to book.",
    "isPartOf":{"@type":"WebSite","@id":"https://www.yourdomain.ae/#website","name":"Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/","publisher":{"@id":"https://www.yourdomain.ae/#hospital"}},
    "specialty":"https://schema.org/Cardiovascular","medicalAudience":"https://schema.org/Patient",
    "about":[{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#condition"},{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#therapy"}],
@@ -115,6 +120,7 @@
    {"@type":"Question","name":"Do I need a referral to see a heart failure specialist at Yas Clinic?","acceptedAnswer":{"@type":"Answer","text":"No. You can book directly online, in the Yas Clinic app or by calling 800 140. Some insurance plans ask for a referral before covering a specialist visit; our team checks this for you when you book."}},
    {"@type":"Question","name":"Is heart failure treatment covered by insurance in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Consultations, echocardiograms, blood tests and most heart failure medicines are covered by most insurance plans in the UAE, subject to your policy. Share your insurance details when you book and we will confirm cover and any pre-approvals before your visit."}},
    {"@type":"Question","name":"How long does it take to see results from heart failure treatment?","acceptedAnswer":{"@type":"Answer","text":"Diuretics usually ease breathlessness and swelling within days. The medicines that protect the heart are started at low doses and increased every few weeks; their full benefit on symptoms and heart function is usually seen over three to six months, which is why regular follow-up matters."}},
+   {"@type":"Question","name":"How long can you live with heart failure?","acceptedAnswer":{"@type":"Answer","text":"It varies a lot from person to person. Many people live for many years, and outlook has improved greatly with modern medicines, devices and cardiac rehab. It depends on the type and cause of your heart failure, your age and other health conditions, how early treatment starts and how closely it is followed. Your cardiologist can talk you through your own outlook."}},
    {"@type":"Question","name":"When is heart failure an emergency?","acceptedAnswer":{"@type":"Answer","text":"Call 998 if you are severely breathless at rest, cannot lie down because of breathlessness, have chest pain, cough up pink frothy sputum, faint, or have a very fast or irregular heartbeat. Do not wait for a clinic appointment."}}]}
  ]
 }
@@ -220,6 +226,7 @@
           <li><a href="#stages">Stages</a></li>
           <li><a href="#your-journey">Your treatment journey</a></li>
           <li><a href="#living-well">Living well with heart failure</a></li>
+          <li><a href="#cost">Cost and insurance</a></li>
           <li><a href="#why-yas-clinic">Why Yas Clinic</a></li>
         </ol>
       </details>
@@ -242,8 +249,8 @@
         <li><b>HFmrEF</b><i>EF 41-49%</i>Mildly reduced pumping. Often treated like HFrEF.</li>
         <li><b>HFpEF</b><i>EF 50% or more</i>A stiff heart that pumps normally but fills poorly. Common with age, high blood pressure and diabetes.</li>
       </ul>
-      <!-- IMAGE (stock, Unsplash): anatomical heart model -->
-      <figure class="fig wide"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&h=600&q=70" alt="Close-up of an anatomical model of the human heart showing its muscle and coronary arteries" width="1200" height="600" loading="lazy"><figcaption>Heart failure can start in the heart muscle, the coronary arteries, the valves or the electrical system, so finding the cause is part of treatment.</figcaption></figure>
+      <!-- IMAGE (stock, Unsplash): doctor listening to a patient's heart -->
+      <figure class="fig wide"><img src="https://images.unsplash.com/photo-1758691462268-fbe66c4f3e28?auto=format&fit=crop&w=1200&h=600&q=70" alt="A doctor listening to a patient's heart with a stethoscope" width="1200" height="600" loading="lazy"><figcaption>Heart failure can start in the heart muscle, the arteries, the valves or the heart's rhythm, so your first visit focuses on finding the cause.</figcaption></figure>
 
       <h2 id="symptoms">What are the symptoms of heart failure?</h2>
       <p>The most common symptoms of heart failure are breathlessness, swollen ankles and tiredness. They often start slowly, so many people put them down to age or being unfit.</p>
@@ -276,52 +283,25 @@
 
       <h2 id="treatment-options">What are the treatment options for heart failure?</h2>
       <p>Heart failure treatment has four parts: medicines that protect the heart, treatment of the underlying cause, devices for selected patients, and rehabilitation with self-care. Your cardiologist combines them into one plan based on your type of heart failure, your symptoms and your other health conditions, following the European Society of Cardiology and American Heart Association guidelines.</p>
-      <!-- TREAT OPTIONS: one numbered row per part of treatment (photo + text). Rows can hold a 2x2 "pillars" grid, tags or a note. -->
+      <!-- TREAT OPTIONS (basic, works for any treatment; no images)
+           One <li class="tx"> per option: an <h3> name and one short <p>. Numbers are added automatically.
+           Use 2 to 6 options. If an option has a few named parts, mention them in the sentence. -->
       <ol class="txlist">
         <li class="tx" id="medicines">
-          <figure class="txf"><img src="https://images.unsplash.com/photo-1626870884221-5d1f44f61bbd?auto=format&fit=crop&w=600&h=720&q=70" alt="A patient holding daily heart failure tablets in their hand" width="600" height="720" loading="lazy"></figure>
-          <div class="txb">
-            <span class="txn">01</span>
-            <h3>Medicines that protect the heart</h3>
-            <p>For heart failure with reduced EF, four groups of medicines are taken together. Each works in a different way, and together they lower the risk of hospital admission and death.</p>
-          </div>
-          <dl class="pillars">
-            <div><dt>ARNI, ACE inhibitor or ARB</dt><dd>Relaxes the blood vessels so the heart works less hard.</dd></div>
-            <div><dt>Beta-blocker</dt><dd>Slows the heart rate and protects the heart muscle.</dd></div>
-            <div><dt>MRA</dt><dd>Reduces scarring of the heart and holding on to fluid.</dd></div>
-            <div><dt>SGLT2 inhibitor</dt><dd>Lowers hospital admissions and protects the kidneys.</dd></div>
-          </dl>
-          <p class="txnote"><b>Also:</b> diuretics (water tablets) clear extra fluid and ease breathlessness. For HFpEF, SGLT2 inhibitors and diuretics are the mainstays. Medicines start at low doses and rise every two to four weeks, with blood tests to keep you safe, so please do not stop one without talking to us.</p>
+          <h3>Medicines</h3>
+          <p>A combination of medicines that protect the heart (ARNI or ACE inhibitor, beta-blocker, MRA and SGLT2 inhibitor), plus water tablets to clear extra fluid. Doses are increased gradually over a few weeks.</p>
         </li>
         <li class="tx" id="treating-the-cause">
-          <figure class="txf"><img src="https://images.unsplash.com/photo-1460672985063-6764ac8b9c74?auto=format&fit=crop&w=600&h=720&q=70" alt="An anatomical model of the heart with its blood vessels" width="600" height="720" loading="lazy"></figure>
-          <div class="txb">
-            <span class="txn">02</span>
-            <h3>Treating the cause</h3>
-            <p>Heart failure improves most when we fix what is straining the heart. Depending on what your tests show, this can include:</p>
-            <ul class="tags"><li>Stents or bypass for blocked arteries</li><li>Valve repair or replacement</li><li>Rhythm control for atrial fibrillation</li><li>Blood pressure and diabetes to target</li><li>Iron infusion for iron deficiency</li></ul>
-          </div>
+          <h3>Treating the cause</h3>
+          <p>Fixing what is straining the heart, such as blocked arteries, a faulty valve, an irregular heart rhythm, high blood pressure or iron deficiency.</p>
         </li>
         <li class="tx" id="devices">
-          <figure class="txf"><img src="https://images.unsplash.com/photo-1775947933085-30050ddad6b3?auto=format&fit=crop&w=600&h=720&q=70" alt="A cardiac procedure team at work in an operating room" width="600" height="720" loading="lazy"></figure>
-          <div class="txb">
-            <span class="txn">03</span>
-            <h3>Devices and advanced care</h3>
-            <p>If your EF stays low despite the best medicines, a small implanted device can help. We assess you and arrange the procedure, and any advanced therapies, with specialist partner centres.</p>
-            <dl class="duo">
-              <div><dt>ICD</dt><dd>Corrects dangerous heart rhythms and prevents sudden cardiac death.</dd></div>
-              <div><dt>CRT</dt><dd>Helps both sides of the heart beat together, so it pumps more strongly.</dd></div>
-            </dl>
-          </div>
+          <h3>Devices</h3>
+          <p>For some patients, an implanted device (ICD or CRT) to protect against dangerous rhythms or help the heart pump. We assess you here and arrange the procedure with specialist partner centres.</p>
         </li>
         <li class="tx" id="cardiac-rehab">
-          <figure class="txf"><img src="https://images.unsplash.com/photo-1702648158754-484755fadf79?auto=format&fit=crop&w=600&h=720&q=70" alt="Older adults taking part in a group exercise class" width="600" height="720" loading="lazy"></figure>
-          <div class="txb">
-            <span class="txn">04</span>
-            <h3>Cardiac rehab and self-care</h3>
-            <p>A supervised exercise and education programme that improves fitness, breathlessness and confidence, with support from our dietitians and nurses.</p>
-            <ul class="tags"><li>Supervised exercise</li><li>Salt and diet advice</li><li>Daily weight checks</li><li>Emotional support</li></ul>
-          </div>
+          <h3>Cardiac rehab</h3>
+          <p>A supervised exercise and education programme that improves fitness, breathlessness and confidence.</p>
         </li>
       </ol>
 
@@ -367,14 +347,31 @@
         <li><b>Stop smoking, limit alcohol</b>, and keep up to date with flu and pneumococcal vaccines.</li>
       </ul>
 
+      <h2 id="cost">How much does heart failure treatment cost in Abu Dhabi?</h2>
+      <p>The cost of heart failure treatment depends on the tests and medicines you need, and for most patients in Abu Dhabi it is largely covered by health insurance. Consultations, echocardiograms, blood tests and most heart failure medicines are included in most UAE plans, subject to your policy's co-payment and any pre-approval.</p>
+      <p>What affects the cost:</p>
+      <ul class="txchecks">
+        <li>Number of consultations and follow-up visits</li>
+        <li>Tests needed, such as echo, Holter or CT</li>
+        <li>Which medicines you take, and for how long</li>
+        <li>Devices or procedures, if you need them</li>
+        <li>Cardiac rehab sessions</li>
+        <li>Your insurance plan and co-payment</li>
+      </ul>
+      <p>When you book, share your insurance details and we will confirm your cover and any approvals before your visit. If you are paying yourself, ask our team for a written estimate for your consultation and first tests.</p>
+
       <h2 id="why-yas-clinic">Why choose Yas Clinic for heart failure treatment?</h2>
       <p>Patients choose Yas Clinic Khalifa City because heart failure care here is consultant-led, fast to start and joined up with the rest of the hospital.</p>
-      <ul class="why">
-        <li><b>Heart failure expertise</b>Cardiologists with a special interest in heart failure, cardiomyopathy and valve disease.</li>
-        <li><b>Tests under one roof</b>Echo, stress echo, ECG, Holter and an in-house laboratory, with results back to the same team.</li>
-        <li><b>Joined-up care</b>35+ specialties, including diabetes, kidney and dietetics, in a JCI-accredited hospital.</li>
-        <li><b>Easy to reach</b>In Khalifa City, Abu Dhabi, with direct booking, most insurance plans and the Yas Clinic app.</li>
-      </ul>
+      <!-- TREAT WHY: the hospital photo (shared by every page) beside four reasons. Keep each reason to a title + one line. -->
+      <div class="whyblock">
+        <figure class="whyimg"><img src="/specialties/assets/images/yas-clinic-khalifa-city-building.webp" alt="Yas Clinic Khalifa City hospital building in Khalifa City, Abu Dhabi" width="2000" height="1333" loading="lazy"><figcaption>Yas Clinic Khalifa City, Abu Dhabi</figcaption></figure>
+        <ul class="whylist">
+          <li><b>Heart failure expertise</b>Cardiologists with a special interest in heart failure, cardiomyopathy and valve disease.</li>
+          <li><b>Tests under one roof</b>Echo, ECG, Holter and an in-house laboratory, with results back to the same team.</li>
+          <li><b>Joined-up care</b>35+ specialties, including diabetes, kidney and dietetics, in a JCI-accredited hospital.</li>
+          <li><b>Easy to reach</b>In Khalifa City, with direct booking, most insurance plans and the Yas Clinic app.</li>
+        </ul>
+      </div>
     </article>
 
     <aside class="side" aria-label="On this page and booking">
@@ -389,6 +386,7 @@
           <li><a href="#stages">Stages</a></li>
           <li><a href="#your-journey">Your treatment journey</a></li>
           <li><a href="#living-well">Living well</a></li>
+          <li><a href="#cost">Cost and insurance</a></li>
           <li><a href="#why-yas-clinic">Why Yas Clinic</a></li>
         </ol>
       </nav>
@@ -444,6 +442,7 @@
       <details><summary>What is the best treatment for heart failure?</summary><p>There is no single best treatment. For heart failure with reduced ejection fraction, international guidelines recommend four groups of medicines together: an ARNI, ACE inhibitor or ARB; a beta-blocker; a mineralocorticoid receptor antagonist; and an SGLT2 inhibitor, plus diuretics for fluid. Your cardiologist adds devices, procedures and cardiac rehab depending on your type of heart failure and its cause.</p></details>
       <details><summary>Do I need a referral to see a heart failure specialist at Yas Clinic?</summary><p>No. You can book directly online, in the Yas Clinic app or by calling 800 140. Some insurance plans ask for a referral before covering a specialist visit; our team checks this for you when you book.</p></details>
       <details><summary>Is heart failure treatment covered by insurance in the UAE?</summary><p>Consultations, echocardiograms, blood tests and most heart failure medicines are covered by most insurance plans in the UAE, subject to your policy. Share your insurance details when you book and we will confirm cover and any pre-approvals before your visit.</p></details>
+      <details><summary>How long can you live with heart failure?</summary><p>It varies a lot from person to person. Many people live for many years, and outlook has improved greatly with modern medicines, devices and cardiac rehab. It depends on the type and cause of your heart failure, your age and other health conditions, how early treatment starts and how closely it is followed. Your cardiologist can talk you through your own outlook.</p></details>
       <details><summary>How long does it take to see results from heart failure treatment?</summary><p>Diuretics usually ease breathlessness and swelling within days. The medicines that protect the heart are started at low doses and increased every few weeks; their full benefit on symptoms and heart function is usually seen over three to six months, which is why regular follow-up matters.</p></details>
       <details><summary>When is heart failure an emergency?</summary><p>Call 998 if you are severely breathless at rest, cannot lie down because of breathlessness, have chest pain, cough up pink frothy sputum, faint, or have a very fast or irregular heartbeat. Do not wait for a clinic appointment.</p></details>
     </div>
