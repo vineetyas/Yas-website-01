@@ -17,8 +17,8 @@
          [specialty]   lower-case in sentences e.g. urology
          [specialist]  the doctor's title      e.g. urologist
          [slug]        URL part                e.g. urology
-    3. <body data-specialty="[Specialty]" data-shape="seal">: the hero animation. "seal" suits any specialty;
-       "heart" is used by Cardiology. New figures can be added in specialty.js (see SHAPE).
+    3. <body data-specialty="[Specialty]">: the specialty name (used by forms, analytics and the moving ghost word behind Conditions).
+       Hero visual: put the department doctors' cut-out photos in .hvis (see the comment there).
     4. Hero icon: paste the specialty's icon <svg> from the homepage ICONS list into <span class="spec-ico">.
     5. Keep the JSON-LD in step with the visible page: same doctors, same FAQ wording, same reviewer and dates.
        "medicalSpecialty" takes a schema.org value, e.g. Cardiovascular, Urologic, PlasticSurgery, PrimaryCare, Dermatology.
@@ -92,8 +92,7 @@
 <link rel="stylesheet" href="/specialties/assets/specialty.css">
 </head>
 
-<body data-specialty="[Specialty]" data-shape="seal">
-<canvas id="gl" aria-hidden="true"></canvas>
+<body data-specialty="[Specialty]">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -151,7 +150,7 @@
 
 <main id="main">
 <!-- 1. HERO: breadcrumb, department, H1, one-paragraph direct answer (#answer is read out by voice assistants), book / call -->
-<section class="hero band" id="hero" data-stage="hero">
+<section class="hero band" id="hero">
   <div>
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#specialties">Specialties</a></li><li aria-current="page">[Specialty]</li></ol></nav>
     <p class="eyebrow"><span class="spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span>Department of [Specialty] · Khalifa City, Abu Dhabi</p>
@@ -162,9 +161,22 @@
       <a class="btn s" href="tel:800140">Call 800 140</a>
     </div>
   </div>
-  <div class="hside">
-    <div class="viz" data-h="2.6" aria-hidden="true"></div>
+  <!-- HERO VISUAL: the department's doctors in a circular portrait frame, depth rings and three trust chips.
+       Use one or two transparent cut-out PNGs from /specialties/assets/doctors/ (d1 = front, d2 = behind; delete d2 for one doctor).
+       Every layer has its own parallax depth: data-mx follows the pointer (desktop), data-px moves with scroll. -->
+  <div class="hvis">
+    <div class="hstage">
+      <span class="ring r2" data-mx="-26" data-px="-.05" aria-hidden="true"></span>
+      <span class="ring r1" data-mx="-14" data-px="-.03" aria-hidden="true"></span>
+      <div class="orb" data-mx="6">
+        <img class="hdoc d1" src="/specialties/assets/images/placeholders/care-team.svg" alt="Dr. [Name], [Title]" width="386" height="390" data-mx="18" data-px="-.1">
+      </div>
+      <span class="chip c1" data-mx="34" data-px="-.22"><i aria-hidden="true"></i>[Trust point 1]</span>
+      <span class="chip c2" data-mx="46" data-px="-.32"><i aria-hidden="true"></i>[Trust point 2]</span>
+      <span class="chip c3" data-mx="28" data-px="-.16"><i aria-hidden="true"></i>JCI-accredited hospital</span>
+    </div>
   </div>
+
 </section>
 
 <nav class="toc" aria-label="On this page">
@@ -182,7 +194,7 @@
     <!-- IMAGE (placeholder): second-fold background behind white text. Use a licensed, watermark-free landscape photo
          (WebP, about 2000px wide, subject on the right), e.g. /specialties/assets/images/[slug]-department.webp. The top edge fades into the hero. -->
     <div class="aboutpanel" data-placeholder>
-      <img class="bg" src="/specialties/assets/images/placeholders/department.svg" alt="The [specialty] clinic at Yas Clinic Khalifa City" width="2400" height="1100" loading="lazy">
+      <img class="bg" data-px=".1" src="/specialties/assets/images/placeholders/department.svg" alt="The [specialty] clinic at Yas Clinic Khalifa City" width="2400" height="1100" loading="lazy">
       <div class="aboutin">
         <h2>About the department</h2>
         
@@ -220,6 +232,7 @@
 
 <!-- 3. CONDITIONS. Up to eight condition cards; add class="hl" to one card to highlight a programme. -->
 <section class="band wash" id="conditions">
+  <div class="bigword" aria-hidden="true" data-pxx="-.55"></div>
   <div class="wrap">
     <div class="sechead"><div><h2>Conditions we treat</h2></div><p class="lead">[One or two sentences on the range of conditions the department manages.]</p></div>
     <ul class="cgrid">
@@ -297,7 +310,7 @@
         <li><b>Joined-up care.</b> 35+ specialties, an in-house laboratory and advanced imaging in a JCI-accredited hospital.</li>
       </ul>
       <!-- IMAGE: the Yas Clinic Khalifa City building (shared by every specialty page). Cropped with CSS (.bld) -->
-      <figure class="fig ph bld"><img src="/specialties/assets/images/yas-clinic-khalifa-city-building.webp" alt="Yas Clinic Khalifa City hospital building in Khalifa City, Abu Dhabi" width="2000" height="1333" loading="lazy"><figcaption>Yas Clinic Khalifa City, Abu Dhabi</figcaption></figure>
+      <figure class="fig ph bld"><img data-px=".07" src="/specialties/assets/images/yas-clinic-khalifa-city-building.webp" alt="Yas Clinic Khalifa City hospital building in Khalifa City, Abu Dhabi" width="2000" height="1333" loading="lazy"><figcaption>Yas Clinic Khalifa City, Abu Dhabi</figcaption></figure>
 
       <h2 id="first-visit">What happens at your first visit?</h2>
       <p>[What the consultation involves, which tests are usual, what the patient leaves with.]</p>
@@ -334,7 +347,7 @@
 </section>
 
 <!-- 8. BOOKING: the lead form (name, email, phone, message). Specialty, doctor and campaign source are filled in automatically. -->
-<section class="band near" id="book" data-stage="hero">
+<section class="band near" id="book">
   <div class="wrap">
     <div class="cta">
       <div>
@@ -348,7 +361,6 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><a href="/#app">Book in the Yas Clinic app</a></li>
         </ul>
-        <div class="viz" data-h="2.7" aria-hidden="true"></div>
       </div>
       <form class="formcard lead-form" id="lf" novalidate data-form="specialty-booking" aria-labelledby="lf-t">
         <h3 id="lf-t">Request an appointment</h3>

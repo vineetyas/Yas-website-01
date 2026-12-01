@@ -69,9 +69,7 @@ main,footer,.nav{position:relative;z-index:1}
 .answer{margin:20px 0 18px}
 .answer b{color:var(--ink)}
 .av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 14px "Source Sans 3",sans-serif;color:#fff;background:linear-gradient(135deg,var(--navy),var(--cyan))}
-.hside{display:flex;flex-direction:column;align-self:stretch;justify-content:center;gap:0}
 .viz{position:relative;min-height:340px;height:100%}
-.hero .viz{min-height:50svh;flex:1}
 
 /* SPEC on-page navigation */
 /* section menu: fixed under the header, hidden over the first fold, slides in once the hero has scrolled away (.show) */
@@ -254,8 +252,6 @@ dialog h3{font-size:30px}
 @media(max-width:860px){
  .hero,.when,.sechead,.faqgrid,.cta,.guide{grid-template-columns:minmax(0,1fr)}
  .hero{align-content:start;gap:0;padding-top:calc(var(--navh) + 8px);min-height:0}
- .hside{display:contents}
- .hero .viz{order:-1;min-height:clamp(130px,20svh,190px);flex:none;margin:0 0 -18px}
  .hero>div:first-child{background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
  .crumbs{order:0}
  .eyebrow{margin-top:14px}
@@ -347,3 +343,37 @@ dialog h3{font-size:30px}
 }
 .aboutpanel .bg.bp{object-position:62% 55%}
 @media(max-width:600px){.aboutpanel .bg.bp{height:380px;bottom:auto;object-position:74% 62%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}}
+/* SPEC hero visual: doctors in a circular portrait frame + depth rings + floating trust chips (parallax layers) */
+.hvis{display:flex;align-items:center;justify-content:center;align-self:stretch;padding:20px 0}
+.hstage{position:relative;width:min(100%,520px);aspect-ratio:1}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.r1{inset:-3%;border:1.5px solid rgba(41,171,226,.3)}
+.r2{inset:-11%;border:1.5px dashed rgba(41,171,226,.22)}
+.orb{position:absolute;inset:4%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fff 0,#EAF5FC 48%,#CDE7F6 100%);box-shadow:0 40px 80px -44px rgba(0,60,120,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
+.hdoc{position:absolute;bottom:-3%;width:auto;filter:drop-shadow(0 18px 26px rgba(0,50,100,.18))}
+.d1{left:2%;height:80%;z-index:2}
+.d2{right:-1%;height:70%;z-index:1;opacity:.96}
+.chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(0,50,100,.45);font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(0,166,181,.15)}
+.c1{top:8%;left:-8%}
+.c2{top:46%;right:-12%}
+.c2 i{background:var(--orange);box-shadow:0 0 0 4px rgba(244,123,32,.15)}
+.c3{bottom:6%;left:-2%}
+.c3 i{background:var(--blue);box-shadow:0 0 0 4px rgba(0,96,152,.15)}
+.hvis [data-mx],.hvis [data-px]{will-change:transform}
+/* SPEC big word: huge outlined specialty name that slides sideways behind Conditions as you scroll */
+#conditions{position:relative;overflow:hidden}
+#conditions>.wrap{position:relative;z-index:1}
+.bigword{position:absolute;top:clamp(24px,4vw,56px);left:-10vw;z-index:0;white-space:nowrap;pointer-events:none;user-select:none;
+ font:800 clamp(90px,15vw,220px)/1 "Source Sans 3",sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #CFE3F0;opacity:.9}
+/* parallax image layers get extra height so they can drift without showing edges */
+.aboutpanel .bg[data-px]{top:-12%;height:124%}
+.bld img[data-px]{position:absolute;left:0;top:-8%;height:116%}
+@media(max-width:860px){
+ .hvis{order:-1;padding:6px 0 10px;align-self:center}
+ .hstage{width:min(56vw,220px)}
+ .chip{display:none}
+ .r2{inset:-8%}
+}
+@media(max-width:600px){.aboutpanel .bg.bp[data-px]{top:0;height:380px}}
+@media(prefers-reduced-motion:reduce){[data-px],[data-pxx],[data-mx]{transform:none!important}}
