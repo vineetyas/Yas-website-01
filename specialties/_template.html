@@ -168,7 +168,7 @@
   <div class="hvis">
     <div class="hstage">
       <span class="ring r2" data-mx="-26" data-px="-.05" aria-hidden="true"></span>
-      <span class="ring r1" data-mx="-14" data-px="-.03" aria-hidden="true"></span>
+      <span class="ring r1" data-mx="-14" aria-hidden="true"></span>
       <div class="orb" data-mx="6">
         <span class="beat"><span class="hicon" data-mx="16" data-px="-.08" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span></span>
       </div>
@@ -196,28 +196,35 @@
          (WebP, about 2000px wide, subject on the right), e.g. /specialties/assets/images/[slug]-department.webp. The top edge fades into the hero. -->
     <div class="aboutpanel" data-placeholder>
       <img class="bg" data-px=".1" src="/specialties/assets/images/placeholders/department.svg" alt="The [specialty] clinic at Yas Clinic Khalifa City" width="2400" height="1100" loading="lazy">
-      <div class="aboutin">
+      <div class="aboutin" data-reveal>
         <h2>About the department</h2>
         
         <p class="lead">The Department of [Specialty] at Yas Clinic Khalifa City cares for [who: adults, children, families] with [what the specialty covers]. [Who you see and why patients come to you.]</p>
         <p class="lead">[What makes care here different: links to other specialties, in-house lab and imaging, technology, programmes.]</p>
       </div>
+      <!-- banner parallax: a pulse line that draws itself across the photo as you scroll, and glass fact chips at different depths -->
+      <svg class="apulse" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 120 H860 L895 72 L935 168 L980 30 L1025 190 L1060 120 H1300 L1325 96 L1350 144 L1375 120 H1600"/></svg>
+      <ul class="afacts" aria-label="At a glance">
+        <li data-px="-.18"><b>35+</b>specialties under one roof</li>
+        <li data-px="-.32"><b>In-house</b>laboratory &amp; imaging</li>
+        <li data-px="-.1"><b>24/7</b>urgent care</li>
+      </ul>
     </div>
 
 
-    <div class="when" id="when">
+    <div class="when" id="when" data-layout="stack">
       <div>
         <h3>When to see a [specialist]</h3>
         <p class="lead">Book an appointment if you notice any of these, or if your family doctor has suggested a specialist review.</p>
       </div>
       <!-- Four to eight reasons, short and in plain language -->
       <ol class="signs" data-reveal>
-        <li style="--i:0" data-px="-.03">[Reason or symptom 1]</li>
-        <li style="--i:1" data-px="-.07">[Reason or symptom 2]</li>
-        <li style="--i:2" data-px="-.03">[Reason or symptom 3]</li>
-        <li style="--i:3" data-px="-.07">[Reason or symptom 4]</li>
-        <li style="--i:4" data-px="-.03">[Reason or symptom 5]</li>
-        <li style="--i:5" data-px="-.07">[Reason or symptom 6]</li>
+        <li style="--i:0">[Reason or symptom 1]</li>
+        <li style="--i:1">[Reason or symptom 2]</li>
+        <li style="--i:2">[Reason or symptom 3]</li>
+        <li style="--i:3">[Reason or symptom 4]</li>
+        <li style="--i:4">[Reason or symptom 5]</li>
+        <li style="--i:5">[Reason or symptom 6]</li>
       </ol>
     </div>
     <!-- OPTIONAL urgent-care strip: describe the warning signs for this specialty, or delete the block -->
@@ -231,7 +238,9 @@
 
 <!-- 3. CONDITIONS. Up to eight condition cards; add class="hl" to one card to highlight a programme. -->
 <section class="band wash" id="conditions">
-  <div class="bigword" aria-hidden="true" data-pxx="-.55"></div>
+  <div class="bigword w1" aria-hidden="true" data-pxx="-.55"></div>
+  <div class="bigword w2" aria-hidden="true" data-pxx=".45"></div>
+  <div class="bigword w3" aria-hidden="true" data-pxx="-.35"></div>
   <div class="wrap">
     <div class="sechead"><div><h2>Conditions we treat</h2></div><p class="lead">[One or two sentences on the range of conditions the department manages.]</p></div>
     <ul class="cgrid">
@@ -324,7 +333,7 @@
 <!-- 6. FAQ: keep the text identical to the FAQPage JSON-LD; answer in the first sentence -->
 <section class="band tint" id="faq">
   <div class="wrap faqgrid">
-    <div><h2>Common questions</h2><p class="lead">Can't find your question? Call <a href="tel:800140">800 140</a> or <a href="#book">send us a request</a>.</p></div>
+    <div><h2>FAQs</h2></div>
     <div class="faq">
       <details open><summary>Do I need a referral to see a [specialist]?</summary><p>[Same answer text as on the page.]</p></details>
       <details><summary>What happens at my first appointment?</summary><p>[Same answer text as on the page.]</p></details>

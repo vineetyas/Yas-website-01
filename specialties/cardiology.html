@@ -198,9 +198,30 @@
   <div class="hvis">
     <div class="hstage">
       <span class="ring r2" data-mx="-26" data-px="-.05" aria-hidden="true"></span>
-      <span class="ring r1" data-mx="-14" data-px="-.03" aria-hidden="true"></span>
+      <span class="ring r1" data-mx="-14" aria-hidden="true"></span>
       <div class="orb" data-mx="6">
-        <span class="beat"><img class="hart" src="/specialties/assets/images/hero-heart.png" alt="Illustration of the human heart" width="720" height="720" data-mx="16" data-px="-.08"></span>
+        <span class="beat"><svg class="vheart" viewBox="0 0 400 400" role="img" aria-label="Illustration of a heart with a heartbeat trace" data-mx="16" data-px="-.08">
+          <defs>
+            <linearGradient id="vhG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CCBF4"/><stop offset=".45" stop-color="#0A7CC4"/><stop offset="1" stop-color="#1F3F8F"/></linearGradient>
+            <radialGradient id="vhS" cx=".34" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="vhR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F47B20" stop-opacity=".0"/><stop offset="1" stop-color="#F47B20" stop-opacity=".55"/></linearGradient>
+            <filter id="vhF" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0A4A85" flood-opacity=".38"/></filter>
+          </defs>
+          <circle class="pring" cx="200" cy="208" r="128" fill="none" stroke="#29ABE2" stroke-width="2"/>
+          <circle class="pring p2" cx="200" cy="208" r="128" fill="none" stroke="#29ABE2" stroke-width="2"/>
+          <g class="orbit"><circle cx="200" cy="34" r="7" fill="#F47B20"/><circle cx="352" cy="262" r="5" fill="#00A6B5"/><circle cx="58" cy="270" r="4.5" fill="#29ABE2"/></g>
+          <g class="dots" fill="#29ABE2" opacity=".35"><circle cx="86" cy="96" r="3"/><circle cx="320" cy="108" r="4"/><circle cx="336" cy="320" r="3"/><circle cx="70" cy="196" r="2.5"/><circle cx="292" cy="58" r="2.5"/><circle cx="120" cy="340" r="3.5"/></g>
+          <g transform="matrix(1.12 0 0 1.12 -24 -25)">
+          <g filter="url(#vhF)">
+            <path d="M200 318 C120 262 84 222 84 168 C84 126 116 96 156 96 C176 96 192 106 200 122 C208 106 224 96 244 96 C284 96 316 126 316 168 C316 222 280 262 200 318 Z" fill="url(#vhG)"/>
+          </g>
+          <path d="M200 318 C120 262 84 222 84 168 C84 126 116 96 156 96 C176 96 192 106 200 122 C208 106 224 96 244 96 C284 96 316 126 316 168 C316 222 280 262 200 318 Z" fill="url(#vhS)"/>
+          <path d="M200 318 C150 283 118 252 103 220" fill="none" stroke="url(#vhR)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M118 158 C120 136 136 118 158 116" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="9" stroke-linecap="round"/>
+          <path class="ecg-u" d="M34 206 H148 L164 178 L180 236 L200 146 L218 250 L232 206 H366" fill="none" stroke="#0A7CC4" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".25"/>
+          <path class="ecg" pathLength="100" d="M34 206 H148 L164 178 L180 236 L200 146 L218 250 L232 206 H366" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg></span>
       </div>
       <span class="chip c1" data-mx="34" data-px="-.22"><i aria-hidden="true"></i>Consultant-led heart care</span>
       <span class="chip c2" data-mx="46" data-px="-.32"><i aria-hidden="true"></i>ECG &amp; echo on site</span>
@@ -226,26 +247,33 @@
          replace with the licensed, full-resolution download under the same file name when available. -->
     <div class="aboutpanel">
       <img class="bg bp" data-px=".1" src="/specialties/assets/images/cardiology-blood-pressure-check.webp" alt="A doctor checking a patient's blood pressure" width="1172" height="775">
-      <div class="aboutin">
+      <div class="aboutin" data-reveal>
         <h2>About the department</h2>
         <p class="lead">The Department of Cardiology at Yas Clinic Khalifa City cares for adults with conditions of the heart and blood vessels. We see patients with new symptoms, people living with long-term heart conditions, and those who want to understand and lower their risk.</p>
         <p class="lead">Because the hospital brings 35+ specialties, an in-house laboratory and advanced imaging together, your heart care is joined up with the rest of your health, including diabetes, kidney, lung and cancer care.</p>
       </div>
+      <!-- banner parallax: a pulse line that draws itself across the photo as you scroll, and glass fact chips at different depths -->
+      <svg class="apulse" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 120 H860 L895 72 L935 168 L980 30 L1025 190 L1060 120 H1300 L1325 96 L1350 144 L1375 120 H1600"/></svg>
+      <ul class="afacts" aria-label="At a glance">
+        <li data-px="-.18"><b>35+</b>specialties under one roof</li>
+        <li data-px="-.32"><b>In-house</b>laboratory &amp; imaging</li>
+        <li data-px="-.1"><b>24/7</b>urgent care</li>
+      </ul>
     </div>
 
 
-    <div class="when" id="when">
+    <div class="when" id="when" data-layout="stack">
       <div>
         <h3>When to see a cardiologist</h3>
         <p class="lead">Book an appointment if you notice any of these, or if your family doctor has suggested a heart check.</p>
       </div>
       <ol class="signs" data-reveal>
-        <li style="--i:0" data-px="-.03">Chest discomfort, pressure or tightness, especially on exertion</li>
-        <li style="--i:1" data-px="-.07">A racing, pounding or irregular heartbeat</li>
-        <li style="--i:2" data-px="-.03">Breathlessness, swollen ankles or unusual tiredness</li>
-        <li style="--i:3" data-px="-.07">Dizziness or fainting</li>
-        <li style="--i:4" data-px="-.03">High blood pressure or cholesterol that is hard to control</li>
-        <li style="--i:5" data-px="-.07">A family history of heart disease at a young age</li>
+        <li style="--i:0">Chest discomfort, pressure or tightness, especially on exertion</li>
+        <li style="--i:1">A racing, pounding or irregular heartbeat</li>
+        <li style="--i:2">Breathlessness, swollen ankles or unusual tiredness</li>
+        <li style="--i:3">Dizziness or fainting</li>
+        <li style="--i:4">High blood pressure or cholesterol that is hard to control</li>
+        <li style="--i:5">A family history of heart disease at a young age</li>
       </ol>
     </div>
     <!-- Optional urgent-care strip: keep the wording specific to the specialty, or delete the block -->
@@ -260,7 +288,9 @@
 
 <!-- CONDITIONS -->
 <section class="band wash" id="conditions">
-  <div class="bigword" aria-hidden="true" data-pxx="-.55"></div>
+  <div class="bigword w1" aria-hidden="true" data-pxx="-.55"></div>
+  <div class="bigword w2" aria-hidden="true" data-pxx=".45"></div>
+  <div class="bigword w3" aria-hidden="true" data-pxx="-.35"></div>
   <div class="wrap">
     <div class="sechead"><div><h2>Conditions we treat</h2></div><p class="lead">Our cardiologists diagnose and manage the full range of common and complex heart and circulation conditions in adults.</p></div>
     <ul class="cgrid">
@@ -367,7 +397,7 @@
 <!-- FAQ: keep text identical to the FAQPage JSON-LD -->
 <section class="band tint" id="faq">
   <div class="wrap faqgrid">
-    <div><h2>Common questions</h2><p class="lead">Can't find your question? Call <a href="tel:800140">800 140</a> or <a href="#book">request a call back</a>.</p></div>
+    <div><h2>FAQs</h2></div>
     <div class="faq">
       <details open><summary>Do I need a referral to see a cardiologist?</summary><p>No. You can book a cardiology appointment directly online, in the Yas Clinic app or by calling 800 140. Some insurance plans ask for a referral before they cover a specialist visit; our team checks this for you when you book.</p></details>
       <details><summary>What happens at my first cardiology appointment?</summary><p>Your cardiologist asks about your symptoms, medical and family history and medicines, examines you and checks your blood pressure. Most patients have an ECG at the same visit. You leave with a clear plan: reassurance, further tests, treatment or follow-up.</p></details>

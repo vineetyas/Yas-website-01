@@ -80,7 +80,10 @@ function para(){ticking=false;const vh=innerHeight;
  for(const p of PX){const r=p.box.getBoundingClientRect();if(r.bottom<-vh*.5||r.top>vh*1.5)continue;
   const d=(r.top+r.height/2)-vh/2;
   p.el.style.transform='translate3d('+(d*p.h+mx*p.m).toFixed(1)+'px,'+(d*p.v+my*p.m).toFixed(1)+'px,0)'}
+ // About banner: --ap goes 0 to 1 as the banner scrolls in; CSS uses it to zoom the photo out and draw the pulse line
+ if(AP){const r=AP.getBoundingClientRect();AP.style.setProperty('--ap',Math.max(0,Math.min(1,(vh-r.top)/(vh*.95))).toFixed(3))}
  if(Math.abs(tmx-mx)>.002||Math.abs(tmy-my)>.002)kick()}
+const AP=$('.aboutpanel');if(AP&&RM)AP.style.setProperty('--ap','1');
 function kick(){if(!ticking&&!RM){ticking=true;requestAnimationFrame(para)}}
 
 addEventListener('scroll',()=>{ui();kick()},{passive:true});addEventListener('resize',()=>{ui();kick()});
