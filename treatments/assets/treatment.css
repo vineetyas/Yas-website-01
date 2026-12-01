@@ -172,3 +172,54 @@
  .inlinecta .row{flex-wrap:wrap}.inlinecta .btn{flex:1 1 auto}
  .prose{font-size:16.5px}
 }
+
+/* TREAT video band: full-width navy band; photo and rings drift at different scroll speeds (data-px) */
+.vband{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B2550 0%,#0A3F78 55%,#0B5C96 100%);color:#fff;padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(64px,7vw,104px)}
+.vbg{position:absolute;inset:0;z-index:0}
+.vbg img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;opacity:.22;mix-blend-mode:luminosity}
+.vband::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(60% 80% at 85% 20%,rgba(41,171,226,.28),transparent 70%),linear-gradient(180deg,rgba(11,37,80,.2),rgba(11,37,80,.55))}
+.vring{position:absolute;z-index:0;border-radius:50%;pointer-events:none;border:1.5px solid rgba(127,208,242,.25)}
+.vring.va{width:520px;height:520px;right:-140px;top:-160px}
+.vring.vb{width:300px;height:300px;left:-90px;bottom:-110px;border-style:dashed;border-color:rgba(127,208,242,.2)}
+.vband .wrap{position:relative;z-index:1}
+.vhead{max-width:640px;margin-bottom:32px}
+.vband .tkicker{margin:0 0 12px;color:#7FD0F2}
+.vband h2{color:#fff}
+.vband .lead{margin-top:14px;color:rgba(255,255,255,.82)}
+.vband .vids{margin:0;gap:22px 28px}
+.vband .yt,.vband .ytf{border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.vband .vid figcaption{color:rgba(255,255,255,.7)}
+.vband .vid figcaption b{color:#fff}
+
+/* TREAT FAQ: sticky intro + help box, numbered accordion cards */
+.tfaq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,5vw,80px);align-items:start}
+.tfaq-h{position:sticky;top:calc(var(--navh) + 90px)}
+.tfaq-h .tkicker{margin:0 0 12px}
+.tfaq-h .lead{margin-top:14px}
+.askbox{margin-top:28px;padding:22px;border-radius:20px;background:var(--mist);display:grid;gap:8px;justify-items:start}
+.askbox b{font:700 19px/1.2 "Source Sans 3",sans-serif;color:var(--blue)}
+.askbox p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.askbox .btn{margin-top:6px}
+.askbox .more{min-height:36px;font-size:14.5px}
+.tfaq-list{counter-reset:fq;display:grid;gap:10px}
+.tfaq-list details,.tfaq-list details:last-child{border:1px solid var(--line);border-radius:18px;background:#fff;transition:border-color .25s,background .25s,box-shadow .25s}
+.tfaq-list details:hover{border-color:#A9D8F0}
+.tfaq-list details[open]{border-color:#A9D8F0;background:#F7FBFE;box-shadow:0 20px 44px -36px rgba(0,60,120,.5)}
+.tfaq-list summary{counter-increment:fq;align-items:center;gap:16px;padding:18px 20px;font-size:18px}
+.tfaq-list summary::before{content:counter(fq,decimal-leading-zero);flex:none;font:600 14px/1 "Source Sans 3",sans-serif;color:var(--sky);min-width:22px}
+.tfaq-list summary>*,.tfaq-list summary{text-align:left}
+.tfaq-list summary::after{margin-left:auto}
+.tfaq-list details[open] summary::after{background:var(--blue);color:#fff}
+.tfaq-list details p{padding:0 64px 20px 58px;font-size:15.5px;line-height:1.65}
+
+@media(max-width:860px){
+ .tfaq{grid-template-columns:minmax(0,1fr)}
+ .tfaq-h{position:static}
+ .askbox{display:none}
+ .vring.va{width:320px;height:320px}
+}
+@media(max-width:600px){
+ .tfaq-list summary{padding:16px;font-size:16.5px;gap:12px}
+ .tfaq-list details p{padding:0 16px 18px 16px}
+ .vband .vids{gap:20px}
+}
