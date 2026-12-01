@@ -1,0 +1,144 @@
+/* Yas Clinic treatment pages: loaded AFTER /specialties/assets/specialty.css, which supplies the tokens, nav, buttons,
+   doctor cards, FAQ, booking form, footer and mobile action bar. This file only adds what a treatment page needs.
+   Treatment pages are content-first: no particle swarm, no parallax, no scroll-driven animation. Only hover feedback.
+   Section order: hero (no buttons) > section menu > guide (article + sticky sidebar) > doctors > FAQ > book. Blocks marked TREAT. */
+
+/* TREAT hero: minimal. Text on white at the left; the photo bleeds off the right edge and fades into the page */
+#hero.thero{background:#fff}
+.thero{position:relative;display:flex;align-items:center;min-height:min(72svh,600px);padding-top:calc(var(--navh) + 36px);padding-bottom:clamp(48px,5vw,72px);background:#fff;overflow:hidden}
+.thtext{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto}
+.thtext>*{max-width:520px}
+.tkicker{margin:28px 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.thero h1{font-size:clamp(40px,4.4vw,62px);font-weight:800;color:var(--blue);line-height:1.02;letter-spacing:-.03em}
+.thero h1 span{display:block;color:var(--navy);font-weight:600}
+.thero .answer{margin:22px 0 0;font-size:clamp(17px,1.35vw,19px);line-height:1.6;color:var(--muted)}
+.tmeta{margin-top:28px!important;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.tmeta a{color:var(--ink);font-weight:700;text-decoration:none}
+.tmeta a:hover{text-decoration:underline}
+.thimg{position:absolute;z-index:1;top:var(--navh);right:0;bottom:0;width:54%;margin:0;overflow:hidden}
+.thimg img{margin-left:-1px;width:calc(100% + 1px)!important}
+.thimg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.thimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 3%,rgba(255,255,255,.75) 16%,rgba(255,255,255,0) 42%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 22%)}
+
+/* TREAT guide: article on the left, sticky sidebar (contents + booking card) on the right */
+#guide{padding-top:clamp(24px,3vw,40px)}
+.tlayout{display:grid;grid-template-columns:minmax(0,780px) 300px;justify-content:space-between;gap:clamp(36px,5vw,72px);align-items:start}
+.tlayout .prose{max-width:none}
+.side{position:sticky;top:calc(var(--navh) + 72px);display:grid;gap:18px}
+.side .gnav{position:static}
+.side .gnav a{padding:6px 0 6px 14px;font-size:14px}
+.sidecta{padding:24px 22px;border-radius:22px;background:linear-gradient(150deg,var(--navy),var(--blue) 60%,var(--cyan));color:#fff;box-shadow:0 30px 70px -44px rgba(0,50,100,.6);display:grid;gap:10px}
+.sidecta .kind{color:#BFE9FA;margin:0}
+.sidecta h3{color:#fff;font-size:24px;line-height:1.1}
+.sidecta p{color:#DDEFFA;font-size:14.5px;line-height:1.5}
+.sidecta .btn{width:100%;margin-top:4px}
+.sidecta .btn.p{background:#fff;color:var(--blue);border-color:#fff}
+.sidecta .btn.p:hover{background:var(--mist)}
+.sidecta .btn.ghost{min-height:44px}
+/* phones and tablets: contents become a collapsible list at the top of the article */
+.mtoc{display:none;margin-bottom:28px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.mtoc summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;color:var(--blue);display:flex;justify-content:space-between}
+.mtoc summary::-webkit-details-marker{display:none}
+.mtoc summary::after{content:"+";font-size:20px;line-height:1}
+.mtoc[open] summary::after{content:"–"}
+.mtoc ol{margin:0;padding:0 18px 14px 38px;display:grid;gap:6px}
+.mtoc a{font-weight:600;font-size:15px;text-decoration:none}
+
+/* TREAT prose additions */
+.prose h3{font-size:21px;margin:28px 0 8px;letter-spacing:-.01em;line-height:1.2}
+.prose ol.num{margin:16px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}
+.prose ol.num li{counter-increment:n;position:relative;padding-left:44px}
+.prose ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;font:800 14px/30px "Source Sans 3",sans-serif;text-align:center}
+.keypts{margin:0 0 40px;padding:24px 26px;border-radius:20px;background:var(--mist);border-left:4px solid var(--sky)}
+.keypts h2{font-size:20px!important;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px!important}
+.keypts ul{margin-top:8px!important}
+.keypts li{font-size:16px}
+.prose .fig.wide{margin:30px 0 10px}
+.prose .fig.wide img{aspect-ratio:16/8;object-fit:cover}
+.prose .fig.wide figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+/* types of heart failure: three compact cards */
+.types{list-style:none;margin:18px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+.types li{padding:18px!important;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:15px;line-height:1.5}
+.types li::before{display:none}
+.types b{display:block;font:800 26px/1 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:4px}
+.types i{display:block;font-style:normal;font-weight:700;color:var(--teal);font-size:13px;margin-bottom:8px}
+/* tests: two-column list with icons */
+.tests{list-style:none;margin:18px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
+.tests li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:16px 18px!important;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:15px;line-height:1.5}
+.tests li::before{display:none}
+.tests svg{grid-row:span 2;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--mist);color:var(--blue)}
+.tests b{font:700 17px/1.25 "Source Sans 3",sans-serif;color:var(--blue)}
+/* TREAT options: numbered rows. Portrait photo left, number + heading + text right; extras (pillars, note) span the row */
+.prose ol.txlist{list-style:none;margin:28px 0 6px;padding:0;display:grid;gap:0;counter-reset:none}
+.prose .txlist>li{padding-left:0}
+.prose .txlist>li::before{display:none}
+.tx{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px 28px;align-items:start;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--navh) + 72px)}
+.tx:last-child{border-bottom:1px solid var(--line)}
+.txf{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:5/6;background:var(--mist)}
+.txf img{width:100%;height:100%;object-fit:cover}
+.txb{display:grid;gap:8px;font-size:16px;line-height:1.65}
+.txn{font:800 15px/1 "Source Sans 3",sans-serif;letter-spacing:.08em;color:var(--orange)}
+.prose .txb h3{margin:0;font-size:clamp(22px,2vw,26px);line-height:1.15}
+.pillars,.duo{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.duo{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
+.pillars>div,.duo>div{padding:16px;border-radius:16px;background:var(--mist)}
+.pillars dt,.duo dt{font:700 16px/1.25 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:6px}
+.pillars dd,.duo dd{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.prose ul.tags{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.prose ul.tags li{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
+.prose ul.tags li::before{display:none}
+.txnote{grid-column:1/-1;margin:0;padding:14px 18px;border-left:3px solid var(--sky);background:#F7FBFE;border-radius:0 12px 12px 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+/* stages table */
+.tbl{margin:20px 0 6px;overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:520px}
+.tbl caption{text-align:left;padding:14px 18px;font-weight:700;color:var(--ink);background:var(--mist);caption-side:top}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 18px;border-top:1px solid var(--line)}
+.tbl thead th{font-size:13px;color:var(--teal);letter-spacing:.02em;background:#fff}
+.tbl tbody th{font:800 20px/1.2 "Source Sans 3",sans-serif;color:var(--blue);white-space:nowrap}
+/* inline call-to-action inside the article */
+.inlinecta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;margin:36px 0 8px;padding:22px 24px;border-radius:20px;border:1px solid #BFE3F5;background:linear-gradient(120deg,#F1F9FE,#fff)}
+.inlinecta b{display:block;font:700 20px/1.2 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:4px}
+.inlinecta p{font-size:15px;color:var(--muted);line-height:1.5}
+.inlinecta .row{flex-wrap:nowrap}
+.prose .alert{margin-top:22px}
+.prose .alert p{margin:0}
+/* why Yas Clinic: four reasons */
+.why{list-style:none;margin:18px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
+.why li{padding:18px 18px 18px 18px!important;border-radius:18px;background:var(--mist);font-size:15px;line-height:1.55}
+.why li::before{display:none}
+.why b{display:block;font:700 18px/1.25 "Source Sans 3",sans-serif;color:var(--blue);margin-bottom:4px}
+
+/* related treatments */
+.related p{font-size:15px;color:var(--muted);margin:-6px 0 14px}
+
+@media(max-width:1080px){
+ .tlayout{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .mtoc{display:block}
+ .thimg{width:50%}
+}
+@media(max-width:860px){
+ /* hero: photo becomes a banner on top, text below on white */
+ .thero{flex-direction:column;align-items:stretch;min-height:0;padding-top:var(--navh);padding-bottom:40px}
+ .thimg{position:relative;top:auto;order:-1;width:auto;height:clamp(220px,46vw,340px);margin:0 calc(-1*max(5vw,16px))}
+ .thimg::after{background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 40%)}
+ .thtext{margin-top:0}
+ .thtext>*{max-width:none}
+ .tkicker{margin-top:16px}
+ .types{grid-template-columns:minmax(0,1fr)}
+ .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .thero h1{font-size:clamp(34px,10vw,44px)}
+ .thero .crumbs{display:none}
+ .tests,.why{grid-template-columns:minmax(0,1fr)!important}
+ .tx{grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 0}
+ .txf{aspect-ratio:16/9;border-radius:16px}
+ .pillars,.duo{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pillars>div,.duo>div{padding:14px}.pillars dt,.duo dt{font-size:15px}.pillars dd,.duo dd{font-size:13.5px}
+ .duo{margin-top:0}
+
+ .inlinecta{grid-template-columns:minmax(0,1fr)}
+ .inlinecta .row{flex-wrap:wrap}.inlinecta .btn{flex:1 1 auto}
+ .prose{font-size:16.5px}
+}

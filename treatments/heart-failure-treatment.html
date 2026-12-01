@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  HEART FAILURE TREATMENT: the first treatment page, and the TEMPLATE for every treatment page on the site.
+  Shared files: /specialties/assets/specialty.css (tokens, nav, buttons, doctor cards, FAQ, form, footer),
+                /treatments/assets/treatment.css (treatment-only blocks), /specialties/assets/specialty.js (menu, booking, leads).
+  No homepage particle animation, no parallax: treatment pages are content-first.
+
+  TO MAKE ANOTHER TREATMENT PAGE (e.g. /treatments/knee-replacement):
+    1. Copy this file to /treatments/<treatment-slug>.html (slug = the main keyword, e.g. "atrial-fibrillation-treatment").
+    2. <head>: title (keyword first, under 60 characters), meta description (under 160), canonical, og:*, article:modified_time.
+    3. JSON-LD: replace the MedicalCondition, MedicalTherapy, physicians, FAQ and breadcrumb. Keep the FAQ text identical to the page.
+    4. body data-specialty = the department name (it is sent with every lead).
+    5. Hero (keep it minimal, no buttons): breadcrumb, kicker, H1 (= main keyword), #answer (40-60 word direct answer;
+       it is the "speakable" text), reviewer line, one landscape photo.
+    6. Guide: one question per <h2 id>, answer it in the first sentence; treatment options go in the numbered .txlist rows. Keep the sidebar and
+       mobile contents lists (.gnav, .mtoc) in step with the <h2> ids. Aim for 1000-1500 words.
+    7. Doctors, FAQ, booking form (data-form + hidden "treatment"), related treatments, reviewer + references.
+  Before publishing, replace:
+    a. https://www.yourdomain.ae -> the live domain
+    b. Stock photos are hot-linked from Unsplash (free licence). Download them to /treatments/assets/images/ and update the src.
+    c. Writer (Hana Yousef) is a sample. Reviewer (Dr. Ahmed Amer) must confirm he has reviewed the page.
+    d. Confirm with the cardiology department: device implantation, cardiac MRI and catheter procedures are described as
+       "arranged with partner centres"; change if they are done in-house.
+-->
+<title>Heart Failure Treatment in Abu Dhabi | Yas Clinic Khalifa City</title>
+<meta name="description" content="Heart failure treatment in Abu Dhabi with consultant cardiologists: echo and NT-proBNP testing, guideline-based medicines, devices referral and cardiac rehab at Yas Clinic Khalifa City. Call 800 140.">
+<link rel="canonical" href="https://www.yourdomain.ae/treatments/heart-failure-treatment">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="Hana Yousef">
+<meta name="theme-color" content="#006098">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yas Clinic Khalifa City">
+<meta property="og:title" content="Heart Failure Treatment in Abu Dhabi | Yas Clinic Khalifa City">
+<meta property="og:description" content="Diagnosis, medicines, devices and cardiac rehab for heart failure, led by consultant cardiologists. Book online or call 800 140.">
+<meta property="og:url" content="https://www.yourdomain.ae/treatments/heart-failure-treatment">
+<meta property="og:locale" content="en_AE">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:section" content="Cardiology">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.yourdomain.ae/specialties/assets/images/og-cardiology.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heart failure treatment at Yas Clinic Khalifa City, Abu Dhabi">
+<meta name="twitter:image" content="https://www.yourdomain.ae/specialties/assets/images/og-cardiology.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1758691462123-8a17ae95d203?auto=format&fit=crop&w=1000&q=75">
+
+<!-- Structured data: hospital, department, page, condition (signs, tests, treatments), therapy, article, writer, reviewer, physicians, breadcrumb, FAQ -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":["Hospital","MedicalOrganization"],"@id":"https://www.yourdomain.ae/#hospital","name":"Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/","telephone":"800 140","email":"info@adscc.ae",
+   "image":"https://www.yourdomain.ae/specialties/assets/images/yas-clinic-khalifa-city-building.webp",
+   "address":{"@type":"PostalAddress","addressLocality":"Khalifa City","addressRegion":"Abu Dhabi","addressCountry":"AE"},
+   "parentOrganization":{"@type":"Organization","name":"Abu Dhabi Stem Cells Center","url":"https://www.adscc.ae"}},
+  {"@type":"MedicalClinic","@id":"https://www.yourdomain.ae/specialties/cardiology#department","name":"Cardiology, Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/specialties/cardiology",
+   "medicalSpecialty":"Cardiovascular","telephone":"800 140","parentOrganization":{"@id":"https://www.yourdomain.ae/#hospital"},
+   "address":{"@type":"PostalAddress","addressLocality":"Khalifa City","addressRegion":"Abu Dhabi","addressCountry":"AE"},
+   "availableService":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#therapy"}},
+  {"@type":"MedicalCondition","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#condition","name":"Heart failure",
+   "alternateName":["Congestive heart failure","Cardiac failure","HFrEF","HFpEF"],
+   "code":{"@type":"MedicalCode","code":"I50","codingSystem":"ICD-10"},
+   "associatedAnatomy":{"@type":"AnatomicalStructure","name":"Heart"},
+   "signOrSymptom":[{"@type":"MedicalSymptom","name":"Shortness of breath"},{"@type":"MedicalSymptom","name":"Swollen ankles, legs or abdomen"},{"@type":"MedicalSymptom","name":"Tiredness and reduced exercise tolerance"},{"@type":"MedicalSymptom","name":"Breathlessness when lying flat"},{"@type":"MedicalSymptom","name":"Rapid weight gain from fluid"},{"@type":"MedicalSymptom","name":"Persistent cough or wheeze"}],
+   "riskFactor":[{"@type":"MedicalRiskFactor","name":"Coronary artery disease and previous heart attack"},{"@type":"MedicalRiskFactor","name":"High blood pressure"},{"@type":"MedicalRiskFactor","name":"Diabetes"},{"@type":"MedicalRiskFactor","name":"Heart valve disease"},{"@type":"MedicalRiskFactor","name":"Atrial fibrillation"},{"@type":"MedicalRiskFactor","name":"Obesity"}],
+   "typicalTest":[{"@type":"MedicalTest","name":"Echocardiogram"},{"@type":"MedicalTest","name":"NT-proBNP blood test"},{"@type":"MedicalTest","name":"Electrocardiogram (ECG)"},{"@type":"MedicalTest","name":"Chest X-ray"},{"@type":"MedicalTest","name":"Exercise or stress testing"}],
+   "possibleTreatment":[{"@type":"DrugClass","name":"Angiotensin receptor-neprilysin inhibitors (ARNI)"},{"@type":"DrugClass","name":"ACE inhibitors and angiotensin receptor blockers"},{"@type":"DrugClass","name":"Beta-blockers"},{"@type":"DrugClass","name":"Mineralocorticoid receptor antagonists"},{"@type":"DrugClass","name":"SGLT2 inhibitors"},{"@type":"DrugClass","name":"Diuretics"},{"@type":"MedicalTherapy","name":"Cardiac rehabilitation"},{"@type":"MedicalProcedure","name":"Implantable cardioverter-defibrillator (ICD)"},{"@type":"MedicalProcedure","name":"Cardiac resynchronisation therapy (CRT)"}]},
+  {"@type":"MedicalTherapy","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#therapy","name":"Heart failure treatment","url":"https://www.yourdomain.ae/treatments/heart-failure-treatment",
+   "description":"Consultant-led diagnosis and treatment of heart failure at Yas Clinic Khalifa City, Abu Dhabi: echocardiography and blood tests, guideline-directed medicines, device referral, cardiac rehabilitation and long-term follow-up.",
+   "relevantSpecialty":"https://schema.org/Cardiovascular","medicineSystem":"https://schema.org/WesternConventional",
+   "provider":{"@id":"https://www.yourdomain.ae/specialties/cardiology#department"},
+   "indication":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#condition"}},
+  {"@type":"MedicalWebPage","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#webpage","url":"https://www.yourdomain.ae/treatments/heart-failure-treatment",
+   "name":"Heart Failure Treatment in Abu Dhabi | Yas Clinic Khalifa City","inLanguage":"en-AE",
+   "description":"How heart failure is diagnosed and treated at Yas Clinic Khalifa City, Abu Dhabi: symptoms, tests, medicines, devices, cardiac rehab, costs and insurance, and how to book.",
+   "isPartOf":{"@type":"WebSite","@id":"https://www.yourdomain.ae/#website","name":"Yas Clinic Khalifa City","url":"https://www.yourdomain.ae/","publisher":{"@id":"https://www.yourdomain.ae/#hospital"}},
+   "specialty":"https://schema.org/Cardiovascular","medicalAudience":"https://schema.org/Patient",
+   "about":[{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#condition"},{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#therapy"}],
+   "author":{"@id":"https://www.yourdomain.ae/authors/hana-yousef#person"},
+   "reviewedBy":{"@id":"https://www.yourdomain.ae/doctors/ahmed-amer#person"},
+   "lastReviewed":"2026-12-01","datePublished":"2026-12-01","dateModified":"2026-12-01",
+   "breadcrumb":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#breadcrumb"},
+   "mainEntity":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#article"},
+   "primaryImageOfPage":{"@type":"ImageObject","url":"https://www.yourdomain.ae/specialties/assets/images/og-cardiology.jpg","width":1200,"height":630},
+   "speakable":{"@type":"SpeakableSpecification","cssSelector":["#answer","#what-is-heart-failure + p"]},
+   "potentialAction":{"@type":"ReserveAction","name":"Book a heart failure consultation","target":"https://www.yourdomain.ae/treatments/heart-failure-treatment#book"}},
+  {"@type":"Article","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#article","headline":"Heart failure treatment in Abu Dhabi: symptoms, tests, treatment options and how to book",
+   "author":{"@id":"https://www.yourdomain.ae/authors/hana-yousef#person"},"publisher":{"@id":"https://www.yourdomain.ae/#hospital"},
+   "datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"en-AE","mainEntityOfPage":{"@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#webpage"},
+   "citation":["https://academic.oup.com/eurheartj/article/42/36/3599/6358045","https://www.ahajournals.org/doi/10.1161/CIR.0000000000001063","https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"]},
+  {"@type":"Person","@id":"https://www.yourdomain.ae/authors/hana-yousef#person","name":"Hana Yousef","jobTitle":"Medical Content Writer","url":"https://www.yourdomain.ae/authors/hana-yousef","worksFor":{"@id":"https://www.yourdomain.ae/#hospital"}},
+  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/ahmed-amer#person","name":"Dr. Ahmed Amer","honorificPrefix":"Dr.","honorificSuffix":"MSc, MBBS","jobTitle":"Specialist, Cardiology",
+   "image":"https://www.yourdomain.ae/specialties/assets/doctors/ahmed-amer.png","url":"https://adscc.ae/physician/ahmed-amer/","sameAs":["https://adscc.ae/physician/ahmed-amer/"],
+   "worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsLanguage":["ar","en"],
+   "knowsAbout":["Heart failure and cardiomyopathy","Non-invasive cardiology","Coronary artery disease","Valvular heart disease","Pulmonary hypertension"]},
+  {"@type":"Person","@id":"https://www.yourdomain.ae/doctors/abdulmajeed-alzubaidi#person","name":"Dr. Abdulmajeed Alzubaidi","honorificPrefix":"Dr.","honorificSuffix":"FRCPC, FACC, MD","jobTitle":"Consultant, Cardiology",
+   "image":"https://www.yourdomain.ae/specialties/assets/doctors/abdulmajeed-alzubaidi.png","url":"https://www.yourdomain.ae/doctors/abdulmajeed-alzubaidi","sameAs":["https://adscc.ae/physician/abdulmajeed-alzubaidi/"],
+   "worksFor":{"@id":"https://www.yourdomain.ae/#hospital"},"knowsLanguage":["ar","en"],
+   "knowsAbout":["Interventional cardiology","Cardiovascular CT angiography","Cardiac imaging"]},
+  {"@type":"BreadcrumbList","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#breadcrumb","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://www.yourdomain.ae/"},
+   {"@type":"ListItem","position":2,"name":"Cardiology","item":"https://www.yourdomain.ae/specialties/cardiology"},
+   {"@type":"ListItem","position":3,"name":"Heart failure treatment","item":"https://www.yourdomain.ae/treatments/heart-failure-treatment"}]},
+  {"@type":"FAQPage","@id":"https://www.yourdomain.ae/treatments/heart-failure-treatment#faq","mainEntity":[
+   {"@type":"Question","name":"Can heart failure be cured?","acceptedAnswer":{"@type":"Answer","text":"Heart failure is usually a long-term condition, but it can be controlled very well. When the cause can be treated, such as a blocked artery, a faulty valve, a fast heart rhythm or thyroid disease, heart function can improve a lot. With modern medicines, many people's heart pumping strength improves and they live active lives for many years."}},
+   {"@type":"Question","name":"What is the best treatment for heart failure?","acceptedAnswer":{"@type":"Answer","text":"There is no single best treatment. For heart failure with reduced ejection fraction, international guidelines recommend four groups of medicines together: an ARNI, ACE inhibitor or ARB; a beta-blocker; a mineralocorticoid receptor antagonist; and an SGLT2 inhibitor, plus diuretics for fluid. Your cardiologist adds devices, procedures and cardiac rehab depending on your type of heart failure and its cause."}},
+   {"@type":"Question","name":"Do I need a referral to see a heart failure specialist at Yas Clinic?","acceptedAnswer":{"@type":"Answer","text":"No. You can book directly online, in the Yas Clinic app or by calling 800 140. Some insurance plans ask for a referral before covering a specialist visit; our team checks this for you when you book."}},
+   {"@type":"Question","name":"Is heart failure treatment covered by insurance in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Consultations, echocardiograms, blood tests and most heart failure medicines are covered by most insurance plans in the UAE, subject to your policy. Share your insurance details when you book and we will confirm cover and any pre-approvals before your visit."}},
+   {"@type":"Question","name":"How long does it take to see results from heart failure treatment?","acceptedAnswer":{"@type":"Answer","text":"Diuretics usually ease breathlessness and swelling within days. The medicines that protect the heart are started at low doses and increased every few weeks; their full benefit on symptoms and heart function is usually seen over three to six months, which is why regular follow-up matters."}},
+   {"@type":"Question","name":"When is heart failure an emergency?","acceptedAnswer":{"@type":"Answer","text":"Call 998 if you are severely breathless at rest, cannot lie down because of breathlessness, have chest pain, cough up pink frothy sputum, faint, or have a very fast or irregular heartbeat. Do not wait for a clinic appointment."}}]}
+ ]
+}
+</script>
+<link rel="stylesheet" href="/specialties/assets/specialty.css">
+<link rel="stylesheet" href="/treatments/assets/treatment.css">
+</head>
+<body data-specialty="Cardiology">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a href="/" class="logo" aria-label="Yas Clinic Khalifa City home"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="50.4 55.04 123.55 50.22"><g fill="currentColor"><path fill-rule="nonzero" d="M 92.84 66.46C92.82 68.66 91.87 69.79 89.93 69.83C88.69 69.85 87.78 69.32 87.23 68.21C86.78 69.26 85.9 69.81 84.62 69.83C83.6 69.85 82.81 69.48 82.24 68.76C82.14 70.14 81.61 71.31 80.67 72.32C79.63 73.45 78.35 74.03 76.86 74.03C75.38 74.03 74.12 73.45 73.06 72.32C72 71.19 71.47 69.83 71.47 68.21L71.39 64.01L73.57 64.01C73.57 65.6 73.57 67.02 73.59 68.25C73.59 69.21 73.91 70.06 74.54 70.74C75.18 71.44 75.95 71.79 76.86 71.79C77.76 71.79 78.54 71.44 79.16 70.74C79.82 70.04 80.14 69.2 80.14 68.21C80.1 65 80.08 63.15 80.08 62.63L82.22 62.63L82.24 65.76L82.24 65.8C82.3 66.38 82.5 66.83 82.81 67.16C83.16 67.53 83.58 67.71 84.13 67.71C84.96 67.71 85.38 67.24 85.38 66.32C85.38 66.03 85.38 64.79 85.36 62.63L87.49 62.63C87.51 63.21 87.51 64.14 87.53 65.43C87.55 66.19 87.73 66.77 88.12 67.16C88.47 67.53 88.89 67.71 89.45 67.71C90.28 67.71 90.69 67.26 90.69 66.34C90.69 66.4 90.69 64.98 90.66 62.04L92.82 62.04ZM 92.84 66.46 "/>
+<path fill-rule="nonzero" d="M 100.27 69.54L97.77 69.54C97.2 69.54 96.71 69.34 96.32 68.95C95.88 68.52 95.63 67.9 95.63 67.12L95.57 56.24L97.73 56.24L97.81 66.25C97.81 67 98.18 67.55 98.75 67.55L100.27 67.55ZM 100.27 69.54 "/>
+<path fill-rule="nonzero" d="M 101.8 72.67L99.82 72.67L99.82 70.59L101.8 70.59ZM 105.81 66.87C105.81 68.52 104.86 69.54 103.08 69.54L99.89 69.54L99.89 67.55L102.29 67.55C103.08 67.55 103.67 67.06 103.67 66.13C103.67 65.33 103.67 64.65 103.65 64.09C103.63 63.25 103.63 62.55 103.61 62.04L105.77 62.04C105.79 65.29 105.81 66.89 105.81 66.87M104.73 72.67L102.78 72.67L102.78 70.59L104.73 70.59ZM 104.73 72.67 "/>
+<path fill-rule="nonzero" d="M 68.74 88.44L67.04 88.44C66.2 88.44 65.57 87.98 65.1 87.08C64.86 87.98 64.25 88.44 63.27 88.44L56.96 88.44C54.95 88.44 53.46 87.59 52.5 85.91C51.75 84.57 51.4 82.93 51.44 80.93L53.58 80.93C53.58 82.39 53.8 83.59 54.27 84.55C54.86 85.8 55.8 86.45 57.06 86.45L62.23 86.45C62.76 86.45 63.02 86.05 63.02 85.29C63.02 85.09 62.98 81.69 62.88 75.09L65.04 75.09C65.06 77.11 65.08 80.17 65.14 84.27C65.16 84.94 65.39 85.48 65.79 85.91C66.14 86.26 66.5 86.45 66.89 86.45L68.74 86.45ZM 60.75 81.75L56 81.75L56.61 80.42L57.75 80.42C57.59 80.21 57.51 79.95 57.51 79.62C57.51 78.55 58.26 77.7 59.3 77.7C59.83 77.7 60.3 77.95 60.7 78.45L60.05 79.43C59.83 79.23 59.59 79.1 59.36 79.08C59.04 79.06 58.85 79.25 58.83 79.68C58.83 79.86 58.89 80.01 59.04 80.15C59.22 80.34 59.5 80.42 59.85 80.42L60.75 80.42ZM 60.75 81.75 "/>
+<path fill-rule="nonzero" d="M 78.19 88.44L76.18 88.44C75.56 88.44 75.04 88.17 74.61 87.66C74.38 87.37 74.2 87.08 74.1 86.77C73.75 87.78 72.69 88.42 71.57 88.44L68.36 88.44L68.36 86.45L70.76 86.45C71.14 86.45 71.49 86.34 71.82 86.11C72.25 85.85 72.45 85.48 72.45 85L72.41 80.93L74.55 80.93C74.55 81.69 74.57 82.76 74.61 84.14C74.61 84.86 74.81 85.43 75.24 85.87C75.58 86.26 75.95 86.45 76.36 86.45L78.19 86.45ZM 74.42 79.29L72.45 79.29L72.45 77.21L74.42 77.21ZM 74.42 79.29 "/>
+<path fill-rule="nonzero" d="M 87.45 88.44L85.64 88.44C85.03 88.44 84.5 88.17 84.07 87.66C83.85 87.37 83.66 87.08 83.56 86.77C83.21 87.78 82.16 88.42 81.04 88.44L77.82 88.44L77.82 86.45L80.22 86.45C80.61 86.45 80.96 86.34 81.29 86.11C81.71 85.85 81.91 85.48 81.91 85L81.88 80.93L84.01 80.93C84.01 81.69 84.03 82.76 84.07 84.14C84.07 84.86 84.27 85.43 84.7 85.87C85.05 86.26 85.41 86.45 85.82 86.45L87.45 86.45ZM 82.02 91.56L80.04 91.56L80.04 89.49L82.02 89.49ZM 84.95 91.56L82.99 91.56L82.99 89.49L84.95 89.49ZM 84.95 91.56 "/>
+<path fill-rule="nonzero" d="M 95.68 88.44L93.96 88.44C93.07 88.44 92.21 87.72 91.91 86.77C91.52 87.76 90.48 88.44 89.36 88.44L87.06 88.44L87.06 86.45L88.55 86.45C89.38 86.45 90.24 85.87 90.24 85L90.16 75.09L92.3 75.09C92.3 76.61 92.38 83.52 92.4 84.14C92.44 85.48 93.29 86.45 94.15 86.45L95.68 86.45ZM 95.68 88.44 "/>
+<path fill-rule="nonzero" d="M 105.81 88.44L95.29 88.44L95.29 86.42L103.57 86.42C103.41 85.29 102.96 84.43 102.25 83.81C101.58 83.23 100.74 82.95 99.77 82.95C98.73 82.95 97.73 83.28 96.73 83.91L95.94 82.23L101.41 76.66L102.92 78.16L100.13 80.93C102.15 80.93 103.63 81.69 104.59 83.23C105.4 84.53 105.81 86.26 105.81 88.44 "/>
+<path fill-rule="nonzero" d="M 111.61 88.45L113.82 88.45L113.82 56.24L111.61 56.24ZM 111.61 88.45 "/>
+<path fill-rule="nonzero" d="M 123.39 69.64L123.39 64.07L119.2 56.25L121.97 56.25L123.55 59.69C124 60.67 124.34 61.43 124.7 62.34L124.74 62.34C125.07 61.49 125.45 60.66 125.89 59.68L127.49 56.25L130.22 56.25L125.82 64L125.82 69.64ZM 123.39 69.64 "/>
+<path fill-rule="nonzero" d="M 133.8 65.86L132.67 69.64L130.16 69.64L134.42 56.25L137.5 56.25L141.81 69.64L139.21 69.64L138.01 65.86ZM 137.61 64.01L136.57 60.71C136.31 59.88 136.09 58.97 135.89 58.19L135.85 58.19C135.66 58.98 135.45 59.91 135.22 60.7L134.2 64.01ZM 137.61 64.01 "/>
+<path fill-rule="nonzero" d="M 143.06 66.98C143.84 67.43 145.03 67.83 146.27 67.83C147.81 67.83 148.68 67.1 148.68 66C148.68 64.99 148 64.39 146.32 63.78C144.13 62.99 142.73 61.81 142.73 59.89C142.73 57.7 144.55 56.04 147.43 56.04C148.87 56.04 149.92 56.35 150.61 56.71L150.03 58.68C149.55 58.43 148.62 58.04 147.38 58.04C145.84 58.04 145.19 58.87 145.19 59.66C145.19 60.68 145.96 61.17 147.73 61.85C150.03 62.74 151.14 63.91 151.14 65.83C151.14 67.98 149.53 69.85 146.11 69.85C144.7 69.85 143.25 69.45 142.52 69ZM 143.06 66.98 "/>
+<path fill-rule="nonzero" d="M 129.9 88.03C129.32 88.32 128.06 88.63 126.45 88.63C122.25 88.63 119.69 85.96 119.69 81.89C119.69 77.48 122.73 74.82 126.79 74.82C128.38 74.82 129.51 75.15 130 75.41L129.47 77.37C128.85 77.08 127.97 76.84 126.89 76.84C124.18 76.84 122.23 78.55 122.23 81.77C122.23 84.71 123.94 86.59 126.86 86.59C127.83 86.59 128.86 86.39 129.5 86.1ZM 129.9 88.03 "/>
+<path fill-rule="nonzero" d="M 131.39 75.03L133.82 75.03L133.82 86.37L139.27 86.37L139.27 88.42L131.39 88.42ZM 131.39 75.03 "/>
+<path fill-rule="nonzero" d="M 142.97 88.42L140.55 88.42L140.55 75.03L142.97 75.03ZM 142.97 88.42 "/>
+<path fill-rule="nonzero" d="M 145.19 88.42L145.19 75.03L147.96 75.03L151.39 80.78C152.26 82.26 153.03 83.81 153.64 85.27L153.69 85.25C153.52 83.48 153.47 81.75 153.47 79.7L153.47 75.03L155.71 75.03L155.71 88.42L153.2 88.42L149.74 82.53C148.89 81.06 148.02 79.43 147.36 77.91L147.3 77.93C147.4 79.66 147.43 81.43 147.43 83.63L147.43 88.42ZM 145.19 88.42 "/>
+<path fill-rule="nonzero" d="M 160.37 88.42L157.94 88.42L157.94 75.03L160.37 75.03ZM 160.37 88.42 "/>
+<path fill-rule="nonzero" d="M 172.11 88.03C171.54 88.32 170.27 88.63 168.67 88.63C164.46 88.63 161.9 85.96 161.9 81.89C161.9 77.48 164.94 74.82 169 74.82C170.59 74.82 171.72 75.15 172.21 75.41L171.68 77.37C171.06 77.08 170.18 76.84 169.1 76.84C166.39 76.84 164.45 78.55 164.45 81.77C164.45 84.71 166.15 86.59 169.07 86.59C170.04 86.59 171.07 86.39 171.71 86.1ZM 172.11 88.03 "/>
+<path fill-rule="nonzero" d="M 121.38 97.01L122.45 97.01L122.45 99.73L122.48 99.73C122.62 99.5 122.77 99.29 122.91 99.09L124.46 97.01L125.79 97.01L123.75 99.53L125.92 102.93L124.66 102.93L122.98 100.22L122.45 100.85L122.45 102.93L121.38 102.93ZM 121.38 97.01 "/>
+<path fill-rule="nonzero" d="M 127.57 97.01L127.57 99.38L130.07 99.38L130.07 97.01L131.15 97.01L131.15 102.93L130.07 102.93L130.07 100.32L127.57 100.32L127.57 102.93L126.49 102.93L126.49 97.01ZM 127.57 97.01 "/>
+<path fill-rule="nonzero" d="M 133.57 101.25L133.07 102.93L131.95 102.93L133.85 97.01L135.23 97.01L137.15 102.93L135.99 102.93L135.45 101.25ZM 135.27 100.44L134.81 98.98C134.69 98.61 134.59 98.21 134.51 97.87L134.49 97.87C134.4 98.21 134.31 98.62 134.21 98.98L133.75 100.44ZM 135.27 100.44 "/>
+<path fill-rule="nonzero" d="M 137.97 97.01L139.05 97.01L139.05 102.02L141.48 102.02L141.48 102.93L137.97 102.93ZM 137.97 97.01 "/>
+<path fill-rule="nonzero" d="M 143.38 102.93L142.3 102.93L142.3 97.01L143.38 97.01ZM 143.38 102.93 "/>
+<path fill-rule="nonzero" d="M 144.61 97.01L148.04 97.01L148.04 97.9L145.7 97.9L145.7 99.53L147.87 99.53L147.87 100.41L145.7 100.41L145.7 102.93L144.61 102.93ZM 144.61 97.01 "/>
+<path fill-rule="nonzero" d="M 150.27 101.25L149.76 102.93L148.64 102.93L150.54 97.01L151.92 97.01L153.84 102.93L152.68 102.93L152.15 101.25ZM 151.97 100.44L151.5 98.98C151.39 98.61 151.29 98.21 151.2 97.87L151.18 97.87C151.09 98.21 151 98.62 150.9 98.98L150.45 100.44ZM 151.97 100.44 "/>
+<path fill-rule="nonzero" d="M 160.73 102.75C160.47 102.88 159.91 103.02 159.19 103.02C157.32 103.02 156.17 101.84 156.17 100.04C156.17 98.09 157.53 96.92 159.34 96.92C160.05 96.92 160.55 97.06 160.77 97.18L160.54 98.04C160.26 97.91 159.87 97.81 159.38 97.81C158.18 97.81 157.31 98.56 157.31 99.98C157.31 101.29 158.07 102.11 159.37 102.11C159.81 102.11 160.27 102.03 160.55 101.9ZM 160.73 102.75 "/>
+<path fill-rule="nonzero" d="M 162.72 102.93L161.64 102.93L161.64 97.01L162.72 97.01ZM 162.72 102.93 "/>
+<path fill-rule="nonzero" d="M 165.09 97.92L163.41 97.92L163.41 97.01L167.88 97.01L167.88 97.92L166.18 97.92L166.18 102.93L165.09 102.93ZM 165.09 97.92 "/>
+<path fill-rule="nonzero" d="M 169.91 102.93L169.91 100.46L168.04 97.01L169.28 97.01L169.98 98.53C170.18 98.96 170.34 99.3 170.5 99.7L170.52 99.7C170.66 99.32 170.83 98.96 171.03 98.53L171.74 97.01L172.96 97.01L170.99 100.43L170.99 102.93ZM 169.91 102.93 "/>
+<path fill-rule="nonzero" d="M 55.72 102.93L54.48 102.93C53.87 102.93 53.57 102.61 53.57 101.98L52.48 101.98C51.79 101.98 51.45 101.55 51.45 100.71C51.45 100.15 51.59 99.73 51.89 99.44C52.12 99.2 52.39 99.08 52.7 99.08C53.06 99.08 53.34 99.21 53.54 99.47L53.56 99.47L53.56 99.15L54.47 99.15L54.48 101.63C54.48 101.93 54.6 102.07 54.83 102.07L55.72 102.07ZM 52.91 98.36L52.08 98.36L52.08 97.47L52.91 97.47ZM 53.57 101.12L53.56 100.41C53.39 100.13 53.18 100 52.93 100C52.53 100 52.35 100.24 52.38 100.71C52.39 100.98 52.53 101.12 52.8 101.12ZM 54.17 98.36L53.34 98.36L53.34 97.47L54.17 97.47ZM 54.17 98.36 "/>
+<path fill-rule="nonzero" d="M 55.55 102.93L57.56 102.93L57.56 102.07L55.55 102.07ZM 55.55 102.93 "/>
+<path fill-rule="nonzero" d="M 61.91 102.93L60.95 102.93C60.47 102.93 60 102.83 59.52 102.63C59.04 102.83 58.56 102.93 58.1 102.93L57.4 102.93L57.4 102.07L57.63 102.07C58 102.07 58.31 102.05 58.53 102C58.12 101.6 57.91 101.14 57.91 100.62C57.91 100.13 58.07 99.76 58.39 99.48C58.69 99.22 59.07 99.09 59.51 99.09C59.95 99.09 60.32 99.22 60.62 99.48C60.95 99.76 61.12 100.13 61.12 100.62C61.12 101.14 60.92 101.59 60.51 102C60.74 102.05 61.05 102.07 61.42 102.07L61.91 102.07ZM 60.2 100.58C60.2 100.36 60.13 100.19 60.02 100.04C59.89 99.87 59.73 99.79 59.52 99.79C59.09 99.79 58.83 100.15 58.83 100.58C58.83 100.86 58.93 101.12 59.12 101.36C59.28 101.55 59.41 101.65 59.52 101.65C59.62 101.65 59.75 101.55 59.91 101.36C60.1 101.12 60.2 100.86 60.2 100.58M59.91 98.41L59.07 98.41L59.07 97.53L59.91 97.53ZM 59.91 98.41 "/>
+<path fill-rule="nonzero" d="M 65.85 102.93L65.08 102.93C64.82 102.93 64.59 102.81 64.41 102.59C64.32 102.47 64.24 102.35 64.19 102.21C64.04 102.64 63.59 102.92 63.12 102.93L61.74 102.93L61.74 102.07L62.77 102.07C62.93 102.07 63.08 102.03 63.22 101.93C63.4 101.82 63.49 101.66 63.49 101.46L63.47 99.72L64.38 99.72C64.38 100.05 64.39 100.5 64.41 101.09C64.41 101.4 64.5 101.64 64.68 101.83C64.83 102 64.98 102.07 65.16 102.07L65.85 102.07ZM 63.53 104.26L62.69 104.26L62.69 103.38L63.53 103.38ZM 64.79 104.26L63.95 104.26L63.95 103.38L64.79 103.38ZM 64.79 104.26 "/>
+<path fill-rule="nonzero" d="M 65.69 102.93L67.7 102.93L67.7 102.07L65.69 102.07ZM 65.69 102.93 "/>
+<path fill-rule="nonzero" d="M 71.21 102.93L70.48 102.93C70.09 102.93 69.73 102.62 69.6 102.21C69.43 102.64 68.99 102.93 68.51 102.93L67.53 102.93L67.53 102.07L68.16 102.07C68.52 102.07 68.89 101.83 68.89 101.46L68.85 97.23L69.76 97.23C69.76 97.88 69.8 100.83 69.81 101.09C69.82 101.66 70.19 102.07 70.55 102.07L71.21 102.07ZM 71.21 102.93 "/>
+<path fill-rule="nonzero" d="M 71.04 102.93L73.05 102.93L73.05 102.07L71.04 102.07ZM 71.04 102.93 "/>
+<path fill-rule="nonzero" d="M 77.63 102.93L72.86 102.93L72.86 102.07L76.69 102.07C76.52 101.03 76.01 100.51 75.18 100.51C74.66 100.51 74.27 100.61 74.03 100.81L73.67 100.09C74.02 99.79 74.54 99.63 75.21 99.63C76.05 99.63 76.7 100 77.12 100.71C77.46 101.29 77.63 102.02 77.63 102.93M75.74 99.01L74.9 99.01L74.9 98.12L75.74 98.12ZM 75.74 99.01 "/>
+<path fill-rule="nonzero" d="M 84.37 102.93L83.14 102.93C82.52 102.93 82.21 102.61 82.21 101.98L81.13 101.98C80.44 101.98 80.09 101.55 80.09 100.71C80.09 100.15 80.24 99.73 80.54 99.44C80.77 99.2 81.04 99.08 81.35 99.08C81.71 99.08 81.99 99.21 82.19 99.47L82.21 99.47L82.21 99.15L83.12 99.15L83.13 101.63C83.13 101.93 83.25 102.07 83.48 102.07L84.37 102.07ZM 81.56 98.36L80.73 98.36L80.73 97.47L81.56 97.47ZM 82.21 101.12L82.21 100.41C82.04 100.13 81.83 100 81.58 100C81.18 100 81 100.24 81.02 100.71C81.04 100.98 81.18 101.12 81.45 101.12ZM 82.82 98.36L81.99 98.36L81.99 97.47L82.82 97.47ZM 82.82 98.36 "/>
+<path fill-rule="nonzero" d="M 84.2 102.93L86.21 102.93L86.21 102.07L84.2 102.07ZM 84.2 102.93 "/>
+<path fill-rule="nonzero" d="M 90.25 102.93L89.39 102.93C89.12 102.93 88.9 102.81 88.71 102.59C88.62 102.47 88.54 102.35 88.5 102.21C88.35 102.64 87.9 102.92 87.42 102.93L86.05 102.93L86.05 102.07L87.07 102.07C87.24 102.07 87.39 102.03 87.52 101.93C87.71 101.82 87.79 101.66 87.79 101.46L87.78 99.72L88.69 99.72C88.69 100.05 88.7 100.5 88.71 101.09C88.71 101.4 88.8 101.64 88.98 101.83C89.13 102 89.29 102.07 89.46 102.07L90.25 102.07ZM 88.64 99.02L87.8 99.02L87.8 98.13L88.64 98.13ZM 88.64 99.02 "/>
+<path fill-rule="nonzero" d="M 90.91 104.26L90.06 104.26L90.06 103.38L90.91 103.38ZM 92.62 101.79C92.62 102.49 92.21 102.93 91.45 102.93L90.09 102.93L90.09 102.07L91.11 102.07C91.45 102.07 91.7 101.86 91.7 101.47C91.7 101.12 91.7 100.84 91.7 100.6C91.69 100.24 91.69 99.94 91.68 99.72L92.6 99.72C92.61 101.11 92.62 101.79 92.62 101.79M92.16 104.26L91.32 104.26L91.32 103.38L92.16 103.38ZM 92.16 104.26 "/>
+<path fill-rule="nonzero" d="M 98.63 102.93L93.66 102.93L94.09 102.07L96.51 102.07C96.46 101.59 96.29 101.21 96.01 100.91C95.77 100.68 95.54 100.55 95.3 100.55L95.3 99.72C95.89 99.72 96.36 99.91 96.73 100.3C97.11 100.7 97.36 101.29 97.45 102.07L98.63 102.07ZM 98.63 102.93 "/>
+<path fill-rule="nonzero" d="M 98.46 102.93L100.47 102.93L100.47 102.07L98.46 102.07ZM 98.46 102.93 "/>
+<path fill-rule="nonzero" d="M 104.41 101.28C104.41 102.29 103.84 102.93 102.86 102.93L100.31 102.93L100.31 102.07L101.36 102.07C101.24 101.82 101.18 101.56 101.18 101.28C101.18 100.26 101.76 99.62 102.76 99.62C103.26 99.62 103.67 99.8 103.99 100.15C104.27 100.47 104.41 100.85 104.41 101.28M103.5 101.29C103.5 101.01 103.43 100.79 103.28 100.62C103.15 100.47 102.98 100.4 102.8 100.4C102.6 100.4 102.45 100.47 102.32 100.62C102.19 100.79 102.13 101 102.13 101.29C102.13 101.56 102.21 101.79 102.36 101.95C102.49 102.1 102.66 102.17 102.84 102.17C103.22 102.17 103.5 101.85 103.5 101.29 "/></g></svg></a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="/#about">About</a><a href="/#excellence">Excellence</a><a href="/#programs">Programs</a><a href="/#specialties" aria-current="true">Specialties</a><a href="/#stories">Stories</a><a href="/#app">App</a><a href="#book">Contact</a>
+  </nav>
+  <a class="tel" href="tel:800140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>800 140</a>
+  <a class="btn p" href="#book" data-book>Book appointment</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main id="main">
+<!-- TREAT FIRST FOLD: minimal on purpose. Breadcrumb, kicker, H1 (= the main keyword), a 40-60 word direct answer
+     (#answer: AEO / voice "speakable"), one quiet reviewer line, and a photo that fades into the page.
+     No buttons here: booking lives in the header, the section menu, the sidebar card, the phone action bar and #book. -->
+<section class="band thero" id="hero">
+  <div class="thtext">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/specialties/cardiology">Cardiology</a></li><li aria-current="page">Heart failure treatment</li></ol></nav>
+    <p class="tkicker">Cardiology · Treatment</p>
+    <h1>Heart failure treatment <span>in Abu Dhabi</span></h1>
+    <p class="answer" id="answer">At Yas Clinic Khalifa City, heart failure is treated by consultant cardiologists with an accurate diagnosis, guideline-based medicines, treatment of the underlying cause and regular follow-up. Echo, ECG and heart blood tests are all done in-house.</p>
+    <p class="tmeta">Medically reviewed by <a href="#dr-ahmed-amer">Dr. Ahmed Amer</a>, Cardiologist <span aria-hidden="true">·</span> Updated <time datetime="2026-12-01">1 Dec 2026</time></p>
+  </div>
+  <!-- IMAGE (stock, Unsplash): cardiologist checking blood pressure. Replace with a Yas Clinic photo when available. -->
+  <figure class="thimg">
+    <img src="https://images.unsplash.com/photo-1758691462123-8a17ae95d203?auto=format&fit=crop&w=1400&q=75" srcset="https://images.unsplash.com/photo-1758691462123-8a17ae95d203?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1758691462123-8a17ae95d203?auto=format&fit=crop&w=1400&q=75 1400w" sizes="(max-width:860px) 100vw, 52vw" alt="A cardiologist checking a patient's blood pressure with a stethoscope" width="1400" height="934" fetchpriority="high">
+  </figure>
+</section>
+
+<nav class="toc" aria-label="On this page">
+  <div class="wrap">
+    <ul id="toc">
+      <li><a href="#guide">Guide</a></li><li><a href="#treatment-options">Treatments</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#faq">FAQs</a></li><li><a href="#book">Book</a></li>
+    </ul>
+    <a class="btn p" href="#book" data-book>Book</a>
+  </div>
+</nav>
+
+<!-- TREAT GUIDE: the long-form content (1000-1500 words). One question per <h2 id>, answered in its first sentence.
+     Keep .gnav (desktop sidebar) and .mtoc (phones) in step with the <h2> ids. -->
+<section class="band" id="guide">
+  <div class="wrap tlayout">
+    <article class="prose">
+      <details class="mtoc"><summary>On this page</summary>
+        <ol>
+          <li><a href="#what-is-heart-failure">What is heart failure?</a></li>
+          <li><a href="#symptoms">Symptoms</a></li>
+          <li><a href="#causes">Causes and risk factors</a></li>
+          <li><a href="#diagnosis">Diagnosis</a></li>
+          <li><a href="#treatment-options">Treatment options</a></li>
+          <li><a href="#stages">Stages</a></li>
+          <li><a href="#your-journey">Your treatment journey</a></li>
+          <li><a href="#living-well">Living well with heart failure</a></li>
+          <li><a href="#why-yas-clinic">Why Yas Clinic</a></li>
+        </ol>
+      </details>
+
+      <aside class="keypts" aria-labelledby="kp-h">
+        <h2 id="kp-h">Key points</h2>
+        <ul>
+          <li>Heart failure means the heart is not pumping or filling as well as it should. It does not mean the heart has stopped.</li>
+          <li>An echocardiogram and an NT-proBNP blood test confirm the diagnosis and show which type you have.</li>
+          <li>Modern medicines help people feel better, stay out of hospital and live longer, and they work best when started early.</li>
+          <li>Treating the cause, cardiac rehab and simple daily self-checks are as important as tablets.</li>
+        </ul>
+      </aside>
+
+      <h2 id="what-is-heart-failure">What is heart failure?</h2>
+      <p>Heart failure is a long-term condition in which the heart muscle cannot pump or fill with enough blood to meet the body's needs. Fluid then builds up in the lungs and legs, and the muscles get less oxygen, which causes breathlessness, swelling and tiredness.</p>
+      <p>Cardiologists describe heart failure by the <b>ejection fraction (EF)</b>: the share of blood the main pumping chamber pushes out with each beat. A normal EF is about 55-70%. Knowing your type matters because the treatment is different.</p>
+      <ul class="types">
+        <li><b>HFrEF</b><i>EF 40% or less</i>A weak, enlarged pump. The type with the most proven medicines.</li>
+        <li><b>HFmrEF</b><i>EF 41-49%</i>Mildly reduced pumping. Often treated like HFrEF.</li>
+        <li><b>HFpEF</b><i>EF 50% or more</i>A stiff heart that pumps normally but fills poorly. Common with age, high blood pressure and diabetes.</li>
+      </ul>
+      <!-- IMAGE (stock, Unsplash): anatomical heart model -->
+      <figure class="fig wide"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&h=600&q=70" alt="Close-up of an anatomical model of the human heart showing its muscle and coronary arteries" width="1200" height="600" loading="lazy"><figcaption>Heart failure can start in the heart muscle, the coronary arteries, the valves or the electrical system, so finding the cause is part of treatment.</figcaption></figure>
+
+      <h2 id="symptoms">What are the symptoms of heart failure?</h2>
+      <p>The most common symptoms of heart failure are breathlessness, swollen ankles and tiredness. They often start slowly, so many people put them down to age or being unfit.</p>
+      <ul>
+        <li>Breathlessness when walking, climbing stairs or lying flat, or waking at night short of breath</li>
+        <li>Swelling of the ankles, legs or tummy, and tight shoes by the evening</li>
+        <li>Tiredness and needing to rest more often</li>
+        <li>Rapid weight gain (more than 2 kg in three days) from fluid</li>
+        <li>A persistent cough or wheeze, poor appetite or a racing heartbeat</li>
+      </ul>
+      <aside class="alert" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <p><b>Call 998 now</b> if you are severely breathless at rest, cannot lie down, have chest pain, cough up pink frothy sputum or faint.</p>
+        <a class="btn" href="tel:998">Call 998</a>
+      </aside>
+
+      <h2 id="causes">What causes heart failure?</h2>
+      <p>Heart failure is caused by anything that damages or overworks the heart muscle. In the UAE the commonest causes are coronary artery disease (including a previous heart attack), long-standing high blood pressure and diabetes. Others include heart valve disease, cardiomyopathy (inherited or acquired heart-muscle disease), atrial fibrillation, thyroid disease, heavy alcohol use and some cancer treatments. Many people have more than one cause, and each one we find is another target for treatment.</p>
+
+      <h2 id="diagnosis">How is heart failure diagnosed?</h2>
+      <p>Heart failure is diagnosed with a heart scan (echocardiogram) and a blood test called NT-proBNP, alongside your symptoms and an examination. At Yas Clinic these tests are done in the same building, usually on the day of your consultation or soon after.</p>
+      <ul class="tests">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 12l2-3 2 4 2-5 2 4h2"/></svg><b>Echocardiogram</b><span>An ultrasound of the heart that measures your EF, valves and heart pressures. Painless, about 30-45 minutes.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><b>NT-proBNP and blood tests</b><span>A hormone released by a strained heart, plus kidney, thyroid, iron, sugar and cholesterol checks in our laboratory.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-8 2 4h6"/></svg><b>ECG and Holter</b><span>Records the heart's rhythm, looking for past heart attacks and atrial fibrillation.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><b>Tests to find the cause</b><span>Stress echo, CT coronary angiography, chest X-ray, and cardiac MRI or angiography when needed.</span></li>
+      </ul>
+      <!-- IMAGE (stock, Unsplash): echocardiography machine -->
+      <figure class="fig wide"><img src="https://images.unsplash.com/photo-1691935152546-3a9e05f4010b?auto=format&fit=crop&w=1200&q=70" alt="An echocardiography ultrasound machine beside an examination bed" width="1200" height="600" loading="lazy"><figcaption>An echocardiogram is the key test for heart failure. It shows how strongly the heart pumps and how well it fills.</figcaption></figure>
+
+      <h2 id="treatment-options">What are the treatment options for heart failure?</h2>
+      <p>Heart failure treatment has four parts: medicines that protect the heart, treatment of the underlying cause, devices for selected patients, and rehabilitation with self-care. Your cardiologist combines them into one plan based on your type of heart failure, your symptoms and your other health conditions, following the European Society of Cardiology and American Heart Association guidelines.</p>
+      <!-- TREAT OPTIONS: one numbered row per part of treatment (photo + text). Rows can hold a 2x2 "pillars" grid, tags or a note. -->
+      <ol class="txlist">
+        <li class="tx" id="medicines">
+          <figure class="txf"><img src="https://images.unsplash.com/photo-1626870884221-5d1f44f61bbd?auto=format&fit=crop&w=600&h=720&q=70" alt="A patient holding daily heart failure tablets in their hand" width="600" height="720" loading="lazy"></figure>
+          <div class="txb">
+            <span class="txn">01</span>
+            <h3>Medicines that protect the heart</h3>
+            <p>For heart failure with reduced EF, four groups of medicines are taken together. Each works in a different way, and together they lower the risk of hospital admission and death.</p>
+          </div>
+          <dl class="pillars">
+            <div><dt>ARNI, ACE inhibitor or ARB</dt><dd>Relaxes the blood vessels so the heart works less hard.</dd></div>
+            <div><dt>Beta-blocker</dt><dd>Slows the heart rate and protects the heart muscle.</dd></div>
+            <div><dt>MRA</dt><dd>Reduces scarring of the heart and holding on to fluid.</dd></div>
+            <div><dt>SGLT2 inhibitor</dt><dd>Lowers hospital admissions and protects the kidneys.</dd></div>
+          </dl>
+          <p class="txnote"><b>Also:</b> diuretics (water tablets) clear extra fluid and ease breathlessness. For HFpEF, SGLT2 inhibitors and diuretics are the mainstays. Medicines start at low doses and rise every two to four weeks, with blood tests to keep you safe, so please do not stop one without talking to us.</p>
+        </li>
+        <li class="tx" id="treating-the-cause">
+          <figure class="txf"><img src="https://images.unsplash.com/photo-1460672985063-6764ac8b9c74?auto=format&fit=crop&w=600&h=720&q=70" alt="An anatomical model of the heart with its blood vessels" width="600" height="720" loading="lazy"></figure>
+          <div class="txb">
+            <span class="txn">02</span>
+            <h3>Treating the cause</h3>
+            <p>Heart failure improves most when we fix what is straining the heart. Depending on what your tests show, this can include:</p>
+            <ul class="tags"><li>Stents or bypass for blocked arteries</li><li>Valve repair or replacement</li><li>Rhythm control for atrial fibrillation</li><li>Blood pressure and diabetes to target</li><li>Iron infusion for iron deficiency</li></ul>
+          </div>
+        </li>
+        <li class="tx" id="devices">
+          <figure class="txf"><img src="https://images.unsplash.com/photo-1775947933085-30050ddad6b3?auto=format&fit=crop&w=600&h=720&q=70" alt="A cardiac procedure team at work in an operating room" width="600" height="720" loading="lazy"></figure>
+          <div class="txb">
+            <span class="txn">03</span>
+            <h3>Devices and advanced care</h3>
+            <p>If your EF stays low despite the best medicines, a small implanted device can help. We assess you and arrange the procedure, and any advanced therapies, with specialist partner centres.</p>
+            <dl class="duo">
+              <div><dt>ICD</dt><dd>Corrects dangerous heart rhythms and prevents sudden cardiac death.</dd></div>
+              <div><dt>CRT</dt><dd>Helps both sides of the heart beat together, so it pumps more strongly.</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="tx" id="cardiac-rehab">
+          <figure class="txf"><img src="https://images.unsplash.com/photo-1702648158754-484755fadf79?auto=format&fit=crop&w=600&h=720&q=70" alt="Older adults taking part in a group exercise class" width="600" height="720" loading="lazy"></figure>
+          <div class="txb">
+            <span class="txn">04</span>
+            <h3>Cardiac rehab and self-care</h3>
+            <p>A supervised exercise and education programme that improves fitness, breathlessness and confidence, with support from our dietitians and nurses.</p>
+            <ul class="tags"><li>Supervised exercise</li><li>Salt and diet advice</li><li>Daily weight checks</li><li>Emotional support</li></ul>
+          </div>
+        </li>
+      </ol>
+
+      <div class="inlinecta">
+        <div><b>Already diagnosed, but still breathless?</b><p>A medicines review with a cardiologist often finds room to improve your treatment.</p></div>
+        <div class="row"><a class="btn p" href="#book" data-book>Book a review</a></div>
+      </div>
+
+      <h2 id="stages">What are the stages of heart failure?</h2>
+      <p>Doctors use four stages, A to D, to describe how far heart failure has progressed. Treatment at every stage aims to stop you moving to the next one.</p>
+      <div class="tbl">
+        <table>
+          <caption>Stages of heart failure (American Heart Association / American College of Cardiology)</caption>
+          <thead><tr><th scope="col">Stage</th><th scope="col">What it means</th><th scope="col">Main focus of treatment</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>At risk: high blood pressure, diabetes or coronary disease, but a normal heart</td><td>Control risk factors</td></tr>
+            <tr><th scope="row">B</th><td>Changes in the heart on a scan, but no symptoms yet</td><td>Medicines to protect the heart</td></tr>
+            <tr><th scope="row">C</th><td>Symptoms of heart failure now or in the past</td><td>Full medical therapy, cause, devices, rehab</td></tr>
+            <tr><th scope="row">D</th><td>Advanced symptoms despite the best treatment</td><td>Specialist advanced therapies and supportive care</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="your-journey">What does treatment at Yas Clinic involve?</h2>
+      <p>Your heart failure care at Yas Clinic follows five steps, with the same cardiology team throughout.</p>
+      <ol class="num">
+        <li><b>Consultation.</b> A full review of your symptoms, history and medicines, an examination and usually an ECG on the day.</li>
+        <li><b>Tests.</b> Echocardiogram and blood tests in-house, and other tests if we need to find the cause.</li>
+        <li><b>Your plan.</b> We explain your type and stage of heart failure and agree a written treatment plan with you.</li>
+        <li><b>Fine-tuning.</b> Visits every few weeks to increase medicines safely, with blood tests in our laboratory.</li>
+        <li><b>Long-term follow-up.</b> Regular reviews and a repeat echo, usually after three to six months, to see how your heart has responded.</li>
+      </ol>
+      <!-- IMAGE (stock, Unsplash): cardiologist reviewing results -->
+      <figure class="fig wide"><img src="https://images.unsplash.com/photo-1758691461888-b74515208d7a?auto=format&fit=crop&w=1200&q=70" alt="A cardiologist reviewing a patient's test results on a computer" width="1200" height="600" loading="lazy"><figcaption>Your cardiologist reviews your echo and blood results at each visit and adjusts your plan.</figcaption></figure>
+
+      <h2 id="living-well">How can you live well with heart failure?</h2>
+      <p>Small daily habits make a big difference to how you feel and help prevent hospital admissions.</p>
+      <ul>
+        <li><b>Weigh yourself every morning</b> after the toilet and before breakfast. Call us if you gain more than 2 kg in three days.</li>
+        <li><b>Take your medicines every day</b>, and bring them to each visit.</li>
+        <li><b>Limit salt</b> to less than 5 g a day, and follow any fluid advice your doctor gives you.</li>
+        <li><b>Stay active</b> with regular walking, building up gently, ideally through cardiac rehab.</li>
+        <li><b>Stop smoking, limit alcohol</b>, and keep up to date with flu and pneumococcal vaccines.</li>
+      </ul>
+
+      <h2 id="why-yas-clinic">Why choose Yas Clinic for heart failure treatment?</h2>
+      <p>Patients choose Yas Clinic Khalifa City because heart failure care here is consultant-led, fast to start and joined up with the rest of the hospital.</p>
+      <ul class="why">
+        <li><b>Heart failure expertise</b>Cardiologists with a special interest in heart failure, cardiomyopathy and valve disease.</li>
+        <li><b>Tests under one roof</b>Echo, stress echo, ECG, Holter and an in-house laboratory, with results back to the same team.</li>
+        <li><b>Joined-up care</b>35+ specialties, including diabetes, kidney and dietetics, in a JCI-accredited hospital.</li>
+        <li><b>Easy to reach</b>In Khalifa City, Abu Dhabi, with direct booking, most insurance plans and the Yas Clinic app.</li>
+      </ul>
+    </article>
+
+    <aside class="side" aria-label="On this page and booking">
+      <nav class="gnav" aria-label="In this guide">
+        <span class="kind">On this page</span>
+        <ol>
+          <li><a href="#what-is-heart-failure">What is heart failure?</a></li>
+          <li><a href="#symptoms">Symptoms</a></li>
+          <li><a href="#causes">Causes</a></li>
+          <li><a href="#diagnosis">Diagnosis</a></li>
+          <li><a href="#treatment-options">Treatment options</a></li>
+          <li><a href="#stages">Stages</a></li>
+          <li><a href="#your-journey">Your treatment journey</a></li>
+          <li><a href="#living-well">Living well</a></li>
+          <li><a href="#why-yas-clinic">Why Yas Clinic</a></li>
+        </ol>
+      </nav>
+      <div class="sidecta">
+        <span class="kind">Heart failure clinic</span>
+        <h3>See a cardiologist this week</h3>
+        <p>Tell us what you need and our team will call you back to book, and check your insurance.</p>
+        <a class="btn p" href="#book" data-book>Request a call back</a>
+        <a class="btn ghost" href="tel:800140">Call 800 140</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- DOCTORS: the specialists who treat this condition. Match each to a Person entry in the JSON-LD. -->
+<section class="band tint" id="doctors">
+  <div class="wrap">
+    <div class="dhead">
+      <div><h2>Your heart failure specialists</h2><p class="lead">Licensed by the Department of Health, Abu Dhabi. Consultations in Arabic and English.</p></div>
+    </div>
+    <div class="docs">
+      <article class="doc" id="dr-ahmed-amer">
+        <div class="dphoto"><img src="/specialties/assets/doctors/ahmed-amer.png" alt="Dr. Ahmed Amer, Specialist Cardiologist" width="386" height="390" loading="lazy"></div>
+        <div class="dinfo">
+          <h3>Dr. Ahmed Amer</h3>
+          <p class="t">Specialist, Cardiology <span>· MSc, MBBS</span></p>
+          <p class="focus">Heart failure, cardiomyopathy and valvular heart disease</p>
+          <p class="meta">Arabic, English · 27 years' experience</p>
+          <div class="acts"><a class="btn p" href="https://adscc.ae/physician/ahmed-amer/" target="_blank" rel="noopener">View profile</a><a class="btn soft" href="#book" data-book data-doc="Dr. Ahmed Amer">Book appointment</a></div>
+        </div>
+      </article>
+      <article class="doc" id="dr-abdulmajeed-alzubaidi">
+        <div class="dphoto"><img src="/specialties/assets/doctors/abdulmajeed-alzubaidi.png" alt="Dr. Abdulmajeed Alzubaidi, Consultant Cardiologist" width="386" height="390" loading="lazy"></div>
+        <div class="dinfo">
+          <h3>Dr. Abdulmajeed Alzubaidi</h3>
+          <p class="t">Consultant, Cardiology <span>· FRCPC, FACC, MD</span></p>
+          <p class="focus">Coronary artery disease, cardiac CT and imaging to find the cause</p>
+          <p class="meta">Arabic, English · 20 years' experience</p>
+          <div class="acts"><a class="btn p" href="/doctors/abdulmajeed-alzubaidi">View profile</a><a class="btn soft" href="#book" data-book data-doc="Dr. Abdulmajeed Alzubaidi">Book appointment</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="docnote">Not sure who to see? <a href="#book" data-book>Request an appointment</a> and we will match you with the right cardiologist, or call <a href="tel:800140">800 140</a>.</p>
+  </div>
+</section>
+
+<!-- FAQ: keep text identical to the FAQPage JSON-LD -->
+<section class="band" id="faq">
+  <div class="wrap faqgrid">
+    <div><h2>Heart failure FAQs</h2><p class="lead" style="margin-top:14px">Straight answers to the questions patients ask us most.</p></div>
+    <div class="faq">
+      <details open><summary>Can heart failure be cured?</summary><p>Heart failure is usually a long-term condition, but it can be controlled very well. When the cause can be treated, such as a blocked artery, a faulty valve, a fast heart rhythm or thyroid disease, heart function can improve a lot. With modern medicines, many people's heart pumping strength improves and they live active lives for many years.</p></details>
+      <details><summary>What is the best treatment for heart failure?</summary><p>There is no single best treatment. For heart failure with reduced ejection fraction, international guidelines recommend four groups of medicines together: an ARNI, ACE inhibitor or ARB; a beta-blocker; a mineralocorticoid receptor antagonist; and an SGLT2 inhibitor, plus diuretics for fluid. Your cardiologist adds devices, procedures and cardiac rehab depending on your type of heart failure and its cause.</p></details>
+      <details><summary>Do I need a referral to see a heart failure specialist at Yas Clinic?</summary><p>No. You can book directly online, in the Yas Clinic app or by calling 800 140. Some insurance plans ask for a referral before covering a specialist visit; our team checks this for you when you book.</p></details>
+      <details><summary>Is heart failure treatment covered by insurance in the UAE?</summary><p>Consultations, echocardiograms, blood tests and most heart failure medicines are covered by most insurance plans in the UAE, subject to your policy. Share your insurance details when you book and we will confirm cover and any pre-approvals before your visit.</p></details>
+      <details><summary>How long does it take to see results from heart failure treatment?</summary><p>Diuretics usually ease breathlessness and swelling within days. The medicines that protect the heart are started at low doses and increased every few weeks; their full benefit on symptoms and heart function is usually seen over three to six months, which is why regular follow-up matters.</p></details>
+      <details><summary>When is heart failure an emergency?</summary><p>Call 998 if you are severely breathless at rest, cannot lie down because of breathlessness, have chest pain, cough up pink frothy sputum, faint, or have a very fast or irregular heartbeat. Do not wait for a clinic appointment.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERSION: on-page lead form (data-form names the treatment for reporting) -->
+<section class="band tint near" id="book">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Book a heart failure consultation</h2>
+        <p class="lead">Leave your details and a cardiology coordinator will call you to find a time, check your insurance and tell you what to bring.</p>
+        <div class="coord"><img src="https://images.unsplash.com/photo-1631815590058-860e4f83c1e8?auto=format&fit=crop&w=200&h=200&q=70" alt="" width="200" height="200" loading="lazy"><p><b>Our cardiology care team</b>usually calls back within one working day.</p></div>
+        <ul class="contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call <a href="tel:800140">800 140</a> · Urgent care open 24/7</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@adscc.ae">info@adscc.ae</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</span></li>
+        </ul>
+        <p class="bring"><b>What to bring:</b> Emirates ID or passport, insurance card, all your current medicines (or a list) and any previous echo, ECG or discharge letters.</p>
+      </div>
+      <form class="formcard lead-form" id="lf" novalidate data-form="heart-failure-treatment" aria-labelledby="lf-t">
+        <h3 id="lf-t">Request an appointment</h3>
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <div class="f2"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label></div>
+        <label>Which best describes you? <span class="note">(optional)</span>
+          <select name="stage"><option value="">Choose one</option><option>I have symptoms and want a check</option><option>I have been diagnosed with heart failure</option><option>I want a second opinion or medicines review</option><option>I am booking for a family member</option></select></label>
+        <label>Message <span class="note">(optional)</span><textarea name="message" rows="3"></textarea></label>
+        <input type="hidden" name="specialty" value="Cardiology"><input type="hidden" name="treatment" value="Heart failure treatment"><input type="hidden" name="doctor"><input type="hidden" name="source">
+        <p class="note">We use your details only to contact you about this request. <a href="/privacy">Privacy policy</a></p>
+        <div class="ok" role="status" hidden></div>
+        <button class="btn p" type="submit" style="justify-self:start">Request appointment</button>
+      </form>
+    </div>
+
+    <nav class="related" aria-labelledby="rel-h">
+      <h3 id="rel-h">Related treatments and services</h3>
+      <ul><li><a href="/specialties/cardiology">Cardiology department</a></li><li><a href="/specialties/cardiology#conditions">Atrial fibrillation treatment</a></li><li><a href="/specialties/cardiology#conditions">High blood pressure treatment</a></li><li><a href="/specialties/cardiology#conditions">Coronary artery disease</a></li><li><a href="/specialties/cardiology#conditions">Cardiomyopathy</a></li><li><a href="/#specialties">Dietetics &amp; Nutrition</a></li></ul>
+    </nav>
+    <div class="pageinfo">
+      <p class="rev"><span class="av" aria-hidden="true">AA</span><span>Written by <a href="/authors/hana-yousef" rel="author">Hana Yousef</a>, Medical Content Writer · Medically reviewed by <a href="#dr-ahmed-amer">Dr. Ahmed Amer</a>, Specialist Cardiologist · Last reviewed <time datetime="2026-12-01">1 December 2026</time></span></p>
+      <p><b>References:</b> European Society of Cardiology, <a href="https://academic.oup.com/eurheartj/article/42/36/3599/6358045" rel="noopener" target="_blank">2021 Guidelines for the diagnosis and treatment of heart failure</a> and 2023 focused update; AHA/ACC/HFSA, <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001063" rel="noopener" target="_blank">2022 Guideline for the management of heart failure</a>; World Health Organization, <a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)" rel="noopener" target="_blank">Cardiovascular diseases fact sheet</a>.</p>
+      <p>This page is for general information and does not replace advice from your doctor. Do not start, stop or change a medicine without talking to your cardiologist. The page writer and some service details are samples for layout and will be replaced with verified information before publishing. Stock photos are for illustration.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="/" class="logo" aria-label="Yas Clinic Khalifa City home"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="50.4 55.04 123.55 50.22"><g fill="currentColor"><path fill-rule="nonzero" d="M 92.84 66.46C92.82 68.66 91.87 69.79 89.93 69.83C88.69 69.85 87.78 69.32 87.23 68.21C86.78 69.26 85.9 69.81 84.62 69.83C83.6 69.85 82.81 69.48 82.24 68.76C82.14 70.14 81.61 71.31 80.67 72.32C79.63 73.45 78.35 74.03 76.86 74.03C75.38 74.03 74.12 73.45 73.06 72.32C72 71.19 71.47 69.83 71.47 68.21L71.39 64.01L73.57 64.01C73.57 65.6 73.57 67.02 73.59 68.25C73.59 69.21 73.91 70.06 74.54 70.74C75.18 71.44 75.95 71.79 76.86 71.79C77.76 71.79 78.54 71.44 79.16 70.74C79.82 70.04 80.14 69.2 80.14 68.21C80.1 65 80.08 63.15 80.08 62.63L82.22 62.63L82.24 65.76L82.24 65.8C82.3 66.38 82.5 66.83 82.81 67.16C83.16 67.53 83.58 67.71 84.13 67.71C84.96 67.71 85.38 67.24 85.38 66.32C85.38 66.03 85.38 64.79 85.36 62.63L87.49 62.63C87.51 63.21 87.51 64.14 87.53 65.43C87.55 66.19 87.73 66.77 88.12 67.16C88.47 67.53 88.89 67.71 89.45 67.71C90.28 67.71 90.69 67.26 90.69 66.34C90.69 66.4 90.69 64.98 90.66 62.04L92.82 62.04ZM 92.84 66.46 "/>
+<path fill-rule="nonzero" d="M 100.27 69.54L97.77 69.54C97.2 69.54 96.71 69.34 96.32 68.95C95.88 68.52 95.63 67.9 95.63 67.12L95.57 56.24L97.73 56.24L97.81 66.25C97.81 67 98.18 67.55 98.75 67.55L100.27 67.55ZM 100.27 69.54 "/>
+<path fill-rule="nonzero" d="M 101.8 72.67L99.82 72.67L99.82 70.59L101.8 70.59ZM 105.81 66.87C105.81 68.52 104.86 69.54 103.08 69.54L99.89 69.54L99.89 67.55L102.29 67.55C103.08 67.55 103.67 67.06 103.67 66.13C103.67 65.33 103.67 64.65 103.65 64.09C103.63 63.25 103.63 62.55 103.61 62.04L105.77 62.04C105.79 65.29 105.81 66.89 105.81 66.87M104.73 72.67L102.78 72.67L102.78 70.59L104.73 70.59ZM 104.73 72.67 "/>
+<path fill-rule="nonzero" d="M 68.74 88.44L67.04 88.44C66.2 88.44 65.57 87.98 65.1 87.08C64.86 87.98 64.25 88.44 63.27 88.44L56.96 88.44C54.95 88.44 53.46 87.59 52.5 85.91C51.75 84.57 51.4 82.93 51.44 80.93L53.58 80.93C53.58 82.39 53.8 83.59 54.27 84.55C54.86 85.8 55.8 86.45 57.06 86.45L62.23 86.45C62.76 86.45 63.02 86.05 63.02 85.29C63.02 85.09 62.98 81.69 62.88 75.09L65.04 75.09C65.06 77.11 65.08 80.17 65.14 84.27C65.16 84.94 65.39 85.48 65.79 85.91C66.14 86.26 66.5 86.45 66.89 86.45L68.74 86.45ZM 60.75 81.75L56 81.75L56.61 80.42L57.75 80.42C57.59 80.21 57.51 79.95 57.51 79.62C57.51 78.55 58.26 77.7 59.3 77.7C59.83 77.7 60.3 77.95 60.7 78.45L60.05 79.43C59.83 79.23 59.59 79.1 59.36 79.08C59.04 79.06 58.85 79.25 58.83 79.68C58.83 79.86 58.89 80.01 59.04 80.15C59.22 80.34 59.5 80.42 59.85 80.42L60.75 80.42ZM 60.75 81.75 "/>
+<path fill-rule="nonzero" d="M 78.19 88.44L76.18 88.44C75.56 88.44 75.04 88.17 74.61 87.66C74.38 87.37 74.2 87.08 74.1 86.77C73.75 87.78 72.69 88.42 71.57 88.44L68.36 88.44L68.36 86.45L70.76 86.45C71.14 86.45 71.49 86.34 71.82 86.11C72.25 85.85 72.45 85.48 72.45 85L72.41 80.93L74.55 80.93C74.55 81.69 74.57 82.76 74.61 84.14C74.61 84.86 74.81 85.43 75.24 85.87C75.58 86.26 75.95 86.45 76.36 86.45L78.19 86.45ZM 74.42 79.29L72.45 79.29L72.45 77.21L74.42 77.21ZM 74.42 79.29 "/>
+<path fill-rule="nonzero" d="M 87.45 88.44L85.64 88.44C85.03 88.44 84.5 88.17 84.07 87.66C83.85 87.37 83.66 87.08 83.56 86.77C83.21 87.78 82.16 88.42 81.04 88.44L77.82 88.44L77.82 86.45L80.22 86.45C80.61 86.45 80.96 86.34 81.29 86.11C81.71 85.85 81.91 85.48 81.91 85L81.88 80.93L84.01 80.93C84.01 81.69 84.03 82.76 84.07 84.14C84.07 84.86 84.27 85.43 84.7 85.87C85.05 86.26 85.41 86.45 85.82 86.45L87.45 86.45ZM 82.02 91.56L80.04 91.56L80.04 89.49L82.02 89.49ZM 84.95 91.56L82.99 91.56L82.99 89.49L84.95 89.49ZM 84.95 91.56 "/>
+<path fill-rule="nonzero" d="M 95.68 88.44L93.96 88.44C93.07 88.44 92.21 87.72 91.91 86.77C91.52 87.76 90.48 88.44 89.36 88.44L87.06 88.44L87.06 86.45L88.55 86.45C89.38 86.45 90.24 85.87 90.24 85L90.16 75.09L92.3 75.09C92.3 76.61 92.38 83.52 92.4 84.14C92.44 85.48 93.29 86.45 94.15 86.45L95.68 86.45ZM 95.68 88.44 "/>
+<path fill-rule="nonzero" d="M 105.81 88.44L95.29 88.44L95.29 86.42L103.57 86.42C103.41 85.29 102.96 84.43 102.25 83.81C101.58 83.23 100.74 82.95 99.77 82.95C98.73 82.95 97.73 83.28 96.73 83.91L95.94 82.23L101.41 76.66L102.92 78.16L100.13 80.93C102.15 80.93 103.63 81.69 104.59 83.23C105.4 84.53 105.81 86.26 105.81 88.44 "/>
+<path fill-rule="nonzero" d="M 111.61 88.45L113.82 88.45L113.82 56.24L111.61 56.24ZM 111.61 88.45 "/>
+<path fill-rule="nonzero" d="M 123.39 69.64L123.39 64.07L119.2 56.25L121.97 56.25L123.55 59.69C124 60.67 124.34 61.43 124.7 62.34L124.74 62.34C125.07 61.49 125.45 60.66 125.89 59.68L127.49 56.25L130.22 56.25L125.82 64L125.82 69.64ZM 123.39 69.64 "/>
+<path fill-rule="nonzero" d="M 133.8 65.86L132.67 69.64L130.16 69.64L134.42 56.25L137.5 56.25L141.81 69.64L139.21 69.64L138.01 65.86ZM 137.61 64.01L136.57 60.71C136.31 59.88 136.09 58.97 135.89 58.19L135.85 58.19C135.66 58.98 135.45 59.91 135.22 60.7L134.2 64.01ZM 137.61 64.01 "/>
+<path fill-rule="nonzero" d="M 143.06 66.98C143.84 67.43 145.03 67.83 146.27 67.83C147.81 67.83 148.68 67.1 148.68 66C148.68 64.99 148 64.39 146.32 63.78C144.13 62.99 142.73 61.81 142.73 59.89C142.73 57.7 144.55 56.04 147.43 56.04C148.87 56.04 149.92 56.35 150.61 56.71L150.03 58.68C149.55 58.43 148.62 58.04 147.38 58.04C145.84 58.04 145.19 58.87 145.19 59.66C145.19 60.68 145.96 61.17 147.73 61.85C150.03 62.74 151.14 63.91 151.14 65.83C151.14 67.98 149.53 69.85 146.11 69.85C144.7 69.85 143.25 69.45 142.52 69ZM 143.06 66.98 "/>
+<path fill-rule="nonzero" d="M 129.9 88.03C129.32 88.32 128.06 88.63 126.45 88.63C122.25 88.63 119.69 85.96 119.69 81.89C119.69 77.48 122.73 74.82 126.79 74.82C128.38 74.82 129.51 75.15 130 75.41L129.47 77.37C128.85 77.08 127.97 76.84 126.89 76.84C124.18 76.84 122.23 78.55 122.23 81.77C122.23 84.71 123.94 86.59 126.86 86.59C127.83 86.59 128.86 86.39 129.5 86.1ZM 129.9 88.03 "/>
+<path fill-rule="nonzero" d="M 131.39 75.03L133.82 75.03L133.82 86.37L139.27 86.37L139.27 88.42L131.39 88.42ZM 131.39 75.03 "/>
+<path fill-rule="nonzero" d="M 142.97 88.42L140.55 88.42L140.55 75.03L142.97 75.03ZM 142.97 88.42 "/>
+<path fill-rule="nonzero" d="M 145.19 88.42L145.19 75.03L147.96 75.03L151.39 80.78C152.26 82.26 153.03 83.81 153.64 85.27L153.69 85.25C153.52 83.48 153.47 81.75 153.47 79.7L153.47 75.03L155.71 75.03L155.71 88.42L153.2 88.42L149.74 82.53C148.89 81.06 148.02 79.43 147.36 77.91L147.3 77.93C147.4 79.66 147.43 81.43 147.43 83.63L147.43 88.42ZM 145.19 88.42 "/>
+<path fill-rule="nonzero" d="M 160.37 88.42L157.94 88.42L157.94 75.03L160.37 75.03ZM 160.37 88.42 "/>
+<path fill-rule="nonzero" d="M 172.11 88.03C171.54 88.32 170.27 88.63 168.67 88.63C164.46 88.63 161.9 85.96 161.9 81.89C161.9 77.48 164.94 74.82 169 74.82C170.59 74.82 171.72 75.15 172.21 75.41L171.68 77.37C171.06 77.08 170.18 76.84 169.1 76.84C166.39 76.84 164.45 78.55 164.45 81.77C164.45 84.71 166.15 86.59 169.07 86.59C170.04 86.59 171.07 86.39 171.71 86.1ZM 172.11 88.03 "/>
+<path fill-rule="nonzero" d="M 121.38 97.01L122.45 97.01L122.45 99.73L122.48 99.73C122.62 99.5 122.77 99.29 122.91 99.09L124.46 97.01L125.79 97.01L123.75 99.53L125.92 102.93L124.66 102.93L122.98 100.22L122.45 100.85L122.45 102.93L121.38 102.93ZM 121.38 97.01 "/>
+<path fill-rule="nonzero" d="M 127.57 97.01L127.57 99.38L130.07 99.38L130.07 97.01L131.15 97.01L131.15 102.93L130.07 102.93L130.07 100.32L127.57 100.32L127.57 102.93L126.49 102.93L126.49 97.01ZM 127.57 97.01 "/>
+<path fill-rule="nonzero" d="M 133.57 101.25L133.07 102.93L131.95 102.93L133.85 97.01L135.23 97.01L137.15 102.93L135.99 102.93L135.45 101.25ZM 135.27 100.44L134.81 98.98C134.69 98.61 134.59 98.21 134.51 97.87L134.49 97.87C134.4 98.21 134.31 98.62 134.21 98.98L133.75 100.44ZM 135.27 100.44 "/>
+<path fill-rule="nonzero" d="M 137.97 97.01L139.05 97.01L139.05 102.02L141.48 102.02L141.48 102.93L137.97 102.93ZM 137.97 97.01 "/>
+<path fill-rule="nonzero" d="M 143.38 102.93L142.3 102.93L142.3 97.01L143.38 97.01ZM 143.38 102.93 "/>
+<path fill-rule="nonzero" d="M 144.61 97.01L148.04 97.01L148.04 97.9L145.7 97.9L145.7 99.53L147.87 99.53L147.87 100.41L145.7 100.41L145.7 102.93L144.61 102.93ZM 144.61 97.01 "/>
+<path fill-rule="nonzero" d="M 150.27 101.25L149.76 102.93L148.64 102.93L150.54 97.01L151.92 97.01L153.84 102.93L152.68 102.93L152.15 101.25ZM 151.97 100.44L151.5 98.98C151.39 98.61 151.29 98.21 151.2 97.87L151.18 97.87C151.09 98.21 151 98.62 150.9 98.98L150.45 100.44ZM 151.97 100.44 "/>
+<path fill-rule="nonzero" d="M 160.73 102.75C160.47 102.88 159.91 103.02 159.19 103.02C157.32 103.02 156.17 101.84 156.17 100.04C156.17 98.09 157.53 96.92 159.34 96.92C160.05 96.92 160.55 97.06 160.77 97.18L160.54 98.04C160.26 97.91 159.87 97.81 159.38 97.81C158.18 97.81 157.31 98.56 157.31 99.98C157.31 101.29 158.07 102.11 159.37 102.11C159.81 102.11 160.27 102.03 160.55 101.9ZM 160.73 102.75 "/>
+<path fill-rule="nonzero" d="M 162.72 102.93L161.64 102.93L161.64 97.01L162.72 97.01ZM 162.72 102.93 "/>
+<path fill-rule="nonzero" d="M 165.09 97.92L163.41 97.92L163.41 97.01L167.88 97.01L167.88 97.92L166.18 97.92L166.18 102.93L165.09 102.93ZM 165.09 97.92 "/>
+<path fill-rule="nonzero" d="M 169.91 102.93L169.91 100.46L168.04 97.01L169.28 97.01L169.98 98.53C170.18 98.96 170.34 99.3 170.5 99.7L170.52 99.7C170.66 99.32 170.83 98.96 171.03 98.53L171.74 97.01L172.96 97.01L170.99 100.43L170.99 102.93ZM 169.91 102.93 "/>
+<path fill-rule="nonzero" d="M 55.72 102.93L54.48 102.93C53.87 102.93 53.57 102.61 53.57 101.98L52.48 101.98C51.79 101.98 51.45 101.55 51.45 100.71C51.45 100.15 51.59 99.73 51.89 99.44C52.12 99.2 52.39 99.08 52.7 99.08C53.06 99.08 53.34 99.21 53.54 99.47L53.56 99.47L53.56 99.15L54.47 99.15L54.48 101.63C54.48 101.93 54.6 102.07 54.83 102.07L55.72 102.07ZM 52.91 98.36L52.08 98.36L52.08 97.47L52.91 97.47ZM 53.57 101.12L53.56 100.41C53.39 100.13 53.18 100 52.93 100C52.53 100 52.35 100.24 52.38 100.71C52.39 100.98 52.53 101.12 52.8 101.12ZM 54.17 98.36L53.34 98.36L53.34 97.47L54.17 97.47ZM 54.17 98.36 "/>
+<path fill-rule="nonzero" d="M 55.55 102.93L57.56 102.93L57.56 102.07L55.55 102.07ZM 55.55 102.93 "/>
+<path fill-rule="nonzero" d="M 61.91 102.93L60.95 102.93C60.47 102.93 60 102.83 59.52 102.63C59.04 102.83 58.56 102.93 58.1 102.93L57.4 102.93L57.4 102.07L57.63 102.07C58 102.07 58.31 102.05 58.53 102C58.12 101.6 57.91 101.14 57.91 100.62C57.91 100.13 58.07 99.76 58.39 99.48C58.69 99.22 59.07 99.09 59.51 99.09C59.95 99.09 60.32 99.22 60.62 99.48C60.95 99.76 61.12 100.13 61.12 100.62C61.12 101.14 60.92 101.59 60.51 102C60.74 102.05 61.05 102.07 61.42 102.07L61.91 102.07ZM 60.2 100.58C60.2 100.36 60.13 100.19 60.02 100.04C59.89 99.87 59.73 99.79 59.52 99.79C59.09 99.79 58.83 100.15 58.83 100.58C58.83 100.86 58.93 101.12 59.12 101.36C59.28 101.55 59.41 101.65 59.52 101.65C59.62 101.65 59.75 101.55 59.91 101.36C60.1 101.12 60.2 100.86 60.2 100.58M59.91 98.41L59.07 98.41L59.07 97.53L59.91 97.53ZM 59.91 98.41 "/>
+<path fill-rule="nonzero" d="M 65.85 102.93L65.08 102.93C64.82 102.93 64.59 102.81 64.41 102.59C64.32 102.47 64.24 102.35 64.19 102.21C64.04 102.64 63.59 102.92 63.12 102.93L61.74 102.93L61.74 102.07L62.77 102.07C62.93 102.07 63.08 102.03 63.22 101.93C63.4 101.82 63.49 101.66 63.49 101.46L63.47 99.72L64.38 99.72C64.38 100.05 64.39 100.5 64.41 101.09C64.41 101.4 64.5 101.64 64.68 101.83C64.83 102 64.98 102.07 65.16 102.07L65.85 102.07ZM 63.53 104.26L62.69 104.26L62.69 103.38L63.53 103.38ZM 64.79 104.26L63.95 104.26L63.95 103.38L64.79 103.38ZM 64.79 104.26 "/>
+<path fill-rule="nonzero" d="M 65.69 102.93L67.7 102.93L67.7 102.07L65.69 102.07ZM 65.69 102.93 "/>
+<path fill-rule="nonzero" d="M 71.21 102.93L70.48 102.93C70.09 102.93 69.73 102.62 69.6 102.21C69.43 102.64 68.99 102.93 68.51 102.93L67.53 102.93L67.53 102.07L68.16 102.07C68.52 102.07 68.89 101.83 68.89 101.46L68.85 97.23L69.76 97.23C69.76 97.88 69.8 100.83 69.81 101.09C69.82 101.66 70.19 102.07 70.55 102.07L71.21 102.07ZM 71.21 102.93 "/>
+<path fill-rule="nonzero" d="M 71.04 102.93L73.05 102.93L73.05 102.07L71.04 102.07ZM 71.04 102.93 "/>
+<path fill-rule="nonzero" d="M 77.63 102.93L72.86 102.93L72.86 102.07L76.69 102.07C76.52 101.03 76.01 100.51 75.18 100.51C74.66 100.51 74.27 100.61 74.03 100.81L73.67 100.09C74.02 99.79 74.54 99.63 75.21 99.63C76.05 99.63 76.7 100 77.12 100.71C77.46 101.29 77.63 102.02 77.63 102.93M75.74 99.01L74.9 99.01L74.9 98.12L75.74 98.12ZM 75.74 99.01 "/>
+<path fill-rule="nonzero" d="M 84.37 102.93L83.14 102.93C82.52 102.93 82.21 102.61 82.21 101.98L81.13 101.98C80.44 101.98 80.09 101.55 80.09 100.71C80.09 100.15 80.24 99.73 80.54 99.44C80.77 99.2 81.04 99.08 81.35 99.08C81.71 99.08 81.99 99.21 82.19 99.47L82.21 99.47L82.21 99.15L83.12 99.15L83.13 101.63C83.13 101.93 83.25 102.07 83.48 102.07L84.37 102.07ZM 81.56 98.36L80.73 98.36L80.73 97.47L81.56 97.47ZM 82.21 101.12L82.21 100.41C82.04 100.13 81.83 100 81.58 100C81.18 100 81 100.24 81.02 100.71C81.04 100.98 81.18 101.12 81.45 101.12ZM 82.82 98.36L81.99 98.36L81.99 97.47L82.82 97.47ZM 82.82 98.36 "/>
+<path fill-rule="nonzero" d="M 84.2 102.93L86.21 102.93L86.21 102.07L84.2 102.07ZM 84.2 102.93 "/>
+<path fill-rule="nonzero" d="M 90.25 102.93L89.39 102.93C89.12 102.93 88.9 102.81 88.71 102.59C88.62 102.47 88.54 102.35 88.5 102.21C88.35 102.64 87.9 102.92 87.42 102.93L86.05 102.93L86.05 102.07L87.07 102.07C87.24 102.07 87.39 102.03 87.52 101.93C87.71 101.82 87.79 101.66 87.79 101.46L87.78 99.72L88.69 99.72C88.69 100.05 88.7 100.5 88.71 101.09C88.71 101.4 88.8 101.64 88.98 101.83C89.13 102 89.29 102.07 89.46 102.07L90.25 102.07ZM 88.64 99.02L87.8 99.02L87.8 98.13L88.64 98.13ZM 88.64 99.02 "/>
+<path fill-rule="nonzero" d="M 90.91 104.26L90.06 104.26L90.06 103.38L90.91 103.38ZM 92.62 101.79C92.62 102.49 92.21 102.93 91.45 102.93L90.09 102.93L90.09 102.07L91.11 102.07C91.45 102.07 91.7 101.86 91.7 101.47C91.7 101.12 91.7 100.84 91.7 100.6C91.69 100.24 91.69 99.94 91.68 99.72L92.6 99.72C92.61 101.11 92.62 101.79 92.62 101.79M92.16 104.26L91.32 104.26L91.32 103.38L92.16 103.38ZM 92.16 104.26 "/>
+<path fill-rule="nonzero" d="M 98.63 102.93L93.66 102.93L94.09 102.07L96.51 102.07C96.46 101.59 96.29 101.21 96.01 100.91C95.77 100.68 95.54 100.55 95.3 100.55L95.3 99.72C95.89 99.72 96.36 99.91 96.73 100.3C97.11 100.7 97.36 101.29 97.45 102.07L98.63 102.07ZM 98.63 102.93 "/>
+<path fill-rule="nonzero" d="M 98.46 102.93L100.47 102.93L100.47 102.07L98.46 102.07ZM 98.46 102.93 "/>
+<path fill-rule="nonzero" d="M 104.41 101.28C104.41 102.29 103.84 102.93 102.86 102.93L100.31 102.93L100.31 102.07L101.36 102.07C101.24 101.82 101.18 101.56 101.18 101.28C101.18 100.26 101.76 99.62 102.76 99.62C103.26 99.62 103.67 99.8 103.99 100.15C104.27 100.47 104.41 100.85 104.41 101.28M103.5 101.29C103.5 101.01 103.43 100.79 103.28 100.62C103.15 100.47 102.98 100.4 102.8 100.4C102.6 100.4 102.45 100.47 102.32 100.62C102.19 100.79 102.13 101 102.13 101.29C102.13 101.56 102.21 101.79 102.36 101.95C102.49 102.1 102.66 102.17 102.84 102.17C103.22 102.17 103.5 101.85 103.5 101.29 "/></g></svg></a><p class="vis">Healthcare for the future, in partnership with Abu Dhabi Stem Cells Center.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="/#excellence">Accreditations</a></li><li><a href="/#specialties">Specialties</a></li><li><a href="/specialties/cardiology">Cardiology</a></li><li><a href="/#stories">Patient stories</a></li></ul></div>
+      <div><h4>Heart failure</h4><ul><li><a href="#symptoms">Symptoms</a></li><li><a href="#diagnosis">Diagnosis</a></li><li><a href="#treatment-options">Treatment options</a></li><li><a href="#faq">FAQs</a></li><li><a href="#book">Book an appointment</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Khalifa City, Abu Dhabi, UAE</li><li><a href="tel:800140">800 140</a></li><li><a href="mailto:info@adscc.ae">info@adscc.ae</a></li><li><a href="https://www.adscc.ae">www.adscc.ae</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Yas Clinic Khalifa City. In partnership with Abu Dhabi Stem Cells Center.</span><span>Yas Clinic Khalifa City, Khalifa City, Abu Dhabi</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn s" href="tel:800140">Call 800 140</a><a class="btn p" href="#book" data-book>Book appointment</a></div>
+
+<script src="/specialties/assets/specialty.js"></script>
+</body>
+</html>

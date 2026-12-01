@@ -43,7 +43,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if
  setTimeout(()=>{const i=$('[name=name]',lf);if(i)i.focus({preventScroll:true})},RM?0:700)});
 
 /* ---------- mobile action bar: shown whenever the hero buttons are off-screen (incl. below the first fold), hides over the booking form ---------- */
-const mbar=$('#mbar'),hc=$('#herocta'),bk=$('#lf');
+const mbar=$('#mbar'),hc=$('#herocta')||$('#hero'),bk=$('#lf');// pages without hero buttons (treatments) use the hero itself
 function bar(){if(!mbar||!hc||!bk)return;const h=hc.getBoundingClientRect(),a=!(h.top<innerHeight-70&&h.bottom>0),b=bk.getBoundingClientRect();mbar.classList.toggle('show',a&&!(b.top<innerHeight&&b.bottom>0))}
 
 /* ---------- scroll UI: header shadow, section menu (shown once the hero is half gone), highlight, phone bar ---------- */
